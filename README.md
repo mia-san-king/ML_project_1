@@ -1,13 +1,13 @@
-# CS-433 Project 2
+# CS-433 Project 2 report
 
-把 GeoCLIP 适配到瑞士历史照片的细粒度定位。步骤在 [`doc/tutorial.md`](doc/tutorial.md)。
+This branch contains only the LaTeX report and its report figures.
 
-| | 路径 |
-| --- | --- |
-| 代码 | `/rcp-scratch/students/yijliu/ml-project2/ML_project_1` |
-| 数据 `P2_DATA` | `/rcp-scratch/students/yijliu/ml-project2/data` |
-| 环境 | `/rcp-scratch/students/yijliu/.conda/envs/ml-p2` |
+The report source is in [`report/`](report/):
 
-`ml-p2` 会激活环境并进入项目目录。GPU 先看 `nvidia-smi`，最多 2 块，不用 GPU 3。长任务放进 `screen`。
+- [`main.tex`](report/main.tex): report source
+- [`literature.bib`](report/literature.bib): references
+- [`main.pdf`](report/main.pdf): compiled report
+- [`figures/`](report/figures): vector PDF figures
+- [`README.md`](report/README.md): build instructions
 
-图像、特征、checkpoint 不进 Git。划分文件在 `data/splits/`。数据是 [SMAPshot](https://smapshot.heig-vd.ch/development_documentation) 的 validated 图像，请求之间要留间隔。
+The experiments and source code remain on the main project branch.
