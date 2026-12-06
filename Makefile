@@ -5,7 +5,7 @@ LATEX = pdflatex
 
 all: $(MAIN).pdf
 
-$(MAIN).pdf: $(MAIN).tex literature.bib IEEEtran.cls IEEEtran.bst figures/data_split.pdf figures/error_cdf.pdf
+$(MAIN).pdf: $(MAIN).tex literature.bib IEEEtran.cls IEEEtran.bst
 	$(LATEX) $(MAIN)
 	bibtex $(MAIN)
 	$(LATEX) $(MAIN)
