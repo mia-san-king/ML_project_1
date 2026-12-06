@@ -40,7 +40,7 @@ def main():
     frame["e"], frame["n"] = easting, northing
 
     switzerland, cantons = load_boundaries()
-    out = Path("report/figures/fig1_split_map.png")
+    out = Path("doc/notebooks/report/figures/fig1_split_map.png")
     out.parent.mkdir(parents=True, exist_ok=True)
 
     fig, ax = plt.subplots(figsize=(8.2, 7.2))

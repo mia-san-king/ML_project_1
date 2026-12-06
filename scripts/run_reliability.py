@@ -21,7 +21,7 @@ from lib.reliability import fit_reliability, report_classifier, risk_coverage
 THRESHOLDS = (1, 5, 25)
 TEST_SPLITS = ("test_in", "test_city", "test_region")
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-FIG_DIR = PROJECT_ROOT / "report" / "figures"
+FIG_DIR = PROJECT_ROOT / "doc" / "notebooks" / "report" / "figures"
 
 
 def softmax_rows(logits: np.ndarray) -> np.ndarray:

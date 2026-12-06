@@ -206,7 +206,7 @@ S13 汇总表格、作图、写报告（`test_city` / `test_region` 在最终评
 
 ### S3. 探索性分析（EDA）与选留出地区【已完成】
 
-[`notebooks/01_eda.ipynb`](../notebooks/01_eda.ipynb)。收藏名称在 `$P2_DATA/meta/collections.json`。
+[`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb)。收藏名称在 `$P2_DATA/meta/collections.json`。
 
 选择标准：留出集至少 2,000 张，并且 terrestrial 和航拍都要有；留出州要和训练区的语言、地形不同；留出城市不能占掉太大一块训练集。
 
@@ -216,7 +216,7 @@ S13 汇总表格、作图、写报告（`test_city` / `test_region` 在最终评
 
 ### S4. 清洗与划分【已完成】
 
-代码在 `lib/splits.py`，入口 `scripts/make_splits.py`。文件 `data/splits/main.csv.gz`。Fig. 1 在 `report/figures/fig1_split_map.png`。
+代码在 `lib/splits.py`，入口 `scripts/make_splits.py`。文件 `data/splits/main.csv.gz`。Fig. 1 在 `doc/notebooks/report/figures/fig1_split_map.png`。
 
 清洗：
 
@@ -297,7 +297,7 @@ CLIP 冻结；每张已下载图存 **768 维 fp16**（与 `geoclip` `ImageEncod
 | B3 | GeoCLIP + 瑞士网格 | `grid_1km.npy`，权重同 B1 | n=29,529；中位 **62.1 km**，≤25 km **20.8%** |
 | B4（可选） | PLONK-YFCC | 官方权重 | 未做 |
 
-**落盘（避免重跑）**：`features/clip_mlp512.npy`；`gallery_mp16_*`、`gallery_grid1km_*`；`preds/B{1,2,3}.parquet`；B1/B3 的 `B*_topk.npz`（top-20，供可靠度）；`metrics/B*_summary.json`（含各 split）。入口 `scripts/run_baselines.py`（`--which b1|b2|b3|all`，已有文件则跳过）。
+**落盘（避免重跑）**：`features/clip_mlp512.npy`；`gallery_mp16_`*、`gallery_grid1km_*`；`preds/B{1,2,3}.parquet`；B1/B3 的 `B*_topk.npz`（top-20，供可靠度）；`metrics/B*_summary.json`（含各 split）。入口 `scripts/run_baselines.py`（`--which b1|b2|b3|all`，已有文件则跳过）。
 
 **要点**：B1 全球库在瑞士上仍偏大；B2 在 `val` 很强；B3 换网格后中位优于 B0，仍弱于 B2。微调与 A1/A2 应超过 B2（至少在 `val` 上）。
 
@@ -326,7 +326,7 @@ CLIP 冻结；每张已下载图存 **768 维 fp16**（与 `geoclip` `ImageEncod
 
 ### S10. 微调 A3–A4【已完成首轮；推理用 1 km 网格】
 
-非 nadir `train`（176,308）上读缓存 **768 维**特征；`scripts/train.py` + yaml；`lib/geoclip_ops.geoclip_train`；15 epoch，batch 512，每 epoch 在 **5k val 子集 + 1 km 网格** 上记中位误差并保留最佳 `ckpt/`。结束后对 **全 `val`/test** 在 1 km 网格上导出 `preds/`、`metrics/`。长任务：`scripts/run_s10_tmux.sh` → `results/s10.log`。
+非 nadir `train`（176,308）上读缓存 **768 维**特征；`scripts/train.py` + yaml；`lib/geoclip_ops.geoclip_train`；15 epoch，batch 512，每 epoch 在 **5k val 子集 + 1 km 网格** 上记中位误差并保留最佳 `ckpt/`。结束后对 **全** `val`**/test** 在 1 km 网格上导出 `preds/`、`metrics/`。长任务：`scripts/run_s10_tmux.sh` → `results/s10.log`。
 
 | 编号 | 训练 | 负样本 | `val` 中位 | ≤25 km |
 | --- | --- | --- | --- | --- |
@@ -352,11 +352,11 @@ CLIP 冻结；每张已下载图存 **768 维 fp16**（与 `geoclip` `ImageEncod
 
 ### S11. 预测可靠度【已完成】
 
-对 A4_tau5（seed 0）估计 $\hat p_T=P(e\le T)$，$T\in\{1,5,25\}$ km。标签是真值误差是否不超过 T。只在 `val` 上拟合：train 上的预测过拟合，置信度会偏高。
+对 A4_tau5（seed 0）估计 $\hat p_T=P(e\le T)$，$T\in1,5,25$ km。标签是真值误差是否不超过 T。只在 `val` 上拟合：train 上的预测过拟合，置信度会偏高。
 
 `scripts/export_topk.py` 在 1 km 网格上导出 top-20，`$P2_DATA/results/preds/A4_tau5_topk.npz`（93,538 行：val / test_in / test_city / test_region）。特征：`p1`、`margin`、`entropy_k`、`spread_k`（候选点 `features/gallery_grid1km_gps.npy`）、B2 的 `knn_sim`、A4 与 B2 坐标的 `knn_agree`、`view_type` one-hot。宽高比这次没读 jpg。
 
-`lib/reliability.py`：`HistGradientBoostingClassifier`，按 `block` 做 5 折 `GroupKFold` 在深度 {2, 4, 6} 里选，再 `CalibratedClassifierCV(method="isotonic")` 在全 val 上重训。对照是只对 `p1` 做 isotonic。入口 `scripts/run_reliability.py`（CPU）。指标 `$P2_DATA/results/metrics/reliability.json`。T=25 km 的图：`report/figures/risk_coverage.png`（test_in，模型 vs p1）、`calibration_test_in.png`、`calibration_test_region.png`。
+`lib/reliability.py`：`HistGradientBoostingClassifier`，按 `block` 做 5 折 `GroupKFold` 在深度 {2, 4, 6} 里选，再 `CalibratedClassifierCV(method="isotonic")` 在全 val 上重训。对照是只对 `p1` 做 isotonic。入口 `scripts/run_reliability.py`（CPU）。指标 `$P2_DATA/results/metrics/reliability.json`。T=25 km 的图：`doc/notebooks/report/figures/risk_coverage.png`（test_in，模型 vs p1）、`calibration_test_in.png`、`calibration_test_region.png`。
 
 **test_in AUROC**（模型 / p1 isotonic）：
 
@@ -401,7 +401,7 @@ CLIP 冻结；每张已下载图存 **768 维 fp16**（与 `geoclip` `ImageEncod
 
 ### S13. 汇总、作图与复现打包【DHLAB】
 
-结果已经在 `$P2_DATA/results/`。在 `notebooks/02_figures.ipynb` 里出图：
+结果已经在 `$P2_DATA/results/`。在 `doc/notebooks/02_figures.ipynb` 里出图：
 
 | 图 | 内容 |
 | --- | --- |
@@ -489,7 +489,7 @@ E0–E10 在 `val` 上完成选择，然后在 `test_in`、`test_city`、`test_r
 - [x] S6 特征已缓存（308,672×768）；去重仍待做
 - [x] S8 B0–B3 在 `val` 及全 split 预测已落盘
 - [x] S9 A1 搜索 + A2（B3）；`s9_val_ablation.json`
-- [x] 报告草稿：`report/sections/data_benchmark.tex`、Fig. 1 已在 `report/figures/`
+- [x] 报告草稿：`doc/notebooks/report/sections/data_benchmark.tex`、Fig. 1 已在 `doc/notebooks/report/figures/`
 
 ### 第 3 周（11/28–12/04）：微调
 
