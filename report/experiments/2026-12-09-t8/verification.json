@@ -1,0 +1,12 @@
+{
+  "per_photo_test_rows": 87066,
+  "official_T5_predictions_identical": 64009,
+  "cohorts": {
+    "test_in": 47593,
+    "test_city": 3377,
+    "test_region": 13039,
+    "reserved_canton_graubunden": 23057
+  },
+  "archive_sha256": "0d722d151c98b904ee55db61f51e144013dbf513858ad2e609f1698d7baa4dbb",
+  "max_checkpoint_replay_difference_km": 0.0
+}

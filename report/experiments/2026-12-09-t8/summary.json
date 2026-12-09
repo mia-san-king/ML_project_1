@@ -1,0 +1,1790 @@
+{
+  "inputs": {
+    "sources": {
+      "folds": {
+        "canton_aargau": {
+          "predictions_sha256": "a203db6b11abb58dd817a067555df3ae6ffc0ae3b0869fb44aaa52dc6a40ee51",
+          "diagnostics_sha256": "8c42fec9980a588e2fd691da6645439de638b4d2da0cea842386e299d34ac7f6",
+          "diagnostic_receipt_sha256": "875aae0c72b9a20446ddbe6ac202a77974269040c88c19b06f9ca44e8071f205",
+          "split_sha256": "3e814fa8fe99acbf0d277d9084c4f8c6a49a445630acc13a3f2c3663c12ff57f",
+          "n": 16467,
+          "query_ids_sha256": "6f1149c729f0a444bdc647d25e0062a1d30cd60489d5c730e7b7043e19239b2a"
+        },
+        "canton_appenzell_ausserrhoden": {
+          "predictions_sha256": "3336af6db896fe4753c83c8729b5938e32dd3d901de433552a98e2d38e8cb8de",
+          "diagnostics_sha256": "11241049474fa59728de5d21fe003525e73fe3f10a5bf4a1779b1ba6f220e3d2",
+          "diagnostic_receipt_sha256": "b8a5a63c59043bf4171fdf8ac51177130a8db446f4b196bd832b61dfb66d704d",
+          "split_sha256": "57a3f386da5c04a3dd2aef4f87798739df5b9d03a2b098ff378ed65c0825b01f",
+          "n": 876,
+          "query_ids_sha256": "37d536f274c353263a3954321faaba1cb0accd5b301a60462a7108cea1bfe8ec"
+        },
+        "canton_appenzell_innerrhoden": {
+          "predictions_sha256": "84e22d944dc162f6d8bb923ebcc433831924ff79d8b6db7f6ecc15bb9744750d",
+          "diagnostics_sha256": "83bffd3c6bd3693936f5badaf444c82ef8dd7aa5ce0048704e7de797948321fb",
+          "diagnostic_receipt_sha256": "d100124d7d7eb9b0e07c15455e15f806b934832703d7f21c083e84eeeb5186e6",
+          "split_sha256": "c1b8337abcb7e5618efdd73951971619e8bcf83d75e474a01f644fd86c64c6d1",
+          "n": 854,
+          "query_ids_sha256": "73d95804d56865ba9dce8142396c18b8f783a0988003a88f9d72dd331d7421d1"
+        },
+        "canton_basel_landschaft": {
+          "predictions_sha256": "749de321cb2f3f4b129b79a3707b1e2f7cacde0f8507bd122ec33848a32e87f0",
+          "diagnostics_sha256": "14fcda5838e41a6dde46f9fffef0124cbbf9ffc8ebf8abc2b8e31a324c92b4d6",
+          "diagnostic_receipt_sha256": "a0eb50ce8bd5982d993e2d4d49c1296d0211cbcc993d3b08c3485a8155084207",
+          "split_sha256": "08a0ad30574f1eb5afe499eeae928370cbe7e420bc449dece50c83fc94143b64",
+          "n": 2634,
+          "query_ids_sha256": "b467a3dc8eee04ec8f12e62d0be10228dfd5f9c6d26d6d0c345b035e433251ba"
+        },
+        "canton_basel_stadt": {
+          "predictions_sha256": "b460711ae635d016ad269f8f060b0035b6d3b25832a21005e312fa122de8d9fb",
+          "diagnostics_sha256": "9db765ba4b26a42f9f05aef8d62d7002ca120c7cb72aadc08764de0f1940a975",
+          "diagnostic_receipt_sha256": "f301b0fb5be66cdcf484e9fba561f8f6dfbad41f1296d1b7ee38b1148361a91f",
+          "split_sha256": "cbd66e8752b74157aa0656ca07da58823c0498b2ab11b234859a7cd416d3ae47",
+          "n": 50,
+          "query_ids_sha256": "1e8fe5fb021439504cce46dc24ce36e11ba11931351c990b24161b97cecf7e99"
+        },
+        "canton_bern": {
+          "predictions_sha256": "d1771816acbd5d58d404b541a625dbaa72af4d552a57bc810e348b8ac2745da1",
+          "diagnostics_sha256": "74e0f6fd1869dc4f3716aa70dbe99c9e0eedf373e775e3d11ff1da7c60136b1c",
+          "diagnostic_receipt_sha256": "1358d136ade2420f08f1372b715c38fba50f0b8061592fec5f4b3b8fac1d0bef",
+          "split_sha256": "4be9be1ce086c29d2c8c804d562d54c4c2d3f3959aace09c0076fd4cd9c46180",
+          "n": 19417,
+          "query_ids_sha256": "7233f35a620fe98dc23bedfc5f90b0014bd0cbd0b62b69946b6fd0aa1a0ec605"
+        },
+        "canton_fribourg": {
+          "predictions_sha256": "8a419da32f55ee7bbeab1cefe169ca00861856a4837e618c9c9a65b72638a05b",
+          "diagnostics_sha256": "d79d8684a8a85e48b41bd52a59f5cf82c70a12eb9059202633b4e14e4e755918",
+          "diagnostic_receipt_sha256": "8b9e2ff3ad9524c500e83dbe2a79cebd72b2d8459de650895434c6be116abb71",
+          "split_sha256": "473d053d242cd611e3729875466110335f8e47d23532f738e9455a0d508c29b9",
+          "n": 6367,
+          "query_ids_sha256": "19afde36fb39063deb0b3db4c3bc75c05c2dea06383a63c625faa994428dd950"
+        },
+        "canton_geneve": {
+          "predictions_sha256": "a2447b7e07753f0d408b94ed73217692fbf0240fce63b5b037ed0b7a99e9e56f",
+          "diagnostics_sha256": "ca3c4a64989fcbcf7b983a74efca91e8b89c5c5eb768521452159d99cf410922",
+          "diagnostic_receipt_sha256": "3ac8192966b7b1235588ecee0d3994ba72f6bea0aa92248bac27df7427dc9ecb",
+          "split_sha256": "aa39b68090b1ca772b860dc29d09b47afa2526538adcc8e86b0ef43a55e253ad",
+          "n": 1534,
+          "query_ids_sha256": "dbe9889388e0158bdaf4a560ea57a1cf727b5bf3d2c63e61f8725dab854cfb39"
+        },
+        "canton_glarus": {
+          "predictions_sha256": "ee9b3832490969e2e6c850b19dd7fc37c57535fec105adf130fb75cf22c075ff",
+          "diagnostics_sha256": "20cf1ae0e290621a11be10ed88ce2c214c001a8117f08103ec84f3eafed0d8f7",
+          "diagnostic_receipt_sha256": "f3369f8d53367a00f08b07129cdcaf375cdb93acfa6cb4a8cddf7e6c409114e1",
+          "split_sha256": "86d560e725bb0c1fc6688b2839b846c1a5252c6abe40da02b5650b0784542236",
+          "n": 2059,
+          "query_ids_sha256": "651ac613de5fbba5a18ca7be216aba0bee6b563e1d966ef4c96ab2c608ca6ec0"
+        },
+        "canton_graubunden": {
+          "predictions_sha256": "c8b0932c83ff9c0523bdd9cbf147881d1edfd03b88ebf9ea25620b2a0fb7f8d0",
+          "diagnostics_sha256": "dae3f5bf14fcc7c568f2a1b1dc2748ac6d1cb36d25265d52003f4d3c4dc45aac",
+          "diagnostic_receipt_sha256": "114e47311df5d6194b06c6950b4557af4f64cc7966a8efaa297a93c303238ce9",
+          "split_sha256": "81a2c6304969a18ca749f870435f9fd806f02827daf5195680ed8870275c7c94",
+          "n": 23057,
+          "query_ids_sha256": "42fd8fcd3118a7c17480dc3252152d866dcbaa5109f55c64cef8ad10008efb3e"
+        },
+        "canton_jura": {
+          "predictions_sha256": "0baf1f2365d163f6e8573f2bf3057ce7fa3462dfd9a95451f6c8ab5219c025bf",
+          "diagnostics_sha256": "ae9bc9f5fc771a4958fd037b9399422bb2e7a1d2ade63d498df43c3b3f23f233",
+          "diagnostic_receipt_sha256": "97525d0dc178768bcdc9e6260af48cbcc22eb46dbce43a5fbd31d39f2b05bb8c",
+          "split_sha256": "a7e9433669847ea149990d6a9dc8603718b0793969e35ff9fb9e23c59c88cc92",
+          "n": 809,
+          "query_ids_sha256": "67cad94a1cee60faa642b09db25bd2ab256473eac65c641ff36667d59ce90906"
+        },
+        "canton_lucerne": {
+          "predictions_sha256": "65ecdf68c292b9ad8a43e1ed9ba59e51fb6bac91ba7df3c7eb9be687de9f2aee",
+          "diagnostics_sha256": "9491bf72e9c5b3ffd8df7a413777f34319c18a2a8f6d0984d8025461b17b8457",
+          "diagnostic_receipt_sha256": "72b6efba4f1f29466830ff124bc2fd4f6a2332148df5c161bbc6a27658e1dd61",
+          "split_sha256": "a1aeb678a8d2494677c14e8cd224d03fe89483fa987ef30e5177483662136f74",
+          "n": 5067,
+          "query_ids_sha256": "4d1dd4b7560356529b5e2f7da66f8209a44e77a92d7ef4e7ef14ccc17e5d15c6"
+        },
+        "canton_neuchatel": {
+          "predictions_sha256": "ca1112e0b6f9130042972643ec42d79377f8a6a5ca7b6e152e9c5200c26ab5c3",
+          "diagnostics_sha256": "b0aa71488f97d926959c2639cd0db1e89d66802f2690221e614ef6fbef54f8e9",
+          "diagnostic_receipt_sha256": "e3562e34a27c706d305703a61709705e08ff4c7a0729205b49416952778acb80",
+          "split_sha256": "fcb017817d8bc05e9c5aa9a3886d26c98f3ccc86050e85a922775ba427a57e79",
+          "n": 1748,
+          "query_ids_sha256": "048fe769cb056acb711ea2e23af9801db94e1ff6777188c4cb2e569c1456a364"
+        },
+        "canton_nidwalden": {
+          "predictions_sha256": "fde11893307967bbd1cb81a964e7230db9c8908bedd811c06964d4aca0dbbe9f",
+          "diagnostics_sha256": "5a665f6f4fffca83e8f997c8ee2ddd1d06df841aeefd0f215e4addf1a0b9ebf4",
+          "diagnostic_receipt_sha256": "2d7698ea1fbdf46bab44a6bfe082194ad38b293c5e460ca68fdbd2f7d3b93c83",
+          "split_sha256": "77bc2170a352e6af91a72596662792aec0c971915d9d4035f4c1e726128dbb65",
+          "n": 1044,
+          "query_ids_sha256": "f5d53545552c9f5918a4544b0f54cf3b26445e8ed709cbc00e47ed9fc8c749c1"
+        },
+        "canton_obwalden": {
+          "predictions_sha256": "154acd7ab755ae3997461e19a677a91d9f7c06fc609a7cb97c54c7a501ed1be4",
+          "diagnostics_sha256": "c75e1956cf879bf07402e0fc8f56f7c0ded9a306a78bf46a9ca52004f7c99a22",
+          "diagnostic_receipt_sha256": "895ddb3ef47f11e30abc791b4dee73756dfebe4b811c7e690d562154272636c8",
+          "split_sha256": "48b1c293550067be3e6405685d13d3d1e87ab15e820d7379f6a217c7454cc5a0",
+          "n": 1310,
+          "query_ids_sha256": "93747840a6dc2929d28adc93ade9001ab3d0a1126e6faf6f4d970d6054e2e50c"
+        },
+        "canton_sankt_gallen": {
+          "predictions_sha256": "9e340ffa4e056de602b66b426b419c52a99d7b1e55853efcf7c1a4048cacc498",
+          "diagnostics_sha256": "730f5210a57f6deb910a766d9b07b1d6ebe46fc46c718a9ef9af2c82601715a7",
+          "diagnostic_receipt_sha256": "6aac727063078ced93a9bef634b6878a557ab69a62eae501a94011bcfaccd190",
+          "split_sha256": "43d23ee1e19cfd4ee7825fc694618ac34e38702522c447019b288aa6956473a8",
+          "n": 11466,
+          "query_ids_sha256": "4f02caee80f1023020a5102f40d521ae60a07d64e76102f1dffd10f2ab7967d9"
+        },
+        "canton_schaffhausen": {
+          "predictions_sha256": "2b22dc3f99b460007b255b5b101e568473e290ec2a469c0e001e78413256bbfc",
+          "diagnostics_sha256": "04066016152580b554aff3c36aa57aaa637693065fa97e262b110bb4a7424be3",
+          "diagnostic_receipt_sha256": "76beae85abe6ff599ec83da40057f492c95528245050f0867e311a447c17864c",
+          "split_sha256": "ae3e25d03c7c21bb2042ec39b971f2a029861a72c808a5d21a4dba5c2c7eee46",
+          "n": 2330,
+          "query_ids_sha256": "15c9e459e26c154e7c4d894e06557b4943a614355fca0ca80875da27b8b155de"
+        },
+        "canton_schwyz": {
+          "predictions_sha256": "5fdd5384099549113d265b515b0b511d54e8872f4de8673405555bb38e4de4e3",
+          "diagnostics_sha256": "08669ecb1d8443bf79e93d0d7e530f72a0f047b462e9d680f8c6117825196cea",
+          "diagnostic_receipt_sha256": "012ec3c186df73f1d0bb6f8f15baa2cdcf807cd19197dda2e31df74c3ec78db7",
+          "split_sha256": "c8de30a90342c02c2b827d0eb4263b279b45dc4da42f0598900a7edb172713f3",
+          "n": 4232,
+          "query_ids_sha256": "d6dd86a0a360c23ade9e4388e9f7d3b1fc51dfac3e73e272d58699cabef8ec12"
+        },
+        "canton_solothurn": {
+          "predictions_sha256": "a2a1cc2bfaa4ded38c20d6d1a4ca17c39ebd468b22d0d80cddc62825c7713722",
+          "diagnostics_sha256": "7a261ffdf96b84bf702fa21d95f9d8dc97bef30febf69411c3ec6ef8f1ed0bad",
+          "diagnostic_receipt_sha256": "ec3295643d0c1d0c9fe10dcac971c90faf7fc355f46dce8aad15205219a7ce5d",
+          "split_sha256": "f5046b4031606e93d3d11c9d96c6ffe8a16498d8983c037712af49dfb89898b2",
+          "n": 4175,
+          "query_ids_sha256": "8e40c212ab2ac0e22e7c2b4057eb7e120a82aea2208e3f0636779beb4b547f5b"
+        },
+        "canton_thurgau": {
+          "predictions_sha256": "68b3b97ae52f9e34c38b0de9b52d4d132e8075637ae3e42657d99a8aa6b4329a",
+          "diagnostics_sha256": "375a752aa05f7332f587e74fa4328108524dd6b75792e8f42e435eef8165aceb",
+          "diagnostic_receipt_sha256": "735b69b99eb6e43c334bec6f4bdc8f3521a5dc9fc5a5d049713707fdfb22ebd1",
+          "split_sha256": "2454925de5883c0e1400dfd9c2f7d2bdb8f14edac742b301db6da7e87310501b",
+          "n": 6438,
+          "query_ids_sha256": "4e4878b64b309ce7d48c7d8cc890fbc93f0e24386870a81d6ef55b8792d46e8b"
+        },
+        "canton_uri": {
+          "predictions_sha256": "7af54711ae41313bfd3bd5940ac0f35f5fefb471ff7749302c9ba3ea9f21cad9",
+          "diagnostics_sha256": "d11e4183d0f1a13f1bf478021ce186d9a18b380fd96709d2ed059fa15068723d",
+          "diagnostic_receipt_sha256": "7636333ba765eecd71803bb167ce37e600d5e92a74766000e425c808c3af6f87",
+          "split_sha256": "e39f6f19ab0f2e0efc2b505f4ab670f912412e53e3c440a81f9e652dbf14aa3c",
+          "n": 625,
+          "query_ids_sha256": "8a1298891b751ed1ebc2f2d433f5268275d02f5af36c7f3629507955d1aabec0"
+        },
+        "canton_valais": {
+          "predictions_sha256": "a4dd73d32663c45f171f32f357b89ccff44450eab0c62f9c8b78e9a2dfffaed8",
+          "diagnostics_sha256": "863cf0fcec29f482e1ab80fc6c62a65a882fc621a6a427ccd50bc4d028b4f974",
+          "diagnostic_receipt_sha256": "fa4d8a9114963fc0121ebd93f718a57e15776c6c5f65cabe57c39d56fbffce12",
+          "split_sha256": "a8a00c3ef57715d9185f4e45c4f18d453e807efb9d56562802e6832d59c73e95",
+          "n": 22806,
+          "query_ids_sha256": "c4cbe928a584e34a67d7f866591e1b3e9e3d089d57e6810c0346b61de0ac6a58"
+        },
+        "canton_vaud": {
+          "predictions_sha256": "7e24eb7a59249d0742d2c85e85728a53ec22a6f918d4a056d3a534cf96ac2107",
+          "diagnostics_sha256": "982497769684e2a1fec228d772754eeaf0d05ec0a1c0bc75c786b2672b0c8207",
+          "diagnostic_receipt_sha256": "81d0ae2f46578ade2e99fc885103a59c7bda551b85825f6588691e004ef1c284",
+          "split_sha256": "16d8b6efec4f752832848dbf300e28c2158b242c6d42e639ed8512d7d2a8e29b",
+          "n": 11490,
+          "query_ids_sha256": "459725536396f6f29ed2b423df05fb45718df9b08d70448c54620e1e47468d98"
+        },
+        "canton_zug": {
+          "predictions_sha256": "887a7571eca70baac9f38a648e542df2961cf2ff476611c9e4cf78b24e133d95",
+          "diagnostics_sha256": "15b98d486b4952c450ab4fad1b43b98202764d76ef0d5b49f577f988fdaec29c",
+          "diagnostic_receipt_sha256": "c9c74bc2e20a445b204ae3dd72a4a3b4780e34e47fde767cd6dd27ec78a6149b",
+          "split_sha256": "28be1ceca20d8fd75048c85b3fcb90dbf84e8e4c1d940bb64ba770ec908d8165",
+          "n": 2740,
+          "query_ids_sha256": "de603020cdb100e9741f0ce174ffe5518ba41561a66590a8ebe59a3401910d56"
+        },
+        "canton_zurich": {
+          "predictions_sha256": "a1e58adc15fa165b44ac9329dfdfd7b80877906b4c0ed90529b5cee5569cbdcc",
+          "diagnostics_sha256": "1e75fdccc01f97d8de1301cb95566e7f2d0549c0935661ed28f302eef74cfa3a",
+          "diagnostic_receipt_sha256": "e294010499f466eae0abc1c33a67ee650ab50a793aeb884d87ab07e448bd7781",
+          "split_sha256": "96ccc09d1cbe1ef83e69783aa1b6766e471d44510f22386bef613cdb861adc77",
+          "n": 43905,
+          "query_ids_sha256": "b5ca7ba37c03b52ed1426125deaf64b53cfd0db0ba6858c679ca0ebf40fc1117"
+        },
+        "official": {
+          "predictions_sha256": "7bf6727608d8e6436340dca5dc5afb4fe1ac35847027ac656a2c1f591bf34169",
+          "diagnostics_sha256": "39868e419dc373c1732363b793a681eb8ca7bb0eb2736182dfb24a75d240548a",
+          "diagnostic_receipt_sha256": "fe1f103c82c200542e26407dbde6426551456e5f8a51dedb7b956cb1556bb5a8",
+          "split_sha256": "de72e4ef2119f2712b33ac528deee69cf48c94b04887f0cfcaa429073ef42f4b",
+          "n": 64009,
+          "query_ids_sha256": "ed7ea98bee0d9d6b7e9dc97a17fe63fded87557df884e3c01bcced5119cf70cf"
+        }
+      },
+      "comparators": {
+        "T7_previous_expected_km": "371d0e5dddab86e1d22988ee408da60c1b080a3ab4045396a3ee27d0b213cef2",
+        "T7_canton_expected_km": "7a7bcca085939433b2fd5f91ba8ed980a1272b1a5d5f25b513171d6a07967eff"
+      },
+      "canton_manifest_sha256": "82070148b4ca0a72266e88e9874ffb5987aa195ee26b74bac808d0f9a7180fd6",
+      "official_baseline_summary_sha256": "23eecf9cec413264e902794a655954d2ee93faf6696d302e980eee358a3c64ed",
+      "metadata_sha256": "ca51dd23bcb61268e9da2cdcbb467df4d22c5b42eb7dc703e25aa5b3117e0ca7"
+    },
+    "features": [
+      "T5_lat_pred",
+      "T5_lon_pred",
+      "t5_visual_rank",
+      "t5_t3_score",
+      "t5_location_cosine",
+      "t5_visual_top1",
+      "t5_visual_top1_minus_top2",
+      "t5_visual_top1_minus_50",
+      "t5_visual_std",
+      "t5_winner_visual_score",
+      "t5_candidate_median_km",
+      "t5_candidate_p90_km",
+      "t5_candidate_within5_frac",
+      "t5_candidate_within25_frac"
+    ],
+    "options": {
+      "epochs": 80,
+      "patience": 8,
+      "batch_size": 512,
+      "seed": 42,
+      "device": "cpu"
+    },
+    "source_sha256": {
+      "experiment": "fd1b7f6d56cb5f9c23ccfeeaa04d54590b3b3404c6072d2dccde7c8d1ba7a198",
+      "model": "7135b62c977411088c5df7abb3426fadf63d9d16a5dbdf3f28bda65dbebe8b59",
+      "diagnostics": "4440f1b8747493ef016c0dc1074332440cac0ad40657dad173313a1398ff9479"
+    }
+  },
+  "target": "T5 great-circle distance to the true location in km. Each row is one original query image.",
+  "protocol": "T8 only receives signals available from T5 at inference. Its internal checkpoint selection holds out complete development cantons; its final training includes all 24 development cantons. Graub\u00fcnden and official tests never select epochs or model weights. The frozen upstream Gao encoder could have seen photos in internal development cantons during its original supervised training; official Ticino was outside its training set. Official test performance has previously been inspected.",
+  "metrics_definition": "RMSE and MAE concern estimates of T5 error, not coordinate accuracy. Bias is estimated minus observed km. Calibration uses quantiles of the estimates within each evaluation cohort; identical scores stay together. Mean and median baselines are fitted on the training rows for that stage. T7 comparisons may also use T4 and are reported only for matching IDs and identical T5 outputs.",
+  "selection": {
+    "validation_cantons": [
+      "canton_appenzell_ausserrhoden",
+      "canton_lucerne",
+      "canton_schaffhausen",
+      "canton_solothurn"
+    ],
+    "training_rows": 157995,
+    "validation_rows": 12448,
+    "training_ids_sha256": "998755820b4d3cf5ad5a99da422ba8becbbf0063dff0fd2ac70805a0cc685060",
+    "validation_ids_sha256": "80b5519ae803b630e4c8bddcc9a37bc33776abce2772707603207a7f6c065983",
+    "criterion": "validation RMSE (km)",
+    "best_epoch": 2
+  },
+  "final_training": {
+    "n": 170443,
+    "regions": {
+      "canton_aargau": 16467,
+      "canton_appenzell_ausserrhoden": 876,
+      "canton_appenzell_innerrhoden": 854,
+      "canton_basel_landschaft": 2634,
+      "canton_basel_stadt": 50,
+      "canton_bern": 19417,
+      "canton_fribourg": 6367,
+      "canton_geneve": 1534,
+      "canton_glarus": 2059,
+      "canton_jura": 809,
+      "canton_lucerne": 5067,
+      "canton_neuchatel": 1748,
+      "canton_nidwalden": 1044,
+      "canton_obwalden": 1310,
+      "canton_sankt_gallen": 11466,
+      "canton_schaffhausen": 2330,
+      "canton_schwyz": 4232,
+      "canton_solothurn": 4175,
+      "canton_thurgau": 6438,
+      "canton_uri": 625,
+      "canton_valais": 22806,
+      "canton_vaud": 11490,
+      "canton_zug": 2740,
+      "canton_zurich": 43905
+    },
+    "ids_sha256": "2f76924a30f9479224bdfb54d6a053ddeb8efc8b425e3846b792bca25b4d9efe",
+    "target_mean_km": 80.43753290307461,
+    "target_median_km": 63.7596105463178
+  },
+  "metrics": {
+    "development_validation": {
+      "T8_expected_km": {
+        "n": 12448,
+        "predicted_mean_km": 74.09492539715951,
+        "observed_mean_km": 61.08648277258033,
+        "observed_median_km": 51.88090360763826,
+        "rmse_km": 32.994958220903946,
+        "mae_km": 26.596765324772726,
+        "bias_km": 13.008442624579178,
+        "spearman": 0.44919641143468186,
+        "calibration": [
+          {
+            "n": 2490,
+            "predicted_mean_km": 53.738472498085606,
+            "observed_mean_km": 43.25073231489309,
+            "observed_median_km": 39.74730587799285
+          },
+          {
+            "n": 2489,
+            "predicted_mean_km": 61.704824623117105,
+            "observed_mean_km": 48.92540691159436,
+            "observed_median_km": 44.44883579350235
+          },
+          {
+            "n": 2490,
+            "predicted_mean_km": 69.2384847587371,
+            "observed_mean_km": 54.5638426525198,
+            "observed_median_km": 49.18535493454061
+          },
+          {
+            "n": 2489,
+            "predicted_mean_km": 79.64436609460533,
+            "observed_mean_km": 63.74454570256077,
+            "observed_median_km": 60.642011444372464
+          },
+          {
+            "n": 2490,
+            "predicted_mean_km": 106.14573175820959,
+            "observed_mean_km": 94.94406981027701,
+            "observed_median_km": 87.15765536076628
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 2490,
+            "predicted_mean_km": 53.738472498085606,
+            "observed_mean_km": 43.25073231489309,
+            "observed_median_km": 39.74730587799285
+          },
+          "high": {
+            "n": 2490,
+            "predicted_mean_km": 106.14573175820959,
+            "observed_mean_km": 94.94406981027701,
+            "observed_median_km": 87.15765536076628
+          },
+          "observed_mean_gap_km": 51.69333749538392
+        }
+      },
+      "train_mean_expected_km": {
+        "n": 12448,
+        "predicted_mean_km": 81.96214996073081,
+        "observed_mean_km": 61.08648277258033,
+        "observed_median_km": 51.88090360763826,
+        "rmse_km": 42.47458460049819,
+        "mae_km": 35.74624057258451,
+        "bias_km": 20.875667188150498,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 12448,
+            "predicted_mean_km": 81.96214996073081,
+            "observed_mean_km": 61.08648277258033,
+            "observed_median_km": 51.88090360763826
+          }
+        ],
+        "risk_groups": null
+      },
+      "train_median_expected_km": {
+        "n": 12448,
+        "predicted_mean_km": 64.59165888776992,
+        "observed_mean_km": 61.08648277258033,
+        "observed_median_km": 51.88090360763826,
+        "rmse_km": 37.156198891072684,
+        "mae_km": 28.851627555275535,
+        "bias_km": 3.5051761151896073,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 12448,
+            "predicted_mean_km": 64.59165888776992,
+            "observed_mean_km": 61.08648277258033,
+            "observed_median_km": 51.88090360763826
+          }
+        ],
+        "risk_groups": null
+      }
+    },
+    "reserved_canton_graubunden": {
+      "T8_expected_km": {
+        "n": 23057,
+        "predicted_mean_km": 73.6894454393537,
+        "observed_mean_km": 142.5643448186292,
+        "observed_median_km": 143.36234670559946,
+        "rmse_km": 87.19078436218972,
+        "mae_km": 76.87226059104273,
+        "bias_km": -68.8748993792755,
+        "spearman": 0.16896842834382694,
+        "calibration": [
+          {
+            "n": 4612,
+            "predicted_mean_km": 53.74028650202755,
+            "observed_mean_km": 137.5730267230665,
+            "observed_median_km": 131.78755805472895
+          },
+          {
+            "n": 4611,
+            "predicted_mean_km": 61.5396170449655,
+            "observed_mean_km": 136.89362208048792,
+            "observed_median_km": 134.02768548735096
+          },
+          {
+            "n": 4611,
+            "predicted_mean_km": 68.76266795853114,
+            "observed_mean_km": 139.3944755779795,
+            "observed_median_km": 141.2660425355269
+          },
+          {
+            "n": 4611,
+            "predicted_mean_km": 79.25066947233803,
+            "observed_mean_km": 138.61165546257388,
+            "observed_median_km": 147.01210490636825
+          },
+          {
+            "n": 4612,
+            "predicted_mean_km": 105.15148938849813,
+            "observed_mean_km": 160.34617033721364,
+            "observed_median_km": 178.9838805548423
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 4612,
+            "predicted_mean_km": 53.74028650202755,
+            "observed_mean_km": 137.5730267230665,
+            "observed_median_km": 131.78755805472895
+          },
+          "high": {
+            "n": 4612,
+            "predicted_mean_km": 105.15148938849813,
+            "observed_mean_km": 160.34617033721364,
+            "observed_median_km": 178.9838805548423
+          },
+          "observed_mean_gap_km": 22.77314361414713
+        }
+      },
+      "train_mean_expected_km": {
+        "n": 23057,
+        "predicted_mean_km": 80.43753290307463,
+        "observed_mean_km": 142.5643448186292,
+        "observed_median_km": 143.36234670559946,
+        "rmse_km": 82.43206910524336,
+        "mae_km": 69.7178974200371,
+        "bias_km": -62.126811915554605,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 23057,
+            "predicted_mean_km": 80.43753290307463,
+            "observed_mean_km": 142.5643448186292,
+            "observed_median_km": 143.36234670559946
+          }
+        ],
+        "risk_groups": null
+      },
+      "train_median_expected_km": {
+        "n": 23057,
+        "predicted_mean_km": 63.75961054631781,
+        "observed_mean_km": 142.5643448186292,
+        "observed_median_km": 143.36234670559946,
+        "rmse_km": 95.63206262499273,
+        "mae_km": 82.81637082606203,
+        "bias_km": -78.8047342723114,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 23057,
+            "predicted_mean_km": 63.75961054631781,
+            "observed_mean_km": 142.5643448186292,
+            "observed_median_km": 143.36234670559946
+          }
+        ],
+        "risk_groups": null
+      },
+      "T7_canton_expected_km": {
+        "n": 23057,
+        "predicted_mean_km": 78.3954499064599,
+        "observed_mean_km": 142.5643448186292,
+        "observed_median_km": 143.36234670559946,
+        "rmse_km": 86.010273715802,
+        "mae_km": 76.01076585252855,
+        "bias_km": -64.1688949121693,
+        "spearman": 0.04088979806234822,
+        "calibration": [
+          {
+            "n": 4612,
+            "predicted_mean_km": 59.21162828341238,
+            "observed_mean_km": 142.14391881937843,
+            "observed_median_km": 141.06518252628933
+          },
+          {
+            "n": 4611,
+            "predicted_mean_km": 66.85715997226049,
+            "observed_mean_km": 137.75303161093058,
+            "observed_median_km": 134.18193040093044
+          },
+          {
+            "n": 4611,
+            "predicted_mean_km": 73.69558262315465,
+            "observed_mean_km": 143.58419970472409,
+            "observed_median_km": 143.4047097128551
+          },
+          {
+            "n": 4611,
+            "predicted_mean_km": 83.70330021741137,
+            "observed_mean_km": 150.86308113482923,
+            "observed_median_km": 160.74036443245222
+          },
+          {
+            "n": 4612,
+            "predicted_mean_km": 108.50720846491873,
+            "observed_mean_km": 138.47847011686451,
+            "observed_median_km": 164.60153255366816
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 4612,
+            "predicted_mean_km": 59.21162828341238,
+            "observed_mean_km": 142.14391881937843,
+            "observed_median_km": 141.06518252628933
+          },
+          "high": {
+            "n": 4612,
+            "predicted_mean_km": 108.50720846491873,
+            "observed_mean_km": 138.47847011686451,
+            "observed_median_km": 164.60153255366816
+          },
+          "observed_mean_gap_km": -3.6654487025139133
+        }
+      }
+    },
+    "test_city": {
+      "T8_expected_km": {
+        "n": 3377,
+        "predicted_mean_km": 76.16255754601295,
+        "observed_mean_km": 81.57203172681926,
+        "observed_median_km": 93.49027204055666,
+        "rmse_km": 35.81399444013673,
+        "mae_km": 30.34722106241842,
+        "bias_km": -5.409474180806306,
+        "spearman": 0.307692920836004,
+        "calibration": [
+          {
+            "n": 676,
+            "predicted_mean_km": 51.12272562218841,
+            "observed_mean_km": 74.20890467472992,
+            "observed_median_km": 80.91852515483824
+          },
+          {
+            "n": 675,
+            "predicted_mean_km": 60.971018851951314,
+            "observed_mean_km": 72.11963114550366,
+            "observed_median_km": 85.36188637897305
+          },
+          {
+            "n": 675,
+            "predicted_mean_km": 70.53324618869358,
+            "observed_mean_km": 77.04607210442197,
+            "observed_median_km": 93.78137625617897
+          },
+          {
+            "n": 675,
+            "predicted_mean_km": 83.01803214744285,
+            "observed_mean_km": 85.98373735161853,
+            "observed_median_km": 95.07480284193183
+          },
+          {
+            "n": 676,
+            "predicted_mean_km": 115.1471060803656,
+            "observed_mean_km": 98.48766150193624,
+            "observed_median_km": 95.43153299955328
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 676,
+            "predicted_mean_km": 51.12272562218841,
+            "observed_mean_km": 74.20890467472992,
+            "observed_median_km": 80.91852515483824
+          },
+          "high": {
+            "n": 676,
+            "predicted_mean_km": 115.1471060803656,
+            "observed_mean_km": 98.48766150193624,
+            "observed_median_km": 95.43153299955328
+          },
+          "observed_mean_gap_km": 24.278756827206323
+        }
+      },
+      "train_mean_expected_km": {
+        "n": 3377,
+        "predicted_mean_km": 80.4375329030746,
+        "observed_mean_km": 81.57203172681926,
+        "observed_median_km": 93.49027204055666,
+        "rmse_km": 33.33801409458205,
+        "mae_km": 26.837002446706013,
+        "bias_km": -1.1344988237446476,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 3377,
+            "predicted_mean_km": 80.4375329030746,
+            "observed_mean_km": 81.57203172681926,
+            "observed_median_km": 93.49027204055666
+          }
+        ],
+        "risk_groups": null
+      },
+      "train_median_expected_km": {
+        "n": 3377,
+        "predicted_mean_km": 63.759610546317816,
+        "observed_mean_km": 81.57203172681926,
+        "observed_median_km": 93.49027204055666,
+        "rmse_km": 37.781191676561114,
+        "mae_km": 33.777742554385405,
+        "bias_km": -17.812421180501456,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 3377,
+            "predicted_mean_km": 63.759610546317816,
+            "observed_mean_km": 81.57203172681926,
+            "observed_median_km": 93.49027204055666
+          }
+        ],
+        "risk_groups": null
+      },
+      "T7_previous_expected_km": {
+        "n": 3377,
+        "predicted_mean_km": 90.0926748686539,
+        "observed_mean_km": 81.57203172681926,
+        "observed_median_km": 93.49027204055666,
+        "rmse_km": 42.993641253988706,
+        "mae_km": 34.919138607359734,
+        "bias_km": 8.520643141834645,
+        "spearman": 0.12425930066095216,
+        "calibration": [
+          {
+            "n": 676,
+            "predicted_mean_km": 53.190368782967035,
+            "observed_mean_km": 88.12821200519937,
+            "observed_median_km": 87.77010056741611
+          },
+          {
+            "n": 675,
+            "predicted_mean_km": 68.58558659093708,
+            "observed_mean_km": 73.2538255226948,
+            "observed_median_km": 81.98481220568557
+          },
+          {
+            "n": 677,
+            "predicted_mean_km": 87.93560501980059,
+            "observed_mean_km": 68.32006528267104,
+            "observed_median_km": 90.01938907137696
+          },
+          {
+            "n": 677,
+            "predicted_mean_km": 107.0172380672321,
+            "observed_mean_km": 83.6571135285297,
+            "observed_median_km": 94.83870802419946
+          },
+          {
+            "n": 672,
+            "predicted_mean_km": 133.94036907046853,
+            "observed_mean_km": 94.58213920082137,
+            "observed_median_km": 95.17837142415097
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 676,
+            "predicted_mean_km": 53.190368782967035,
+            "observed_mean_km": 88.12821200519937,
+            "observed_median_km": 87.77010056741611
+          },
+          "high": {
+            "n": 672,
+            "predicted_mean_km": 133.94036907046853,
+            "observed_mean_km": 94.58213920082137,
+            "observed_median_km": 95.17837142415097
+          },
+          "observed_mean_gap_km": 6.453927195622001
+        }
+      },
+      "T7_canton_expected_km": {
+        "n": 3377,
+        "predicted_mean_km": 76.1930282962513,
+        "observed_mean_km": 81.57203172681926,
+        "observed_median_km": 93.49027204055666,
+        "rmse_km": 38.22152400609117,
+        "mae_km": 33.45594474984673,
+        "bias_km": -5.379003430567961,
+        "spearman": 0.12283019248460804,
+        "calibration": [
+          {
+            "n": 676,
+            "predicted_mean_km": 55.53093145203913,
+            "observed_mean_km": 83.91923295868659,
+            "observed_median_km": 87.7684749083481
+          },
+          {
+            "n": 675,
+            "predicted_mean_km": 63.01156831737947,
+            "observed_mean_km": 81.24100157778713,
+            "observed_median_km": 93.90352708865143
+          },
+          {
+            "n": 675,
+            "predicted_mean_km": 70.64875736088773,
+            "observed_mean_km": 75.84816698953671,
+            "observed_median_km": 94.14968795707782
+          },
+          {
+            "n": 675,
+            "predicted_mean_km": 79.96352637906898,
+            "observed_mean_km": 74.77878462867233,
+            "observed_median_km": 94.1153155674583
+          },
+          {
+            "n": 676,
+            "predicted_mean_km": 111.78823484639089,
+            "observed_mean_km": 92.0539663522176,
+            "observed_median_km": 95.33351934201586
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 676,
+            "predicted_mean_km": 55.53093145203913,
+            "observed_mean_km": 83.91923295868659,
+            "observed_median_km": 87.7684749083481
+          },
+          "high": {
+            "n": 676,
+            "predicted_mean_km": 111.78823484639089,
+            "observed_mean_km": 92.0539663522176,
+            "observed_median_km": 95.33351934201586
+          },
+          "observed_mean_gap_km": 8.134733393531008
+        }
+      }
+    },
+    "test_in": {
+      "T8_expected_km": {
+        "n": 47593,
+        "predicted_mean_km": 75.25330614296719,
+        "observed_mean_km": 39.98683417644539,
+        "observed_median_km": 21.085100559918406,
+        "rmse_km": 58.22005181902639,
+        "mae_km": 49.96332918853001,
+        "bias_km": 35.2664719665218,
+        "spearman": 0.2589443266937397,
+        "calibration": [
+          {
+            "n": 9519,
+            "predicted_mean_km": 48.8464085658767,
+            "observed_mean_km": 22.015024696089426,
+            "observed_median_km": 12.686604440165299
+          },
+          {
+            "n": 9518,
+            "predicted_mean_km": 57.611614402439145,
+            "observed_mean_km": 31.011041491849287,
+            "observed_median_km": 16.792563076821338
+          },
+          {
+            "n": 9519,
+            "predicted_mean_km": 66.79149146029422,
+            "observed_mean_km": 40.05305173828455,
+            "observed_median_km": 23.436116687393174
+          },
+          {
+            "n": 9518,
+            "predicted_mean_km": 81.83400271584642,
+            "observed_mean_km": 46.73825422301283,
+            "observed_median_km": 29.694340185344714
+          },
+          {
+            "n": 9519,
+            "predicted_mean_km": 121.18185157908125,
+            "observed_mean_km": 60.11656505585694,
+            "observed_median_km": 39.08842082439636
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 9519,
+            "predicted_mean_km": 48.8464085658767,
+            "observed_mean_km": 22.015024696089426,
+            "observed_median_km": 12.686604440165299
+          },
+          "high": {
+            "n": 9519,
+            "predicted_mean_km": 121.18185157908125,
+            "observed_mean_km": 60.11656505585694,
+            "observed_median_km": 39.08842082439636
+          },
+          "observed_mean_gap_km": 38.10154035976751
+        }
+      },
+      "train_mean_expected_km": {
+        "n": 47593,
+        "predicted_mean_km": 80.43753290307461,
+        "observed_mean_km": 39.98683417644539,
+        "observed_median_km": 21.085100559918406,
+        "rmse_km": 61.702097895519735,
+        "mae_km": 56.39434765015714,
+        "bias_km": 40.45069872662922,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 47593,
+            "predicted_mean_km": 80.43753290307461,
+            "observed_mean_km": 39.98683417644539,
+            "observed_median_km": 21.085100559918406
+          }
+        ],
+        "risk_groups": null
+      },
+      "train_median_expected_km": {
+        "n": 47593,
+        "predicted_mean_km": 63.7596105463178,
+        "observed_mean_km": 39.98683417644539,
+        "observed_median_km": 21.085100559918406,
+        "rmse_km": 52.30711953040181,
+        "mae_km": 45.726195517069236,
+        "bias_km": 23.772776369872403,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 47593,
+            "predicted_mean_km": 63.7596105463178,
+            "observed_mean_km": 39.98683417644539,
+            "observed_median_km": 21.085100559918406
+          }
+        ],
+        "risk_groups": null
+      },
+      "T7_previous_expected_km": {
+        "n": 47593,
+        "predicted_mean_km": 70.82342747708338,
+        "observed_mean_km": 39.98683417644539,
+        "observed_median_km": 21.085100559918406,
+        "rmse_km": 54.558903644711236,
+        "mae_km": 46.5202853406481,
+        "bias_km": 30.83659330063798,
+        "spearman": 0.2618947350978255,
+        "calibration": [
+          {
+            "n": 9519,
+            "predicted_mean_km": 42.85974181270716,
+            "observed_mean_km": 25.078864462486997,
+            "observed_median_km": 11.641356789425922
+          },
+          {
+            "n": 9518,
+            "predicted_mean_km": 56.115318596117,
+            "observed_mean_km": 32.200583901189454,
+            "observed_median_km": 19.233660352310103
+          },
+          {
+            "n": 9520,
+            "predicted_mean_km": 64.63426564240211,
+            "observed_mean_km": 35.90956119096538,
+            "observed_median_km": 22.73055799555074
+          },
+          {
+            "n": 9517,
+            "predicted_mean_km": 78.4252251806828,
+            "observed_mean_km": 44.524789932845444,
+            "observed_median_km": 26.243443763385482
+          },
+          {
+            "n": 9519,
+            "predicted_mean_km": 112.08328839621825,
+            "observed_mean_km": 62.22093520755859,
+            "observed_median_km": 40.57540847629946
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 9519,
+            "predicted_mean_km": 42.85974181270716,
+            "observed_mean_km": 25.078864462486997,
+            "observed_median_km": 11.641356789425922
+          },
+          "high": {
+            "n": 9519,
+            "predicted_mean_km": 112.08328839621825,
+            "observed_mean_km": 62.22093520755859,
+            "observed_median_km": 40.57540847629946
+          },
+          "observed_mean_gap_km": 37.14207074507159
+        }
+      },
+      "T7_canton_expected_km": {
+        "n": 47593,
+        "predicted_mean_km": 83.89005233807923,
+        "observed_mean_km": 39.98683417644539,
+        "observed_median_km": 21.085100559918406,
+        "rmse_km": 66.7959393307671,
+        "mae_km": 57.09681114623561,
+        "bias_km": 43.90321816163383,
+        "spearman": 0.13645134205362802,
+        "calibration": [
+          {
+            "n": 9519,
+            "predicted_mean_km": 53.61417929734474,
+            "observed_mean_km": 27.188980278152002,
+            "observed_median_km": 16.231383892079503
+          },
+          {
+            "n": 9518,
+            "predicted_mean_km": 62.83603462613496,
+            "observed_mean_km": 32.84642860332093,
+            "observed_median_km": 19.552243684124036
+          },
+          {
+            "n": 9519,
+            "predicted_mean_km": 73.08860048017586,
+            "observed_mean_km": 41.48866302152687,
+            "observed_median_km": 23.453743911613135
+          },
+          {
+            "n": 9518,
+            "predicted_mean_km": 92.53247926038098,
+            "observed_mean_km": 45.50353057261613,
+            "observed_median_km": 23.540074565612592
+          },
+          {
+            "n": 9519,
+            "predicted_mean_km": 137.37766415086952,
+            "observed_mean_km": 52.906397831006785,
+            "observed_median_km": 25.514940439514646
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 9519,
+            "predicted_mean_km": 53.61417929734474,
+            "observed_mean_km": 27.188980278152002,
+            "observed_median_km": 16.231383892079503
+          },
+          "high": {
+            "n": 9519,
+            "predicted_mean_km": 137.37766415086952,
+            "observed_mean_km": 52.906397831006785,
+            "observed_median_km": 25.514940439514646
+          },
+          "observed_mean_gap_km": 25.717417552854783
+        }
+      }
+    },
+    "test_region": {
+      "T8_expected_km": {
+        "n": 13039,
+        "predicted_mean_km": 89.28135697243175,
+        "observed_mean_km": 94.00259582369802,
+        "observed_median_km": 81.61237782716717,
+        "rmse_km": 48.37100107051738,
+        "mae_km": 39.88726082359576,
+        "bias_km": -4.721238851266277,
+        "spearman": 0.22951558939210662,
+        "calibration": [
+          {
+            "n": 2608,
+            "predicted_mean_km": 55.5012299985242,
+            "observed_mean_km": 86.86078582349792,
+            "observed_median_km": 74.84355946427854
+          },
+          {
+            "n": 2608,
+            "predicted_mean_km": 67.53250822552874,
+            "observed_mean_km": 81.47495757336367,
+            "observed_median_km": 71.81850918686345
+          },
+          {
+            "n": 2607,
+            "predicted_mean_km": 82.3596004695329,
+            "observed_mean_km": 87.44202049632109,
+            "observed_median_km": 70.73368770372868
+          },
+          {
+            "n": 2608,
+            "predicted_mean_km": 101.60727359034533,
+            "observed_mean_km": 99.70766853300965,
+            "observed_median_km": 83.47666069766393
+          },
+          {
+            "n": 2608,
+            "predicted_mean_km": 139.40351853048875,
+            "observed_mean_km": 114.52503113427348,
+            "observed_median_km": 109.85254459621345
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 2608,
+            "predicted_mean_km": 55.5012299985242,
+            "observed_mean_km": 86.86078582349792,
+            "observed_median_km": 74.84355946427854
+          },
+          "high": {
+            "n": 2608,
+            "predicted_mean_km": 139.40351853048875,
+            "observed_mean_km": 114.52503113427348,
+            "observed_median_km": 109.85254459621345
+          },
+          "observed_mean_gap_km": 27.664245310775556
+        }
+      },
+      "train_mean_expected_km": {
+        "n": 13039,
+        "predicted_mean_km": 80.43753290307461,
+        "observed_mean_km": 94.00259582369802,
+        "observed_median_km": 81.61237782716717,
+        "rmse_km": 47.70601361905226,
+        "mae_km": 37.956902321252485,
+        "bias_km": -13.565062920623411,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 13039,
+            "predicted_mean_km": 80.43753290307461,
+            "observed_mean_km": 94.00259582369802,
+            "observed_median_km": 81.61237782716717
+          }
+        ],
+        "risk_groups": null
+      },
+      "train_median_expected_km": {
+        "n": 13039,
+        "predicted_mean_km": 63.75961054631781,
+        "observed_mean_km": 94.00259582369802,
+        "observed_median_km": 81.61237782716717,
+        "rmse_km": 54.831477837721685,
+        "mae_km": 41.33132141725002,
+        "bias_km": -30.24298527738022,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 13039,
+            "predicted_mean_km": 63.75961054631781,
+            "observed_mean_km": 94.00259582369802,
+            "observed_median_km": 81.61237782716717
+          }
+        ],
+        "risk_groups": null
+      },
+      "T7_previous_expected_km": {
+        "n": 13039,
+        "predicted_mean_km": 77.56049201495931,
+        "observed_mean_km": 94.00259582369802,
+        "observed_median_km": 81.61237782716717,
+        "rmse_km": 40.86608930131919,
+        "mae_km": 31.00673735585362,
+        "bias_km": -16.4421038087387,
+        "spearman": 0.5360073491975644,
+        "calibration": [
+          {
+            "n": 2608,
+            "predicted_mean_km": 51.01942223927552,
+            "observed_mean_km": 70.10687718275447,
+            "observed_median_km": 65.65729421018816
+          },
+          {
+            "n": 2608,
+            "predicted_mean_km": 60.043803352083735,
+            "observed_mean_km": 70.59161100328372,
+            "observed_median_km": 65.76356465606995
+          },
+          {
+            "n": 2607,
+            "predicted_mean_km": 70.53517191206234,
+            "observed_mean_km": 84.78400660701203,
+            "observed_median_km": 73.31676442997669
+          },
+          {
+            "n": 2608,
+            "predicted_mean_km": 87.39113878464084,
+            "observed_mean_km": 106.32301903062135,
+            "observed_median_km": 99.83316295377591
+          },
+          {
+            "n": 2608,
+            "predicted_mean_km": 118.81023002902602,
+            "observed_mean_km": 138.20393055968944,
+            "observed_median_km": 143.23956424048998
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 2608,
+            "predicted_mean_km": 51.01942223927552,
+            "observed_mean_km": 70.10687718275447,
+            "observed_median_km": 65.65729421018816
+          },
+          "high": {
+            "n": 2608,
+            "predicted_mean_km": 118.81023002902602,
+            "observed_mean_km": 138.20393055968944,
+            "observed_median_km": 143.23956424048998
+          },
+          "observed_mean_gap_km": 68.09705337693497
+        }
+      },
+      "T7_canton_expected_km": {
+        "n": 13039,
+        "predicted_mean_km": 97.98729523819617,
+        "observed_mean_km": 94.00259582369802,
+        "observed_median_km": 81.61237782716717,
+        "rmse_km": 50.74190563162532,
+        "mae_km": 43.73924990291176,
+        "bias_km": 3.984699414498152,
+        "spearman": 0.23246887129945948,
+        "calibration": [
+          {
+            "n": 2608,
+            "predicted_mean_km": 57.0799251123658,
+            "observed_mean_km": 77.83197961947467,
+            "observed_median_km": 70.40516880637101
+          },
+          {
+            "n": 2608,
+            "predicted_mean_km": 74.00983368003078,
+            "observed_mean_km": 90.34273795985347,
+            "observed_median_km": 81.68255656164308
+          },
+          {
+            "n": 2607,
+            "predicted_mean_km": 94.52776853549616,
+            "observed_mean_km": 93.68388039628923,
+            "observed_median_km": 75.44833876516388
+          },
+          {
+            "n": 2608,
+            "predicted_mean_km": 109.51058993763554,
+            "observed_mean_km": 98.28717621928958,
+            "observed_median_km": 73.41716038654926
+          },
+          {
+            "n": 2608,
+            "predicted_mean_km": 154.80703241981504,
+            "observed_mean_km": 109.8670827167475,
+            "observed_median_km": 103.94239324492472
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 2608,
+            "predicted_mean_km": 57.0799251123658,
+            "observed_mean_km": 77.83197961947467,
+            "observed_median_km": 70.40516880637101
+          },
+          "high": {
+            "n": 2608,
+            "predicted_mean_km": 154.80703241981504,
+            "observed_mean_km": 109.8670827167475,
+            "observed_median_km": 103.94239324492472
+          },
+          "observed_mean_gap_km": 32.03510309727284
+        }
+      }
+    },
+    "official_pooled": {
+      "T8_expected_km": {
+        "n": 64009,
+        "predicted_mean_km": 78.15887093469138,
+        "observed_mean_km": 53.18411468771943,
+        "observed_median_km": 36.244381756523374,
+        "rmse_km": 55.35848607424895,
+        "mae_km": 46.87586566695872,
+        "bias_km": 24.97475624697196,
+        "spearman": 0.31926922617406284,
+        "calibration": [
+          {
+            "n": 12802,
+            "predicted_mean_km": 49.7618906303898,
+            "observed_mean_km": 30.712293117841497,
+            "observed_median_km": 16.09544038833824
+          },
+          {
+            "n": 12802,
+            "predicted_mean_km": 59.39535665161962,
+            "observed_mean_km": 42.62724584347913,
+            "observed_median_km": 26.288908184192916
+          },
+          {
+            "n": 12801,
+            "predicted_mean_km": 69.53306263978105,
+            "observed_mean_km": 52.00003674057591,
+            "observed_median_km": 37.725234896668226
+          },
+          {
+            "n": 12802,
+            "predicted_mean_km": 86.27057820293163,
+            "observed_mean_km": 62.18664186858178,
+            "observed_median_km": 48.348515246063
+          },
+          {
+            "n": 12802,
+            "predicted_mean_km": 125.83279276274085,
+            "observed_mean_km": 78.394263376481,
+            "observed_median_km": 70.15052994009815
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 12802,
+            "predicted_mean_km": 49.7618906303898,
+            "observed_mean_km": 30.712293117841497,
+            "observed_median_km": 16.09544038833824
+          },
+          "high": {
+            "n": 12802,
+            "predicted_mean_km": 125.83279276274085,
+            "observed_mean_km": 78.394263376481,
+            "observed_median_km": 70.15052994009815
+          },
+          "observed_mean_gap_km": 47.68197025863951
+        }
+      },
+      "train_mean_expected_km": {
+        "n": 64009,
+        "predicted_mean_km": 80.43753290307458,
+        "observed_mean_km": 53.18411468771943,
+        "observed_median_km": 36.244381756523374,
+        "rmse_km": 57.90505742789641,
+        "mae_km": 51.079141907282825,
+        "bias_km": 27.253418215355186,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 64009,
+            "predicted_mean_km": 80.43753290307458,
+            "observed_mean_km": 53.18411468771943,
+            "observed_median_km": 36.244381756523374
+          }
+        ],
+        "risk_groups": null
+      },
+      "train_median_expected_km": {
+        "n": 64009,
+        "predicted_mean_km": 63.759610546317816,
+        "observed_mean_km": 53.18411468771943,
+        "observed_median_km": 36.244381756523374,
+        "rmse_km": 52.17363303395844,
+        "mae_km": 44.200555543901,
+        "bias_km": 10.575495858598375,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 64009,
+            "predicted_mean_km": 63.759610546317816,
+            "observed_mean_km": 53.18411468771943,
+            "observed_median_km": 36.244381756523374
+          }
+        ],
+        "risk_groups": null
+      },
+      "T7_previous_expected_km": {
+        "n": 64009,
+        "predicted_mean_km": 73.21241704028071,
+        "observed_mean_km": 53.18411468771943,
+        "observed_median_km": 36.244381756523374,
+        "rmse_km": 51.4876847311121,
+        "mae_km": 42.748031053094,
+        "bias_km": 20.02830235256128,
+        "spearman": 0.33062667576026605,
+        "calibration": [
+          {
+            "n": 12802,
+            "predicted_mean_km": 44.67708260623603,
+            "observed_mean_km": 32.14692567019709,
+            "observed_median_km": 14.792055444735556
+          },
+          {
+            "n": 12803,
+            "predicted_mean_km": 57.443279331682064,
+            "observed_mean_km": 43.19202425704553,
+            "observed_median_km": 32.39451451151768
+          },
+          {
+            "n": 12800,
+            "predicted_mean_km": 66.30447871360678,
+            "observed_mean_km": 46.484367094890075,
+            "observed_median_km": 33.3496085135464
+          },
+          {
+            "n": 12802,
+            "predicted_mean_km": 82.04326961048486,
+            "observed_mean_km": 59.84699994651668,
+            "observed_median_km": 46.79924044393007
+          },
+          {
+            "n": 12802,
+            "predicted_mean_km": 115.59412751407396,
+            "observed_mean_km": 84.24999030803907,
+            "observed_median_km": 82.53496508506136
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 12802,
+            "predicted_mean_km": 44.67708260623603,
+            "observed_mean_km": 32.14692567019709,
+            "observed_median_km": 14.792055444735556
+          },
+          "high": {
+            "n": 12802,
+            "predicted_mean_km": 115.59412751407396,
+            "observed_mean_km": 84.24999030803907,
+            "observed_median_km": 82.53496508506136
+          },
+          "observed_mean_gap_km": 52.10306463784198
+        }
+      },
+      "T7_canton_expected_km": {
+        "n": 64009,
+        "predicted_mean_km": 86.35566029923113,
+        "observed_mean_km": 53.18411468771943,
+        "observed_median_km": 36.244381756523374,
+        "rmse_km": 62.601886292070226,
+        "mae_km": 53.12854970062163,
+        "bias_km": 33.1715456115117,
+        "spearman": 0.2101982167944243,
+        "calibration": [
+          {
+            "n": 12802,
+            "predicted_mean_km": 54.130998854125,
+            "observed_mean_km": 35.95248700649852,
+            "observed_median_km": 23.613924305170602
+          },
+          {
+            "n": 12803,
+            "predicted_mean_km": 64.1844982814361,
+            "observed_mean_km": 44.03898896405751,
+            "observed_median_km": 28.243859783862742
+          },
+          {
+            "n": 12800,
+            "predicted_mean_km": 75.87670746639806,
+            "observed_mean_km": 53.60403179988752,
+            "observed_median_km": 36.5575059124283
+          },
+          {
+            "n": 12802,
+            "predicted_mean_km": 96.91768658921018,
+            "observed_mean_km": 62.135685390508975,
+            "observed_median_km": 43.621653738942534
+          },
+          {
+            "n": 12802,
+            "predicted_mean_km": 140.66850507583084,
+            "observed_mean_km": 70.19016023077286,
+            "observed_median_km": 57.23946533566029
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 12802,
+            "predicted_mean_km": 54.130998854125,
+            "observed_mean_km": 35.95248700649852,
+            "observed_median_km": 23.613924305170602
+          },
+          "high": {
+            "n": 12802,
+            "predicted_mean_km": 140.66850507583084,
+            "observed_mean_km": 70.19016023077286,
+            "observed_median_km": 57.23946533566029
+          },
+          "observed_mean_gap_km": 34.23767322427434
+        }
+      }
+    },
+    "validation_canton_appenzell_ausserrhoden": {
+      "T8_expected_km": {
+        "n": 876,
+        "predicted_mean_km": 68.52648648823778,
+        "observed_mean_km": 53.29445332310138,
+        "observed_median_km": 37.60266547689433,
+        "rmse_km": 44.03625315956146,
+        "mae_km": 36.82158007917085,
+        "bias_km": 15.232033165136382,
+        "spearman": 0.13570732817579942,
+        "calibration": [
+          {
+            "n": 176,
+            "predicted_mean_km": 54.89385383779352,
+            "observed_mean_km": 48.99795947688804,
+            "observed_median_km": 37.49069792589776
+          },
+          {
+            "n": 175,
+            "predicted_mean_km": 59.75395584106445,
+            "observed_mean_km": 45.25345117151487,
+            "observed_median_km": 34.762864730239734
+          },
+          {
+            "n": 175,
+            "predicted_mean_km": 64.53077146257672,
+            "observed_mean_km": 44.1716925829605,
+            "observed_median_km": 35.48463650790352
+          },
+          {
+            "n": 175,
+            "predicted_mean_km": 71.53775974818639,
+            "observed_mean_km": 48.34852347234356,
+            "observed_median_km": 40.818711602768
+          },
+          {
+            "n": 175,
+            "predicted_mean_km": 91.99399230957032,
+            "observed_mean_km": 79.72519130520693,
+            "observed_median_km": 52.4030136437159
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 176,
+            "predicted_mean_km": 54.89385383779352,
+            "observed_mean_km": 48.99795947688804,
+            "observed_median_km": 37.49069792589776
+          },
+          "high": {
+            "n": 175,
+            "predicted_mean_km": 91.99399230957032,
+            "observed_mean_km": 79.72519130520693,
+            "observed_median_km": 52.4030136437159
+          },
+          "observed_mean_gap_km": 30.727231828318892
+        }
+      },
+      "train_mean_expected_km": {
+        "n": 876,
+        "predicted_mean_km": 81.96214996073084,
+        "observed_mean_km": 53.29445332310138,
+        "observed_median_km": 37.60266547689433,
+        "rmse_km": 53.15888712705428,
+        "mae_km": 47.192942388472105,
+        "bias_km": 28.667696637629437,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 876,
+            "predicted_mean_km": 81.96214996073084,
+            "observed_mean_km": 53.29445332310138,
+            "observed_median_km": 37.60266547689433
+          }
+        ],
+        "risk_groups": null
+      },
+      "train_median_expected_km": {
+        "n": 876,
+        "predicted_mean_km": 64.59165888776991,
+        "observed_mean_km": 53.29445332310138,
+        "observed_median_km": 37.60266547689433,
+        "rmse_km": 46.16987441665967,
+        "mae_km": 36.87855110610817,
+        "bias_km": 11.297205564668547,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 876,
+            "predicted_mean_km": 64.59165888776991,
+            "observed_mean_km": 53.29445332310138,
+            "observed_median_km": 37.60266547689433
+          }
+        ],
+        "risk_groups": null
+      }
+    },
+    "validation_canton_lucerne": {
+      "T8_expected_km": {
+        "n": 5067,
+        "predicted_mean_km": 73.6296775732046,
+        "observed_mean_km": 57.21259428979633,
+        "observed_median_km": 54.86020620463486,
+        "rmse_km": 27.916484921964486,
+        "mae_km": 23.124065505440903,
+        "bias_km": 16.41708328340828,
+        "spearman": 0.47917166271493816,
+        "calibration": [
+          {
+            "n": 1014,
+            "predicted_mean_km": 55.35764447800977,
+            "observed_mean_km": 41.781301492575516,
+            "observed_median_km": 37.60952106272796
+          },
+          {
+            "n": 1013,
+            "predicted_mean_km": 63.30482589480672,
+            "observed_mean_km": 49.03247919161029,
+            "observed_median_km": 44.84362816726507
+          },
+          {
+            "n": 1013,
+            "predicted_mean_km": 70.14645809011657,
+            "observed_mean_km": 54.43002532072606,
+            "observed_median_km": 51.8545396804128
+          },
+          {
+            "n": 1013,
+            "predicted_mean_km": 79.33234019905535,
+            "observed_mean_km": 62.864496089941305,
+            "observed_median_km": 66.38051853081281
+          },
+          {
+            "n": 1014,
+            "predicted_mean_km": 99.99912570449257,
+            "observed_mean_km": 77.94943189627135,
+            "observed_median_km": 79.34935959667044
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 1014,
+            "predicted_mean_km": 55.35764447800977,
+            "observed_mean_km": 41.781301492575516,
+            "observed_median_km": 37.60952106272796
+          },
+          "high": {
+            "n": 1014,
+            "predicted_mean_km": 99.99912570449257,
+            "observed_mean_km": 77.94943189627135,
+            "observed_median_km": 79.34935959667044
+          },
+          "observed_mean_gap_km": 36.168130403695834
+        }
+      },
+      "train_mean_expected_km": {
+        "n": 5067,
+        "predicted_mean_km": 81.96214996073083,
+        "observed_mean_km": 57.21259428979633,
+        "observed_median_km": 54.86020620463486,
+        "rmse_km": 35.9579105091897,
+        "mae_km": 29.82143810442482,
+        "bias_km": 24.7495556709345,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 5067,
+            "predicted_mean_km": 81.96214996073083,
+            "observed_mean_km": 57.21259428979633,
+            "observed_median_km": 54.86020620463486
+          }
+        ],
+        "risk_groups": null
+      },
+      "train_median_expected_km": {
+        "n": 5067,
+        "predicted_mean_km": 64.59165888776992,
+        "observed_mean_km": 57.21259428979633,
+        "observed_median_km": 54.86020620463486,
+        "rmse_km": 27.10869632828691,
+        "mae_km": 23.07054257910845,
+        "bias_km": 7.379064597973613,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 5067,
+            "predicted_mean_km": 64.59165888776992,
+            "observed_mean_km": 57.21259428979633,
+            "observed_median_km": 54.86020620463486
+          }
+        ],
+        "risk_groups": null
+      }
+    },
+    "validation_canton_schaffhausen": {
+      "T8_expected_km": {
+        "n": 2330,
+        "predicted_mean_km": 73.59679039885557,
+        "observed_mean_km": 67.46707296728498,
+        "observed_median_km": 46.520084580020786,
+        "rmse_km": 43.15429418645347,
+        "mae_km": 34.29267753806163,
+        "bias_km": 6.1297174315706,
+        "spearman": 0.19908476451117565,
+        "calibration": [
+          {
+            "n": 466,
+            "predicted_mean_km": 51.795507578379095,
+            "observed_mean_km": 47.423528932050395,
+            "observed_median_km": 44.777797845592076
+          },
+          {
+            "n": 466,
+            "predicted_mean_km": 59.765069208431655,
+            "observed_mean_km": 52.94365782330782,
+            "observed_median_km": 46.03733637310981
+          },
+          {
+            "n": 466,
+            "predicted_mean_km": 67.76220302008764,
+            "observed_mean_km": 62.05783391243236,
+            "observed_median_km": 47.215803107027085
+          },
+          {
+            "n": 466,
+            "predicted_mean_km": 78.48461305020705,
+            "observed_mean_km": 61.95511835015103,
+            "observed_median_km": 43.12553970506541
+          },
+          {
+            "n": 466,
+            "predicted_mean_km": 110.17655913717245,
+            "observed_mean_km": 112.95522581848329,
+            "observed_median_km": 79.66321508279856
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 466,
+            "predicted_mean_km": 51.795507578379095,
+            "observed_mean_km": 47.423528932050395,
+            "observed_median_km": 44.777797845592076
+          },
+          "high": {
+            "n": 466,
+            "predicted_mean_km": 110.17655913717245,
+            "observed_mean_km": 112.95522581848329,
+            "observed_median_km": 79.66321508279856
+          },
+          "observed_mean_gap_km": 65.53169688643288
+        }
+      },
+      "train_mean_expected_km": {
+        "n": 2330,
+        "predicted_mean_km": 81.96214996073081,
+        "observed_mean_km": 67.46707296728498,
+        "observed_median_km": 46.520084580020786,
+        "rmse_km": 53.051878690271835,
+        "mae_km": 44.93121950573855,
+        "bias_km": 14.495076993445847,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 2330,
+            "predicted_mean_km": 81.96214996073081,
+            "observed_mean_km": 67.46707296728498,
+            "observed_median_km": 46.520084580020786
+          }
+        ],
+        "risk_groups": null
+      },
+      "train_median_expected_km": {
+        "n": 2330,
+        "predicted_mean_km": 64.59165888776994,
+        "observed_mean_km": 67.46707296728498,
+        "observed_median_km": 46.520084580020786,
+        "rmse_km": 51.11421115159725,
+        "mae_km": 36.56734063595874,
+        "bias_km": -2.875414079515041,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 2330,
+            "predicted_mean_km": 64.59165888776994,
+            "observed_mean_km": 67.46707296728498,
+            "observed_median_km": 46.520084580020786
+          }
+        ],
+        "risk_groups": null
+      }
+    },
+    "validation_canton_solothurn": {
+      "T8_expected_km": {
+        "n": 4175,
+        "predicted_mean_km": 76.10594761374468,
+        "observed_mean_km": 63.862060158532,
+        "observed_median_km": 55.4167804526305,
+        "rmse_km": 29.221391589199992,
+        "mae_km": 24.371078331416673,
+        "bias_km": 12.243887455212663,
+        "spearman": 0.5899386078717388,
+        "calibration": [
+          {
+            "n": 835,
+            "predicted_mean_km": 53.08455208418612,
+            "observed_mean_km": 41.053744801515286,
+            "observed_median_km": 33.01095116377585
+          },
+          {
+            "n": 835,
+            "predicted_mean_km": 61.29215900626725,
+            "observed_mean_km": 47.22110171742243,
+            "observed_median_km": 44.009756925911034
+          },
+          {
+            "n": 835,
+            "predicted_mean_km": 70.19157819005544,
+            "observed_mean_km": 55.866158527068876,
+            "observed_median_km": 52.63354704529754
+          },
+          {
+            "n": 835,
+            "predicted_mean_km": 82.95244110472902,
+            "observed_mean_km": 69.46186813016456,
+            "observed_median_km": 66.62829103578957
+          },
+          {
+            "n": 835,
+            "predicted_mean_km": 113.00900768348556,
+            "observed_mean_km": 105.70742761648893,
+            "observed_median_km": 107.81251922802437
+          }
+        ],
+        "risk_groups": {
+          "low": {
+            "n": 835,
+            "predicted_mean_km": 53.08455208418612,
+            "observed_mean_km": 41.053744801515286,
+            "observed_median_km": 33.01095116377585
+          },
+          "high": {
+            "n": 835,
+            "predicted_mean_km": 113.00900768348556,
+            "observed_mean_km": 105.70742761648893,
+            "observed_median_km": 107.81251922802437
+          },
+          "observed_mean_gap_km": 64.65368281497365
+        }
+      },
+      "train_mean_expected_km": {
+        "n": 4175,
+        "predicted_mean_km": 81.96214996073081,
+        "observed_mean_km": 63.862060158532,
+        "observed_median_km": 55.4167804526305,
+        "rmse_km": 40.57249529147741,
+        "mae_km": 35.40915372257223,
+        "bias_km": 18.100089802198813,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 4175,
+            "predicted_mean_km": 81.96214996073081,
+            "observed_mean_km": 63.862060158532,
+            "observed_median_km": 55.4167804526305
+          }
+        ],
+        "risk_groups": null
+      },
+      "train_median_expected_km": {
+        "n": 4175,
+        "predicted_mean_km": 64.59165888776991,
+        "observed_mean_km": 63.862060158532,
+        "observed_median_km": 55.4167804526305,
+        "rmse_km": 36.31867890817342,
+        "mae_km": 29.877630205746748,
+        "bias_km": 0.7295987292379241,
+        "spearman": null,
+        "calibration": [
+          {
+            "n": 4175,
+            "predicted_mean_km": 64.59165888776991,
+            "observed_mean_km": 63.862060158532,
+            "observed_median_km": 55.4167804526305
+          }
+        ],
+        "risk_groups": null
+      }
+    }
+  },
+  "files": {
+    "T8.pt": "2dc372aaf13adecd11977f997fb63344f04b26a36a54c8ad75b3bdfc071143f5",
+    "history.json": "7c130ebeef0ec729fc238ba8985d267415f86ea4008dbabf95068f1b6a48655b",
+    "predictions.parquet": "da3b6e3e63948124da9c6bf09ec80eca732b026582c54592c59b16346f35604d"
+  }
+}
