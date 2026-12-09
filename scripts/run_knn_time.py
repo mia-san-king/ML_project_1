@@ -49,7 +49,7 @@ def pick_neighbor(sim, idx, qy, train_years, gps_train, gamma: float, top_k: int
                 best_j, best_s = col, s
         pred[i] = gps_train[best_j]
         score_out[i] = best_s
-        nn_out[i] = col
+        nn_out[i] = best_j
     return pred, score_out, nn_out
 
 
