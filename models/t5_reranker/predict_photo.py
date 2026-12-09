@@ -59,7 +59,7 @@ def prepare_gallery(bundle, data_root, split_csv):
             "years": years[codes], "vectors": vectors, "groups": groups}
 
 
-def _score_photo(bundle, gallery, query, date_min, date_max, device):
+def _score_photo(bundle, gallery, query, date_min, date_max, device, *, on_shortlist=None):
     ids, gps, years = gallery["ids"], gallery["gps"], gallery["years"]
     groups, reference_vectors = gallery["groups"], gallery["vectors"]
     if (ids.ndim != 1 or gps.shape != (len(ids), 2) or years.shape != (len(ids),)
@@ -88,6 +88,8 @@ def _score_photo(bundle, gallery, query, date_min, date_max, device):
                                     torch.as_tensor(query_time, device=device), bases[None]).cpu().numpy()
     weight = bundle["weight"]
     position = int(choose_candidates(base, location, weight)[0])
+    if on_shortlist is not None:
+        on_shortlist(ids[candidates], gps, visual[0], position)
     return {"neighbor_id": int(ids[candidates[position]]),
             "lat_pred": float(gps[position, 0]), "lon_pred": float(gps[position, 1]),
             "visual_rank": position + 1, "visual_score": float(visual[0, position]),
