@@ -1,0 +1,327 @@
+{
+  "protocol": "Both heads use the same 14 frozen-T5 predictors, hidden layers, seed, minibatches, and development rows. The regression head minimizes squared error in km. The classifier minimizes binary cross-entropy for a hit within 5 km. Rank globally using the score (ascending km or descending hit probability), breaking ties by increasing photo ID.",
+  "criterion": "Mean validation precision at 1% and 5% coverage; ties choose the earliest epoch. Both heads refitted on all development rows.",
+  "inputs": {
+    "development_sha256": "cc8396fcd6370f7fd59fa0b2190991f32881deb7a4164d69b47d775675a87cf3",
+    "official_file_sha256": "da3b6e3e63948124da9c6bf09ec80eca732b026582c54592c59b16346f35604d",
+    "experiment_sha256": "7ab46696d52ff79d83e8966e1f861b5fb388445d82f364b6c3ab062eeebc57d5",
+    "t8_model_sha256": "7135b62c977411088c5df7abb3426fadf63d9d16a5dbdf3f28bda65dbebe8b59"
+  },
+  "feature_columns": [
+    "T5_lat_pred",
+    "T5_lon_pred",
+    "t5_visual_rank",
+    "t5_t3_score",
+    "t5_location_cosine",
+    "t5_visual_top1",
+    "t5_visual_top1_minus_top2",
+    "t5_visual_top1_minus_50",
+    "t5_visual_std",
+    "t5_winner_visual_score",
+    "t5_candidate_median_km",
+    "t5_candidate_p90_km",
+    "t5_candidate_within5_frac",
+    "t5_candidate_within25_frac"
+  ],
+  "seed": 42,
+  "development": {
+    "n": 25351,
+    "hits_5km": 1512,
+    "ids_sha256": "017f06b71c4417b78f5b5a78fec26ccc77cebf0ca9be83e71d520f5b36305a61"
+  },
+  "selection_training": {
+    "n": 20382,
+    "hits_5km": 918,
+    "ids_sha256": "4ac870128b5f164cc4abaddec22b0571d8be655b17a62820b384768536e4cc7c"
+  },
+  "selection_validation": {
+    "n": 4969,
+    "hits_5km": 594,
+    "ids_sha256": "5e34b28ed40e04e3cd1e09b8eec80ad848d1a98bd6e8e408709df7798fcf25f8"
+  },
+  "validation_blocks": [
+    "25100116",
+    "25300114",
+    "26000124",
+    "26100115",
+    "26200124",
+    "26400119",
+    "26500111",
+    "26700124"
+  ],
+  "selection": {
+    "T8_refit_km": {
+      "epoch": 12,
+      "candidates": [
+        {
+          "epoch": 4,
+          "precision_at_1pct": 0.78,
+          "precision_at_5pct": 0.7379032258064516
+        },
+        {
+          "epoch": 12,
+          "precision_at_1pct": 0.74,
+          "precision_at_5pct": 0.7782258064516129
+        },
+        {
+          "epoch": 30,
+          "precision_at_1pct": 0.64,
+          "precision_at_5pct": 0.7580645161290323
+        }
+      ]
+    },
+    "T9_p5": {
+      "epoch": 30,
+      "candidates": [
+        {
+          "epoch": 4,
+          "precision_at_1pct": 0.92,
+          "precision_at_5pct": 0.8306451612903226
+        },
+        {
+          "epoch": 12,
+          "precision_at_1pct": 0.98,
+          "precision_at_5pct": 0.875
+        },
+        {
+          "epoch": 30,
+          "precision_at_1pct": 0.98,
+          "precision_at_5pct": 0.9193548387096774
+        }
+      ]
+    }
+  },
+  "validation": {
+    "1%": {
+      "n_population": 4969,
+      "n_selected": 50,
+      "methods": {
+        "T9_p5": {
+          "hits_5km": 49,
+          "precision_5km": 0.98,
+          "median_error_km": 0.5068190522004591,
+          "by_cohort": {
+            "development_validation": {
+              "n": 50,
+              "hits_5km": 49
+            }
+          }
+        },
+        "T8_refit_km": {
+          "hits_5km": 37,
+          "precision_5km": 0.74,
+          "median_error_km": 1.5511033944171277,
+          "by_cohort": {
+            "development_validation": {
+              "n": 50,
+              "hits_5km": 37
+            }
+          }
+        }
+      },
+      "paired_T9_minus_T8_refit": {
+        "overlap": 23,
+        "hits_gained": 27,
+        "hits_lost": 15,
+        "net_hits": 12
+      }
+    },
+    "5%": {
+      "n_population": 4969,
+      "n_selected": 248,
+      "methods": {
+        "T9_p5": {
+          "hits_5km": 228,
+          "precision_5km": 0.9193548387096774,
+          "median_error_km": 1.7961475258713775,
+          "by_cohort": {
+            "development_validation": {
+              "n": 248,
+              "hits_5km": 228
+            }
+          }
+        },
+        "T8_refit_km": {
+          "hits_5km": 193,
+          "precision_5km": 0.7782258064516129,
+          "median_error_km": 2.9094295402338695,
+          "by_cohort": {
+            "development_validation": {
+              "n": 248,
+              "hits_5km": 193
+            }
+          }
+        }
+      },
+      "paired_T9_minus_T8_refit": {
+        "overlap": 144,
+        "hits_gained": 98,
+        "hits_lost": 63,
+        "net_hits": 35
+      }
+    }
+  },
+  "official": {
+    "1%": {
+      "n_population": 64009,
+      "n_selected": 640,
+      "methods": {
+        "T9_p5": {
+          "hits_5km": 121,
+          "precision_5km": 0.1890625,
+          "median_error_km": 50.476389575477796,
+          "by_cohort": {
+            "test_city": {
+              "n": 79,
+              "hits_5km": 0
+            },
+            "test_in": {
+              "n": 506,
+              "hits_5km": 121
+            },
+            "test_region": {
+              "n": 55,
+              "hits_5km": 0
+            }
+          }
+        },
+        "T8_refit_km": {
+          "hits_5km": 194,
+          "precision_5km": 0.303125,
+          "median_error_km": 10.286328638172005,
+          "by_cohort": {
+            "test_city": {
+              "n": 10,
+              "hits_5km": 0
+            },
+            "test_in": {
+              "n": 602,
+              "hits_5km": 194
+            },
+            "test_region": {
+              "n": 28,
+              "hits_5km": 0
+            }
+          }
+        },
+        "T8_expected_km": {
+          "hits_5km": 153,
+          "precision_5km": 0.2390625,
+          "median_error_km": 11.348423614456983,
+          "by_cohort": {
+            "test_city": {
+              "n": 17,
+              "hits_5km": 0
+            },
+            "test_in": {
+              "n": 614,
+              "hits_5km": 153
+            },
+            "test_region": {
+              "n": 9,
+              "hits_5km": 0
+            }
+          }
+        }
+      },
+      "paired_T9_minus_T8_refit": {
+        "overlap": 60,
+        "hits_gained": 99,
+        "hits_lost": 172,
+        "net_hits": -73
+      }
+    },
+    "5%": {
+      "n_population": 64009,
+      "n_selected": 3200,
+      "methods": {
+        "T9_p5": {
+          "hits_5km": 432,
+          "precision_5km": 0.135,
+          "median_error_km": 43.21554691563611,
+          "by_cohort": {
+            "test_city": {
+              "n": 312,
+              "hits_5km": 0
+            },
+            "test_in": {
+              "n": 2455,
+              "hits_5km": 432
+            },
+            "test_region": {
+              "n": 433,
+              "hits_5km": 0
+            }
+          }
+        },
+        "T8_refit_km": {
+          "hits_5km": 675,
+          "precision_5km": 0.2109375,
+          "median_error_km": 14.976690942373548,
+          "by_cohort": {
+            "test_city": {
+              "n": 101,
+              "hits_5km": 0
+            },
+            "test_in": {
+              "n": 2856,
+              "hits_5km": 675
+            },
+            "test_region": {
+              "n": 243,
+              "hits_5km": 0
+            }
+          }
+        },
+        "T8_expected_km": {
+          "hits_5km": 646,
+          "precision_5km": 0.201875,
+          "median_error_km": 13.127732120027037,
+          "by_cohort": {
+            "test_city": {
+              "n": 109,
+              "hits_5km": 0
+            },
+            "test_in": {
+              "n": 2885,
+              "hits_5km": 646
+            },
+            "test_region": {
+              "n": 206,
+              "hits_5km": 0
+            }
+          }
+        }
+      },
+      "paired_T9_minus_T8_refit": {
+        "overlap": 490,
+        "hits_gained": 299,
+        "hits_lost": 542,
+        "net_hits": -243
+      }
+    }
+  },
+  "official_by_cohort": {
+    "test_city": {
+      "n": 3377,
+      "hits_5km": 0,
+      "ids_sha256": "80c0b680333468223393c82adf46dcb150aa48d39525b07f68e360ad9c180ab2"
+    },
+    "test_in": {
+      "n": 47593,
+      "hits_5km": 7014,
+      "ids_sha256": "c41c4f278f5859f1c20d5d6af91b72d45ebd327c8b4f34273d77826cb66c9a5e"
+    },
+    "test_region": {
+      "n": 13039,
+      "hits_5km": 0,
+      "ids_sha256": "c1afb9409f02b7716685e98433bd735d47062d73824d98ffc36fc3229123a44e"
+    }
+  },
+  "files": {
+    "predictions.parquet": "0601ef4fa38876779c35299d008727f1804ad44046f6110cd6093e85e0ec3814",
+    "T8.pt": "c4bbfb96771a74c65e202873e9c7c59cae82bf0561f3877171dfafb46df87d55",
+    "T9.pt": "89fb18f918f00cc457bc5c5ba08dd5bceee4f05f10d960fc402a71fb86b6e807",
+    "validation.parquet": "8567732e8fefcfd6128cf859df9395eaf04ae29d2a6193e7451f100bb0dbaa49"
+  }
+}
