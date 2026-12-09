@@ -1,0 +1,53 @@
+{
+  "dataset": "Gao v2B, 176308 original training photos plus 8192 training variants; official real-photo tests only.",
+  "prediction_sha256": {
+    "T3": "2564bf4b478c0b41d7b233ec60370a5863c8eaafc3e89c898856cc8d690c5b4c",
+    "T7": "371d0e5dddab86e1d22988ee408da60c1b080a3ab4045396a3ee27d0b213cef2"
+  },
+  "metrics": [
+    {
+      "split": "pooled_tests",
+      "n": 64009,
+      "t3_median_km": 37.59802099725307,
+      "t7_median_km": 41.4741084400205,
+      "t3_acc25_pct": 40.40994235185677,
+      "t7_acc25_pct": 32.85006795919324,
+      "t3_closer": 21852,
+      "t7_closer": 24681,
+      "tied": 17476
+    },
+    {
+      "split": "test_city",
+      "n": 3377,
+      "t3_median_km": 93.4627519581083,
+      "t7_median_km": 70.13720020489323,
+      "t3_acc25_pct": 7.936037903464614,
+      "t7_acc25_pct": 11.400651465798045,
+      "t3_closer": 916,
+      "t7_closer": 1718,
+      "tied": 743
+    },
+    {
+      "split": "test_in",
+      "n": 47593,
+      "t3_median_km": 22.58874877752909,
+      "t7_median_km": 33.574872629655054,
+      "t3_acc25_pct": 52.69682516336436,
+      "t7_acc25_pct": 40.00168091946294,
+      "t3_closer": 18796,
+      "t7_closer": 14787,
+      "tied": 14010
+    },
+    {
+      "split": "test_region",
+      "n": 13039,
+      "t3_median_km": 79.75506002729021,
+      "t7_median_km": 62.75531990984999,
+      "t3_acc25_pct": 3.9726972927371733,
+      "t7_acc25_pct": 12.301556867857965,
+      "t3_closer": 2140,
+      "t7_closer": 8176,
+      "tied": 2723
+    }
+  ]
+}

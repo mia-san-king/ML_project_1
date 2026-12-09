@@ -1,0 +1,289 @@
+{
+  "experiment": "trained T0 image-reference retrieval with validation-selected year reranking",
+  "device": "cpu",
+  "threads": 4,
+  "query_chunk": 256,
+  "encode_batch": 2048,
+  "top_k_requested": 50,
+  "top_k_effective": 50,
+  "selected_gamma": 1.0,
+  "gammas": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "selection_split": "full available val",
+  "test_gamma_search": false,
+  "score": "cosine - gamma * min(abs(query_year-reference_year)/50, 1); zero penalty if either date missing",
+  "visual_ties": "smaller reference index in feature-cache order; reranked ties keep visual rank",
+  "date_policy": {
+    "source": "f019e23:lib/time_feats.py:dates_to_features",
+    "parser": "scalar pandas.to_datetime(errors=coerce, utc=True) for each endpoint",
+    "year": "midpoint.year + (midpoint.dayofyear-1)/366",
+    "valid_midpoint_year_range": [
+      1800,
+      2030
+    ],
+    "both_endpoints_required": true,
+    "reject_reversed_intervals": false
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\CS433 Machine learning\\data\\runs\\2026-12-07-t3-gao-v2b\\data\\ckpt\\T0_gao_v2b_s0.pt",
+    "sha256": "cb0cc7652bde42751323b38a039592cf9c8dc521cb1a869dfb9b16151a076199",
+    "run_name": "T0_gao_v2b_s0",
+    "epoch": 7,
+    "architecture": {
+      "backbone": "geoclip",
+      "feature_dim": 768,
+      "embed_dim": 512,
+      "time_dim": 3,
+      "hidden_dim": 128,
+      "mode": "none",
+      "sigma": [
+        1,
+        16,
+        256
+      ]
+    },
+    "training_time_config": {
+      "year_center": 1950.0,
+      "year_scale": 100.0,
+      "min_year": 1800,
+      "max_year": 2026
+    },
+    "training_validation_n": 256,
+    "training_validation_ids_sha256": "0293d793464e1499a35d4230314b5e4effdce1797f659bb2d19cae6c79c50f1b"
+  },
+  "inputs": {
+    "metadata": {
+      "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\CS433 Machine learning\\data\\runs\\2026-12-07-t3-gao-v2b\\data\\meta\\smapshot.parquet",
+      "bytes": 16892797
+    },
+    "split": {
+      "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\CS433 Machine learning\\data\\runs\\2026-12-07-t3-gao-v2b\\data\\splits\\main.csv.gz",
+      "bytes": 1440433
+    },
+    "features": {
+      "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\CS433 Machine learning\\data\\runs\\2026-12-07-t3-gao-v2b\\data\\features\\gao_v2b.npy",
+      "bytes": 414483584
+    },
+    "feature_ids": {
+      "path": "C:\\Users\\Administrator\\Documents\\ChatGPT\\CS433 Machine learning\\data\\runs\\2026-12-07-t3-gao-v2b\\data\\features\\gao_v2b_ids.npy",
+      "bytes": 2158896
+    }
+  },
+  "input_alignment": {
+    "checkpoint_audit_match": true,
+    "full_input_sha256_verification": "required separately from experiment launcher; not checked by this CLI"
+  },
+  "id_hash_encoding": "ordered little-endian signed int64 bytes, SHA256",
+  "references": {
+    "split": "train",
+    "n": 176308,
+    "ordered_ids_sha256": "e704cdc01a645a4056fa4fc065cfcbed2b56018102ec39dbfb052ccda7bad182",
+    "known_dates": 163669
+  },
+  "queries": {
+    "val": {
+      "n": 29529,
+      "ordered_ids_sha256": "57a6f00700fba48b1cd6a7280493714bb7d54f9ae9a8e93b922e65222dcc37a2",
+      "known_dates": 27597
+    },
+    "test_in": {
+      "n": 47593,
+      "ordered_ids_sha256": "c41c4f278f5859f1c20d5d6af91b72d45ebd327c8b4f34273d77826cb66c9a5e",
+      "known_dates": 43616
+    },
+    "test_city": {
+      "n": 3377,
+      "ordered_ids_sha256": "80c0b680333468223393c82adf46dcb150aa48d39525b07f68e360ad9c180ab2",
+      "known_dates": 3170
+    },
+    "test_region": {
+      "n": 13039,
+      "ordered_ids_sha256": "c1afb9409f02b7716685e98433bd735d47062d73824d98ffc36fc3229123a44e",
+      "known_dates": 12835
+    }
+  },
+  "audit": {
+    "coverage": {
+      "train": {
+        "expected": 176538,
+        "available": 176308,
+        "missing": 230
+      },
+      "test_in": {
+        "expected": 47609,
+        "available": 47593,
+        "missing": 16
+      },
+      "outside": {
+        "expected": 31138,
+        "available": 0,
+        "missing": 31138
+      },
+      "val": {
+        "expected": 29532,
+        "available": 29529,
+        "missing": 3
+      },
+      "nadir_train": {
+        "expected": 25503,
+        "available": 0,
+        "missing": 25503
+      },
+      "buffer": {
+        "expected": 13515,
+        "available": 0,
+        "missing": 13515
+      },
+      "test_region": {
+        "expected": 13040,
+        "available": 13039,
+        "missing": 1
+      },
+      "nadir_test_in": {
+        "expected": 7119,
+        "available": 0,
+        "missing": 7119
+      },
+      "nadir_val": {
+        "expected": 4195,
+        "available": 0,
+        "missing": 4195
+      },
+      "test_city": {
+        "expected": 3378,
+        "available": 3377,
+        "missing": 1
+      },
+      "nadir_test_region": {
+        "expected": 1427,
+        "available": 0,
+        "missing": 1427
+      },
+      "nadir_buffer": {
+        "expected": 1407,
+        "available": 0,
+        "missing": 1407
+      },
+      "nadir_test_city": {
+        "expected": 606,
+        "available": 0,
+        "missing": 606
+      },
+      "nadir_outside": {
+        "expected": 274,
+        "available": 0,
+        "missing": 274
+      }
+    },
+    "dates": {
+      "total": 269846,
+      "valid": 250558,
+      "invalid": 19288,
+      "reasons": {
+        "missing": 226,
+        "one_sided": 17834,
+        "malformed": 1,
+        "reversed": 245,
+        "out_of_range": 982
+      },
+      "config": {
+        "year_center": 1950.0,
+        "year_scale": 100.0,
+        "min_year": 1800.0,
+        "max_year": 2026.0
+      }
+    },
+    "feature_rows": 269846,
+    "feature_dim": 768,
+    "metadata_rows": 355281,
+    "split_rows": 355281
+  },
+  "metrics": [
+    {
+      "split": "val",
+      "method": "visual",
+      "gamma": 0.0,
+      "n": 29529,
+      "median_km": 22.91187479633896,
+      "mean_km": 45.31055714372766,
+      "acc@25km": 52.07761861221173
+    },
+    {
+      "split": "val",
+      "method": "year",
+      "gamma": 1.0,
+      "n": 29529,
+      "median_km": 18.434550967636216,
+      "mean_km": 40.08281394373729,
+      "acc@25km": 57.37072030884893
+    },
+    {
+      "split": "test_in",
+      "method": "visual",
+      "gamma": 0.0,
+      "n": 47593,
+      "median_km": 26.342060380771386,
+      "mean_km": 45.85652608341177,
+      "acc@25km": 48.5407517912298
+    },
+    {
+      "split": "test_in",
+      "method": "year",
+      "gamma": 1.0,
+      "n": 47593,
+      "median_km": 21.83354006175682,
+      "mean_km": 40.484224789643264,
+      "acc@25km": 53.57930788141113
+    },
+    {
+      "split": "test_city",
+      "method": "visual",
+      "gamma": 0.0,
+      "n": 3377,
+      "median_km": 93.31635275011654,
+      "mean_km": 83.00227714806255,
+      "acc@25km": 8.054486230381997
+    },
+    {
+      "split": "test_city",
+      "method": "year",
+      "gamma": 1.0,
+      "n": 3377,
+      "median_km": 93.20286710643923,
+      "mean_km": 82.46295727385723,
+      "acc@25km": 7.75836541308854
+    },
+    {
+      "split": "test_region",
+      "method": "visual",
+      "gamma": 0.0,
+      "n": 13039,
+      "median_km": 86.51720032043482,
+      "mean_km": 96.12284176666401,
+      "acc@25km": 2.737940026075619
+    },
+    {
+      "split": "test_region",
+      "method": "year",
+      "gamma": 1.0,
+      "n": 13039,
+      "median_km": 79.75506002729021,
+      "mean_km": 93.26614336640232,
+      "acc@25km": 3.397499808267505
+    }
+  ],
+  "outputs": {
+    "predictions": "predictions.parquet",
+    "validation_curve": "val_gamma_search.json"
+  },
+  "source_sha256": "522b8609dd6404d17c209cd9af06fe4d31682f08af9b5795509464130cdf0d5b",
+  "elapsed_seconds": 114.67200000000003
+}

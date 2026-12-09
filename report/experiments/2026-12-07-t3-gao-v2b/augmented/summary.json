@@ -1,0 +1,92 @@
+{
+  "inputs": {
+    "checkpoint": "d5ff0bebae43f74636a9f715e7f7f8f1bc1bf7b0930d1a54c3d19de0b29d17d2",
+    "gallery": "98bef043ae2a420e80392af312ee60112c26b4791b260cff77cf5074f3bd095b",
+    "cutoff": "9e892ef2d3640f6b99cf2f5cb7cdde4c66c59488a1948ec3a92b392563f8cfe7",
+    "split": "de72e4ef2119f2712b33ac528deee69cf48c94b04887f0cfcaa429073ef42f4b",
+    "baseline": "fc74d3afce238fd7ff8194c01205219d23b0da52fcd8b3b2d743f294d83a4000",
+    "cache_receipt": "d561298e2f08aed93d71b45d0ca3d566b7e2d6e4fa291468f0f09d4e89066a10"
+  },
+  "train_originals": 176308,
+  "train_variants": 8192,
+  "top_k_parents": 50,
+  "gamma": 1.0,
+  "validation_curve_reproduced": true,
+  "device": "NVIDIA GeForce RTX 5070",
+  "tf32": false,
+  "splits": {
+    "val": {
+      "gao": {
+        "n": 29529,
+        "median_km": 18.41766550769733,
+        "mean_km": 40.087297765994656,
+        "acc@25km": 57.43845033695689
+      },
+      "frozen": {
+        "median_km": 25.360291751560204,
+        "mean_km": 45.90977632217864,
+        "acc@25km": 49.693521622811474,
+        "hits@25km": 14674
+      },
+      "change_in_median_km": -6.942626243862875,
+      "change_in_acc25_pp": 7.744928714145416
+    },
+    "test_in": {
+      "gao": {
+        "n": 47593,
+        "median_km": 22.58874877752909,
+        "mean_km": 41.07062048048182,
+        "acc@25km": 52.69682516336436
+      },
+      "frozen": {
+        "median_km": 29.43252717929069,
+        "mean_km": 48.00250475815439,
+        "acc@25km": 45.384825499548256,
+        "hits@25km": 21600
+      },
+      "change_in_median_km": -6.8437784017616,
+      "change_in_acc25_pp": 7.311999663816103
+    },
+    "test_city": {
+      "gao": {
+        "n": 3377,
+        "median_km": 93.4627519581083,
+        "mean_km": 83.05589294717832,
+        "acc@25km": 7.936037903464614
+      },
+      "frozen": {
+        "median_km": 93.59621920099539,
+        "mean_km": 84.99889947952627,
+        "acc@25km": 5.4782351199289305,
+        "hits@25km": 185
+      },
+      "change_in_median_km": -0.1334672428870931,
+      "change_in_acc25_pp": 2.4578027835356835
+    },
+    "test_region": {
+      "gao": {
+        "n": 13039,
+        "median_km": 79.75506002729021,
+        "mean_km": 92.84159999894159,
+        "acc@25km": 3.9726972927371733
+      },
+      "frozen": {
+        "median_km": 84.28399815901868,
+        "mean_km": 94.54925948426005,
+        "acc@25km": 3.1214050157220647,
+        "hits@25km": 407
+      },
+      "change_in_median_km": -4.5289381317284665,
+      "change_in_acc25_pp": 0.8512922770151086
+    },
+    "pooled_tests": {
+      "gao": {
+        "n": 64009,
+        "median_km": 37.59802099725307,
+        "mean_km": 53.83173324683079,
+        "acc@25km": 40.40994235185677
+      }
+    }
+  },
+  "predictions_sha256": "2564bf4b478c0b41d7b233ec60370a5863c8eaafc3e89c898856cc8d690c5b4c"
+}

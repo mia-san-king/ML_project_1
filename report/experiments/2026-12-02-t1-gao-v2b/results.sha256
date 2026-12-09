@@ -1,0 +1,9 @@
+0fed3a4846f1fe1b9d11706a7b92feb01e6e1195eb78730ea878485e780054f7  report/experiments/2026-12-02-t1-gao-v2b/paired_comparison.json
+266fa3ab3a269a7307511981c36535ae0e25754bc2a7428f5dcea7aa2cc67624  report/experiments/2026-12-02-t1-gao-v2b/experiment.py
+555b39a69e28542bc394942f3da7786c7fbb90654b1c19ba257af947684e3ed8  report/experiments/2026-12-02-t1-gao-v2b/audit.json
+858d3155121ad6b549ec4aa55833f8b974ac137b2ebde0644a3914a7bf545074  report/experiments/2026-12-02-t1-gao-v2b/config.yaml
+74f8a3ddfbd1da88103bfda36283b30dc17f0224b480d16b5060c19e5b0eafbb  report/experiments/2026-12-02-t1-gao-v2b/status.json
+561253ae1b08ccbf5630934a041cd4f8d96230f96c6ea20c07192c5d52dde9ae  data/runs/2026-12-02-t1-gao-v2b/ckpt/T1_gao_v2b_s0.pt
+5db382fece1cfc2d79ec312dcf16463d2bf787037eb0335b2a67dfdeff61581e  data/runs/2026-12-02-t1-gao-v2b/preds/T1_gao_v2b_s0.parquet
+b57f4a74cde962c4d0abac275df7c9a22fc23027a6b7915edc30eb85b53d0927  report/experiments/2026-12-02-t1-gao-v2b/T1_gao_v2b_s0_summary.json
+f7968ba10d9fbf3bbf3c25c9319bcdbcf5dde9fe797817f1c035bece07ce2b95  report/experiments/2026-12-02-t1-gao-v2b/T1_gao_v2b_s0_train_log.json

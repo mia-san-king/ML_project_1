@@ -115,13 +115,15 @@ def _predict_t5(data, refs, parents, groups, queries, t0, t1, *, device, top_k=5
     })
 
 
-def run_experts(workspace, augmented_root, assigned_split_csv, output_dir, *, device="cuda", refit_rerank=False):
+def run_experts(workspace, augmented_root, assigned_split_csv, output_dir, *, device="cuda", refit_rerank=False,
+                border_path=None):
     workspace, augmented_root, split, output = map(Path, (workspace, augmented_root, assigned_split_csv, output_dir))
     torch.set_num_threads(4)
     if torch.device(device).type == "cuda":
         torch.backends.cuda.matmul.allow_tf32 = False
     checkpoints = fit_towers(augmented_root, split, output / "towers", device=device)
-    border_path = workspace / "data/local_runs/t6_aug8192/bundle_v2/ne_admin0.gpkg"
+    border_path = (Path(border_path) if border_path is not None else
+                   workspace / "data/local_runs/t6_aug8192/bundle_v2/ne_admin0.gpkg")
     artifacts = output / "experts"
     source = {**{name: _sha256(path) for name, path in checkpoints.items()},
               "split_sha256": _sha256(split), "border_sha256": _sha256(border_path)}

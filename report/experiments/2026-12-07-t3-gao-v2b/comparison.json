@@ -1,0 +1,91 @@
+{
+  "feature_cache": "v2B_6dc10602ae1e0189ecc4",
+  "historical_run": "zhang7_T0_no_time_available_s0_20261118",
+  "reference_n": 176308,
+  "same_ordered_reference_and_query_ids": true,
+  "same_checkpoint_selection_ids": true,
+  "gamma_frozen": 1.0,
+  "gamma_gao": 1.0,
+  "metrics": [
+    {
+      "split": "val",
+      "method": "visual",
+      "n": 29529,
+      "frozen_median_km": 31.373305168722002,
+      "gao_median_km": 22.91187479633896,
+      "delta_median_km": -8.461430372383042,
+      "frozen_acc25_pct": 44.20400284466118,
+      "gao_acc25_pct": 52.07761861221173
+    },
+    {
+      "split": "val",
+      "method": "year",
+      "n": 29529,
+      "frozen_median_km": 24.55006864213487,
+      "gao_median_km": 18.434550967636216,
+      "delta_median_km": -6.115517674498655,
+      "frozen_acc25_pct": 50.47241694605303,
+      "gao_acc25_pct": 57.37072030884893
+    },
+    {
+      "split": "test_in",
+      "method": "visual",
+      "n": 47593,
+      "frozen_median_km": 37.07015382273353,
+      "gao_median_km": 26.342060380771386,
+      "delta_median_km": -10.728093441962145,
+      "frozen_acc25_pct": 38.82923959405795,
+      "gao_acc25_pct": 48.5407517912298
+    },
+    {
+      "split": "test_in",
+      "method": "year",
+      "n": 47593,
+      "frozen_median_km": 29.114367102910503,
+      "gao_median_km": 21.83354006175682,
+      "delta_median_km": -7.280827041153682,
+      "frozen_acc25_pct": 45.817662261256906,
+      "gao_acc25_pct": 53.57930788141113
+    },
+    {
+      "split": "test_city",
+      "method": "visual",
+      "n": 3377,
+      "frozen_median_km": 93.24576820952254,
+      "gao_median_km": 93.31635275011654,
+      "delta_median_km": 0.07058454059399821,
+      "frozen_acc25_pct": 6.6627183891027535,
+      "gao_acc25_pct": 8.054486230381997
+    },
+    {
+      "split": "test_city",
+      "method": "year",
+      "n": 3377,
+      "frozen_median_km": 93.28672923039784,
+      "gao_median_km": 93.20286710643923,
+      "delta_median_km": -0.08386212395861037,
+      "frozen_acc25_pct": 6.396209653538644,
+      "gao_acc25_pct": 7.75836541308854
+    },
+    {
+      "split": "test_region",
+      "method": "visual",
+      "n": 13039,
+      "frozen_median_km": 91.24042312643306,
+      "gao_median_km": 86.51720032043482,
+      "delta_median_km": -4.723222805998233,
+      "frozen_acc25_pct": 2.346805736636245,
+      "gao_acc25_pct": 2.737940026075619
+    },
+    {
+      "split": "test_region",
+      "method": "year",
+      "n": 13039,
+      "frozen_median_km": 82.18875853714592,
+      "gao_median_km": 79.75506002729021,
+      "delta_median_km": -2.4336985098557022,
+      "frozen_acc25_pct": 3.3591533093028607,
+      "gao_acc25_pct": 3.397499808267505
+    }
+  ]
+}

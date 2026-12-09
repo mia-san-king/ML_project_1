@@ -1,0 +1,187 @@
+{
+  "splits": [
+    {
+      "split": "val",
+      "view_type": "all",
+      "n": 29529,
+      "median_km": 22.093789927956877,
+      "mean_km": 44.712687936569196,
+      "p90_km": 120.02532596750545,
+      "acc@1km": 0.7043922923228013,
+      "acc@5km": 12.607944732297064,
+      "acc@10km": 28.60577737139761,
+      "acc@25km": 53.083409529614954,
+      "acc@50km": 69.71451793152494,
+      "acc@200km": 97.30773138270852,
+      "acc@750km": 100.0,
+      "acc@2500km": 100.0
+    },
+    {
+      "split": "test_in",
+      "view_type": "all",
+      "n": 47593,
+      "median_km": 26.3206284442009,
+      "mean_km": 45.71681055060735,
+      "p90_km": 121.34730584706354,
+      "acc@1km": 0.409724119093144,
+      "acc@5km": 8.950896140188682,
+      "acc@10km": 23.400500073540226,
+      "acc@25km": 48.605887420418966,
+      "acc@50km": 67.43218540541676,
+      "acc@200km": 98.61744374172673,
+      "acc@750km": 100.0,
+      "acc@2500km": 100.0
+    },
+    {
+      "split": "test_city",
+      "view_type": "all",
+      "n": 3377,
+      "median_km": 89.73855646967273,
+      "mean_km": 72.93879199045669,
+      "p90_km": 113.7146414614249,
+      "acc@1km": 0.0,
+      "acc@5km": 0.0,
+      "acc@10km": 0.0,
+      "acc@25km": 14.569144210838022,
+      "acc@50km": 32.750962392656206,
+      "acc@200km": 100.0,
+      "acc@750km": 100.0,
+      "acc@2500km": 100.0
+    },
+    {
+      "split": "test_region",
+      "view_type": "all",
+      "n": 13039,
+      "median_km": 80.0097413011505,
+      "mean_km": 92.86505685021372,
+      "p90_km": 160.67030392755888,
+      "acc@1km": 0.0,
+      "acc@5km": 0.0,
+      "acc@10km": 0.0,
+      "acc@25km": 3.619909502262444,
+      "acc@50km": 15.284914487307308,
+      "acc@200km": 98.65020323644451,
+      "acc@750km": 100.0,
+      "acc@2500km": 100.0
+    }
+  ],
+  "val": {
+    "split": "val",
+    "view_type": "all",
+    "n": 29529,
+    "median_km": 22.093789927956877,
+    "mean_km": 44.712687936569196,
+    "p90_km": 120.02532596750545,
+    "acc@1km": 0.7043922923228013,
+    "acc@5km": 12.607944732297064,
+    "acc@10km": 28.60577737139761,
+    "acc@25km": 53.083409529614954,
+    "acc@50km": 69.71451793152494,
+    "acc@200km": 97.30773138270852,
+    "acc@750km": 100.0,
+    "acc@2500km": 100.0
+  },
+  "audit": {
+    "coverage": {
+      "train": {
+        "expected": 176538,
+        "available": 176308,
+        "missing": 230
+      },
+      "test_in": {
+        "expected": 47609,
+        "available": 47593,
+        "missing": 16
+      },
+      "outside": {
+        "expected": 31138,
+        "available": 0,
+        "missing": 31138
+      },
+      "val": {
+        "expected": 29532,
+        "available": 29529,
+        "missing": 3
+      },
+      "nadir_train": {
+        "expected": 25503,
+        "available": 0,
+        "missing": 25503
+      },
+      "buffer": {
+        "expected": 13515,
+        "available": 0,
+        "missing": 13515
+      },
+      "test_region": {
+        "expected": 13040,
+        "available": 13039,
+        "missing": 1
+      },
+      "nadir_test_in": {
+        "expected": 7119,
+        "available": 0,
+        "missing": 7119
+      },
+      "nadir_val": {
+        "expected": 4195,
+        "available": 0,
+        "missing": 4195
+      },
+      "test_city": {
+        "expected": 3378,
+        "available": 3377,
+        "missing": 1
+      },
+      "nadir_test_region": {
+        "expected": 1427,
+        "available": 0,
+        "missing": 1427
+      },
+      "nadir_buffer": {
+        "expected": 1407,
+        "available": 0,
+        "missing": 1407
+      },
+      "nadir_test_city": {
+        "expected": 606,
+        "available": 0,
+        "missing": 606
+      },
+      "nadir_outside": {
+        "expected": 274,
+        "available": 0,
+        "missing": 274
+      }
+    },
+    "dates": {
+      "total": 269846,
+      "valid": 250558,
+      "invalid": 19288,
+      "reasons": {
+        "missing": 226,
+        "one_sided": 17834,
+        "malformed": 1,
+        "reversed": 245,
+        "out_of_range": 982
+      },
+      "config": {
+        "year_center": 1950.0,
+        "year_scale": 100.0,
+        "min_year": 1800.0,
+        "max_year": 2026.0
+      }
+    },
+    "feature_rows": 269846,
+    "feature_dim": 768,
+    "metadata_rows": 355281,
+    "split_rows": 355281
+  },
+  "checkpoint": "/rcp-scratch/students/zhang7/ml-project2/runs/2026-12-02-t1-gao-v2b/data/ckpt/T1_gao_v2b_s0.pt",
+  "time_config": {
+    "year_center": 1950.0,
+    "year_scale": 100.0,
+    "min_year": 1800,
+    "max_year": 2026
+  }
+}

@@ -1,0 +1,699 @@
+{
+  "training_n": 59196,
+  "training_ids_sha256": "aa095942b8cc161f6eb8a41d7e1fff1bedd886196916d1f71f562da38cce21fc",
+  "inputs": {
+    "dataset_receipt_sha256": "d561298e2f08aed93d71b45d0ca3d566b7e2d6e4fa291468f0f09d4e89066a10",
+    "archived_summary_sha256": "a38709e9326d11860da566d4a75f2196fabf22f870a43fb79b0fdd7683760a2b",
+    "folds": {
+      "dev1": {
+        "query_n": 30716,
+        "expert_inputs": {
+          "T0": "ac6d7a87142d981706ff5a1a88f134cd205a95dbaefa8e87aa080abadd07264c",
+          "T1": "6f436fe65545d7583b9b224cfbc4b4631c159af5a4e6de7ac7757e5d7cb485ec",
+          "split_sha256": "b09502e989524399882558924263704d031c888bad96504bbdf532de1e21bc94",
+          "border_sha256": "d2260ef267949d6816b8dee35d780b97cf85636af7caef4af2fc8a164637928f",
+          "rerank_selection": {
+            "protocol": "full_fold_val_sequential_v1",
+            "gamma_grid": [
+              0.0,
+              0.05,
+              0.1,
+              0.2,
+              0.35,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "weight_grid": [
+              0.0,
+              0.03125,
+              0.0625,
+              0.125,
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5,
+              2.0,
+              3.0,
+              4.0,
+              8.0,
+              16.0
+            ],
+            "criterion": "minimum median km; ties prefer smaller coefficient"
+          }
+        },
+        "expert_predictions_sha256": "55915fe88c36913aa681f7ccbb290f2361e985293e28a086593607b02c2438cf",
+        "training_n": 125828,
+        "training_parents": 120285,
+        "gamma": 1.0,
+        "weight": 0.5
+      },
+      "dev2": {
+        "query_n": 8225,
+        "expert_inputs": {
+          "T0": "192e81b1f99b9d0a0b2936793ebb5f4cce7ecc29e97b14213fb9657fd565c289",
+          "T1": "dc199aed68935d3ec396bc6bc014a977d7292f4f5a3362f9a68de3a57355acdd",
+          "split_sha256": "dcc1c58b32968ef911c701df59c382ace919a5f907b052aef61e918cd51fc82b",
+          "border_sha256": "d2260ef267949d6816b8dee35d780b97cf85636af7caef4af2fc8a164637928f",
+          "rerank_selection": {
+            "protocol": "full_fold_val_sequential_v1",
+            "gamma_grid": [
+              0.0,
+              0.05,
+              0.1,
+              0.2,
+              0.35,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "weight_grid": [
+              0.0,
+              0.03125,
+              0.0625,
+              0.125,
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5,
+              2.0,
+              3.0,
+              4.0,
+              8.0,
+              16.0
+            ],
+            "criterion": "minimum median km; ties prefer smaller coefficient"
+          }
+        },
+        "expert_predictions_sha256": "3fc44e5efb14c381e722b55563ece5b00e338854c2fcee059b5ad304dad448ba",
+        "training_n": 153566,
+        "training_parents": 146786,
+        "gamma": 1.0,
+        "weight": 0.75
+      },
+      "dev3": {
+        "query_n": 7294,
+        "expert_inputs": {
+          "T0": "6ac8318ef3001a8fccff23e47b33d995fca6acddfed90bccfeced40ea10d18a8",
+          "T1": "f2244e8234be0a825fb5abe0add726007c9fec081d622353565ffc1bf907a90e",
+          "split_sha256": "43e9e1bb9699e867bf7fa9f9dded94513385f54238543a57a4aa33679efe35da",
+          "border_sha256": "d2260ef267949d6816b8dee35d780b97cf85636af7caef4af2fc8a164637928f",
+          "rerank_selection": {
+            "protocol": "full_fold_val_sequential_v1",
+            "gamma_grid": [
+              0.0,
+              0.05,
+              0.1,
+              0.2,
+              0.35,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "weight_grid": [
+              0.0,
+              0.03125,
+              0.0625,
+              0.125,
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5,
+              2.0,
+              3.0,
+              4.0,
+              8.0,
+              16.0
+            ],
+            "criterion": "minimum median km; ties prefer smaller coefficient"
+          }
+        },
+        "expert_predictions_sha256": "9f64ce2b732ba98c2e0563c28292624a8e82c2d8b60399fa0792733ab8a55f14",
+        "training_n": 155056,
+        "training_parents": 148165,
+        "gamma": 1.0,
+        "weight": 0.5
+      },
+      "dev4": {
+        "query_n": 4027,
+        "expert_inputs": {
+          "T0": "6c01f712b6457e3972fe48c4e7e54763cc7de5d3261a5f07daf7950918c5af3e",
+          "T1": "4ff4323c4b8428b4cfd774206eb4ecba0e5939d60a3c73f07faf470c29d67573",
+          "split_sha256": "5c26e8085315ffc0f7c5c017a235d7953404cf419bb1e7e601751227c73d57f7",
+          "border_sha256": "d2260ef267949d6816b8dee35d780b97cf85636af7caef4af2fc8a164637928f",
+          "rerank_selection": {
+            "protocol": "full_fold_val_sequential_v1",
+            "gamma_grid": [
+              0.0,
+              0.05,
+              0.1,
+              0.2,
+              0.35,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "weight_grid": [
+              0.0,
+              0.03125,
+              0.0625,
+              0.125,
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5,
+              2.0,
+              3.0,
+              4.0,
+              8.0,
+              16.0
+            ],
+            "criterion": "minimum median km; ties prefer smaller coefficient"
+          }
+        },
+        "expert_predictions_sha256": "bef7053b3ed56b80b9cda75f401cfe1f591cc94ed4e2b11bfcdf3fedf9cc40f5",
+        "training_n": 160199,
+        "training_parents": 153109,
+        "gamma": 1.0,
+        "weight": 0.75
+      },
+      "dev5": {
+        "query_n": 3803,
+        "expert_inputs": {
+          "T0": "9ef7968a3da23fc5759e12ce399c6f3d7efae3eac729d26927fcedde658f6433",
+          "T1": "df320e8ceea1e40e065a70fb354305bf3a43d7b646f5356e0c9f8bc2fdcd601b",
+          "split_sha256": "fb1a55af05c11ef6024ecd3e7a2efb2574740e92d7921c3e295877bac9c30849",
+          "border_sha256": "d2260ef267949d6816b8dee35d780b97cf85636af7caef4af2fc8a164637928f",
+          "rerank_selection": {
+            "protocol": "full_fold_val_sequential_v1",
+            "gamma_grid": [
+              0.0,
+              0.05,
+              0.1,
+              0.2,
+              0.35,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "weight_grid": [
+              0.0,
+              0.03125,
+              0.0625,
+              0.125,
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5,
+              2.0,
+              3.0,
+              4.0,
+              8.0,
+              16.0
+            ],
+            "criterion": "minimum median km; ties prefer smaller coefficient"
+          }
+        },
+        "expert_predictions_sha256": "5843a0ffbe5a1fc2b44cf806325a7c22d855a73fc335f11805f8ff2ea6a4aa64",
+        "training_n": 162626,
+        "training_parents": 155429,
+        "gamma": 1.0,
+        "weight": 0.5
+      },
+      "dev6": {
+        "query_n": 3077,
+        "expert_inputs": {
+          "T0": "a2a96f032f297883b39d2bf9ce18448afc7b865264560a6bc921e14c5bf44e1d",
+          "T1": "275a1386b915adc9f705c900c222afc8fef8fee3a39a2085811b15c2c0a92d51",
+          "split_sha256": "a2473e647a0e9539ad9eb11e97eb771e70b10cbf33cdc7d2b532dfcef4fc8a6d",
+          "border_sha256": "d2260ef267949d6816b8dee35d780b97cf85636af7caef4af2fc8a164637928f",
+          "rerank_selection": {
+            "protocol": "full_fold_val_sequential_v1",
+            "gamma_grid": [
+              0.0,
+              0.05,
+              0.1,
+              0.2,
+              0.35,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "weight_grid": [
+              0.0,
+              0.03125,
+              0.0625,
+              0.125,
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5,
+              2.0,
+              3.0,
+              4.0,
+              8.0,
+              16.0
+            ],
+            "criterion": "minimum median km; ties prefer smaller coefficient"
+          }
+        },
+        "expert_predictions_sha256": "5b069037b1444978d6413b976c37e5a06d166158ecd3a640beaa78872d2c5464",
+        "training_n": 163733,
+        "training_parents": 156488,
+        "gamma": 1.0,
+        "weight": 0.5
+      },
+      "dev7": {
+        "query_n": 2054,
+        "expert_inputs": {
+          "T0": "7e2e8adc78ba2a0ca369ab085520f3bed5e18e657f27813269e751867602ef45",
+          "T1": "c91cfc594361e3f7bfabb5e5a3b940b0c823d57d09367391b0d1cc07775772a0",
+          "split_sha256": "7c024499dbb9dffae4958db6747cbed5d5055d64d4052847b8979e914e1c54e2",
+          "border_sha256": "d2260ef267949d6816b8dee35d780b97cf85636af7caef4af2fc8a164637928f",
+          "rerank_selection": {
+            "protocol": "full_fold_val_sequential_v1",
+            "gamma_grid": [
+              0.0,
+              0.05,
+              0.1,
+              0.2,
+              0.35,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "weight_grid": [
+              0.0,
+              0.03125,
+              0.0625,
+              0.125,
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5,
+              2.0,
+              3.0,
+              4.0,
+              8.0,
+              16.0
+            ],
+            "criterion": "minimum median km; ties prefer smaller coefficient"
+          }
+        },
+        "expert_predictions_sha256": "cbd196529a2fb4566dc74659621cf1a34a2942061b33fe63a59f1537ca678a36",
+        "training_n": 166030,
+        "training_parents": 158694,
+        "gamma": 1.0,
+        "weight": 0.5
+      },
+      "new_final": {
+        "query_n": 4664,
+        "expert_inputs": {
+          "T0": "9e8878e35070e37fbdf31b49857c06b6b580477d07863e8ccdc80ce52907e942",
+          "T1": "5c8a59add90799c534b7b20b19d7ec661dc12fd9c79fda7de6912bbbbf3ecdf8",
+          "split_sha256": "445514d18b310031562cc85baf0c881b9a05f28a5bb66d16ce300bc82f36a13e",
+          "border_sha256": "d2260ef267949d6816b8dee35d780b97cf85636af7caef4af2fc8a164637928f",
+          "rerank_selection": {
+            "protocol": "full_fold_val_sequential_v1",
+            "gamma_grid": [
+              0.0,
+              0.05,
+              0.1,
+              0.2,
+              0.35,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "weight_grid": [
+              0.0,
+              0.03125,
+              0.0625,
+              0.125,
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5,
+              2.0,
+              3.0,
+              4.0,
+              8.0,
+              16.0
+            ],
+            "criterion": "minimum median km; ties prefer smaller coefficient"
+          }
+        },
+        "expert_predictions_sha256": "5e96901c255b332504fb55fac2338aef756a8aa7c77de2c0e1715fd592fe2ede",
+        "training_n": 168743,
+        "training_parents": 161282,
+        "gamma": 1.0,
+        "weight": 0.5
+      },
+      "official": {
+        "query_n": 64009,
+        "expert_inputs": {
+          "T0": "d5ff0bebae43f74636a9f715e7f7f8f1bc1bf7b0930d1a54c3d19de0b29d17d2",
+          "T1": "d402ded1d8f523a4cb4030d678bacff6879cc074d7a866948eb0bab41add4cc4",
+          "split_sha256": "de72e4ef2119f2712b33ac528deee69cf48c94b04887f0cfcaa429073ef42f4b",
+          "border_sha256": "d2260ef267949d6816b8dee35d780b97cf85636af7caef4af2fc8a164637928f",
+          "rerank_selection": {
+            "protocol": "full_fold_val_sequential_v1",
+            "gamma_grid": [
+              0.0,
+              0.05,
+              0.1,
+              0.2,
+              0.35,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "weight_grid": [
+              0.0,
+              0.03125,
+              0.0625,
+              0.125,
+              0.25,
+              0.5,
+              0.75,
+              1.0,
+              1.5,
+              2.0,
+              3.0,
+              4.0,
+              8.0,
+              16.0
+            ],
+            "criterion": "minimum median km; ties prefer smaller coefficient"
+          }
+        },
+        "expert_predictions_sha256": "7bf6727608d8e6436340dca5dc5afb4fe1ac35847027ac656a2c1f591bf34169",
+        "training_n": 184500,
+        "training_parents": 176308,
+        "gamma": 1.0,
+        "weight": 0.5
+      }
+    },
+    "regressor_parameters": {
+      "max_iter": 80,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 100,
+      "learning_rate": 0.08,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 42,
+      "loss": "squared_error"
+    }
+  },
+  "metrics": {
+    "new_final": {
+      "T7_Gao": {
+        "n": 4664,
+        "n_non_ties": 4664,
+        "n_ties": 0,
+        "correct_non_ties": 1450,
+        "accuracy_non_ties_pct": 31.08919382504288,
+        "choose_T4": 3236,
+        "mean_km": 85.15317398951068,
+        "median_km": 79.86373516004497,
+        "mean_oracle_regret_km": 30.6731282912805,
+        "hits_25km": 182,
+        "hit_25km_pct": 3.902229845626072
+      },
+      "T7_archived": {
+        "n": 4664,
+        "n_non_ties": 4664,
+        "n_ties": 0,
+        "correct_non_ties": 1848,
+        "accuracy_non_ties_pct": 39.62264150943396,
+        "choose_T4": 2937,
+        "mean_km": 107.40894677979458,
+        "median_km": 108.20157557189071,
+        "mean_oracle_regret_km": 35.12603517758054,
+        "hits_25km": 27,
+        "hit_25km_pct": 0.5789022298456261
+      },
+      "T4_Gao": {
+        "n": 4664,
+        "n_non_ties": 4664,
+        "n_ties": 0,
+        "correct_non_ties": 1604,
+        "accuracy_non_ties_pct": 34.39108061749571,
+        "choose_T4": 4664,
+        "mean_km": 80.40696827295739,
+        "median_km": 80.62280163445304,
+        "mean_oracle_regret_km": 25.92692257472719,
+        "hits_25km": 163,
+        "hit_25km_pct": 3.4948542024013722
+      },
+      "T5_Gao": {
+        "n": 4664,
+        "n_non_ties": 4664,
+        "n_ties": 0,
+        "correct_non_ties": 3060,
+        "accuracy_non_ties_pct": 65.60891938250428,
+        "choose_T4": 0,
+        "mean_km": 70.18083987506834,
+        "median_km": 48.539891548033964,
+        "mean_oracle_regret_km": 15.700794176838142,
+        "hits_25km": 825,
+        "hit_25km_pct": 17.68867924528302
+      },
+      "median_delta_km": -28.337840411845747
+    },
+    "test_in": {
+      "T7_Gao": {
+        "n": 47593,
+        "n_non_ties": 47593,
+        "n_ties": 0,
+        "correct_non_ties": 25591,
+        "accuracy_non_ties_pct": 53.770512470321265,
+        "choose_T4": 27565,
+        "mean_km": 44.068245787724756,
+        "median_km": 33.574872629655054,
+        "mean_oracle_regret_km": 16.80658837983744,
+        "hits_25km": 19038,
+        "hit_25km_pct": 40.00168091946294
+      },
+      "T7_archived": {
+        "n": 47593,
+        "n_non_ties": 47593,
+        "n_ties": 0,
+        "correct_non_ties": 24694,
+        "accuracy_non_ties_pct": 51.885781522492806,
+        "choose_T4": 25990,
+        "mean_km": 50.819917118194255,
+        "median_km": 41.684885393848184,
+        "mean_oracle_regret_km": 20.66516848995859,
+        "hits_25km": 16041,
+        "hit_25km_pct": 33.70453638140062
+      },
+      "T4_Gao": {
+        "n": 47593,
+        "n_non_ties": 47593,
+        "n_ties": 0,
+        "correct_non_ties": 16927,
+        "accuracy_non_ties_pct": 35.56615468661358,
+        "choose_T4": 47593,
+        "mean_km": 49.56109822822329,
+        "median_km": 41.91246547029717,
+        "mean_oracle_regret_km": 22.299440820335978,
+        "hits_25km": 11976,
+        "hit_25km_pct": 25.163364360305085
+      },
+      "T5_Gao": {
+        "n": 47593,
+        "n_non_ties": 47593,
+        "n_ties": 0,
+        "correct_non_ties": 30666,
+        "accuracy_non_ties_pct": 64.43384531338643,
+        "choose_T4": 0,
+        "mean_km": 39.9868341764454,
+        "median_km": 21.085100559918406,
+        "mean_oracle_regret_km": 12.725176768558088,
+        "hits_25km": 25876,
+        "hit_25km_pct": 54.36934002899586
+      },
+      "median_delta_km": -8.11001276419313
+    },
+    "test_city": {
+      "T7_Gao": {
+        "n": 3377,
+        "n_non_ties": 3377,
+        "n_ties": 0,
+        "correct_non_ties": 1669,
+        "accuracy_non_ties_pct": 49.422564406277765,
+        "choose_T4": 2219,
+        "mean_km": 69.36452236647419,
+        "median_km": 70.13720020489323,
+        "mean_oracle_regret_km": 16.21875786242363,
+        "hits_25km": 385,
+        "hit_25km_pct": 11.400651465798045
+      },
+      "T7_archived": {
+        "n": 3377,
+        "n_non_ties": 3377,
+        "n_ties": 0,
+        "correct_non_ties": 1547,
+        "accuracy_non_ties_pct": 45.8098904352976,
+        "choose_T4": 1861,
+        "mean_km": 75.82158576169032,
+        "median_km": 78.17723622049928,
+        "mean_oracle_regret_km": 21.2723300596282,
+        "hits_25km": 171,
+        "hit_25km_pct": 5.063665975718093
+      },
+      "T4_Gao": {
+        "n": 3377,
+        "n_non_ties": 3377,
+        "n_ties": 0,
+        "correct_non_ties": 2415,
+        "accuracy_non_ties_pct": 71.51317737636955,
+        "choose_T4": 3377,
+        "mean_km": 59.34325081049758,
+        "median_km": 58.258176465431845,
+        "mean_oracle_regret_km": 6.197486306447011,
+        "hits_25km": 494,
+        "hit_25km_pct": 14.628368374296713
+      },
+      "T5_Gao": {
+        "n": 3377,
+        "n_non_ties": 3377,
+        "n_ties": 0,
+        "correct_non_ties": 962,
+        "accuracy_non_ties_pct": 28.48682262363044,
+        "choose_T4": 0,
+        "mean_km": 81.57203172681926,
+        "median_km": 93.49027204055666,
+        "mean_oracle_regret_km": 28.426267222768693,
+        "hits_25km": 324,
+        "hit_25km_pct": 9.594314480307965
+      },
+      "median_delta_km": -8.040036015606049
+    },
+    "test_region": {
+      "T7_Gao": {
+        "n": 13039,
+        "n_non_ties": 13039,
+        "n_ties": 0,
+        "correct_non_ties": 8624,
+        "accuracy_non_ties_pct": 66.14004141421889,
+        "choose_T4": 8909,
+        "mean_km": 69.78150409363221,
+        "median_km": 62.75531990984999,
+        "mean_oracle_regret_km": 8.999908151759218,
+        "hits_25km": 1604,
+        "hit_25km_pct": 12.301556867857965
+      },
+      "T7_archived": {
+        "n": 13039,
+        "n_non_ties": 13039,
+        "n_ties": 0,
+        "correct_non_ties": 9714,
+        "accuracy_non_ties_pct": 74.49957818851139,
+        "choose_T4": 9604,
+        "mean_km": 63.228008293884315,
+        "median_km": 51.40577089868138,
+        "mean_oracle_regret_km": 6.829550984809912,
+        "hits_25km": 2462,
+        "hit_25km_pct": 18.881816090190963
+      },
+      "T4_Gao": {
+        "n": 13039,
+        "n_non_ties": 13039,
+        "n_ties": 0,
+        "correct_non_ties": 10564,
+        "accuracy_non_ties_pct": 81.01848301250097,
+        "choose_T4": 13039,
+        "mean_km": 64.04118949365179,
+        "median_km": 54.5172969675141,
+        "mean_oracle_regret_km": 3.2595935517788015,
+        "hits_25km": 2050,
+        "hit_25km_pct": 15.722064575504257
+      },
+      "T5_Gao": {
+        "n": 13039,
+        "n_non_ties": 13039,
+        "n_ties": 0,
+        "correct_non_ties": 2475,
+        "accuracy_non_ties_pct": 18.98151698749904,
+        "choose_T4": 0,
+        "mean_km": 94.00259582369804,
+        "median_km": 81.61237782716717,
+        "mean_oracle_regret_km": 33.22099988182504,
+        "hits_25km": 482,
+        "hit_25km_pct": 3.696602500191733
+      },
+      "median_delta_km": 11.349549011168605
+    },
+    "pooled": {
+      "T7_Gao": {
+        "n": 64009,
+        "n_non_ties": 64009,
+        "n_ties": 0,
+        "correct_non_ties": 35884,
+        "accuracy_non_ties_pct": 56.06086644065678,
+        "choose_T4": 38693,
+        "mean_km": 50.640769980528326,
+        "median_km": 41.4741084400205,
+        "mean_oracle_regret_km": 15.185310010370362,
+        "hits_25km": 21027,
+        "hit_25km_pct": 32.85006795919324
+      },
+      "T7_archived": {
+        "n": 64009,
+        "n_non_ties": 64009,
+        "n_ties": 0,
+        "correct_non_ties": 35955,
+        "accuracy_non_ties_pct": 56.17178834226437,
+        "choose_T4": 37455,
+        "mean_km": 54.66655955674052,
+        "median_km": 45.81179752793428,
+        "mean_oracle_regret_km": 17.87880669663485,
+        "hits_25km": 18674,
+        "hit_25km_pct": 29.174022403099563
+      },
+      "T4_Gao": {
+        "n": 64009,
+        "n_non_ties": 64009,
+        "n_ties": 0,
+        "correct_non_ties": 29906,
+        "accuracy_non_ties_pct": 46.72155478135887,
+        "choose_T4": 64009,
+        "mean_km": 53.02686459358225,
+        "median_km": 45.214214926677045,
+        "mean_oracle_regret_km": 17.571404623424293,
+        "hits_25km": 14520,
+        "hit_25km_pct": 22.68431001890359
+      },
+      "T5_Gao": {
+        "n": 64009,
+        "n_non_ties": 64009,
+        "n_ties": 0,
+        "correct_non_ties": 34103,
+        "accuracy_non_ties_pct": 53.27844521864113,
+        "choose_T4": 0,
+        "mean_km": 53.18411468771943,
+        "median_km": 36.244381756523374,
+        "mean_oracle_regret_km": 17.72865471756146,
+        "hits_25km": 26682,
+        "hit_25km_pct": 41.68476308019185
+      },
+      "median_delta_km": -4.33768908791378
+    }
+  },
+  "development_encoder_scope": "Regional holdouts apply to downstream experts. Gao CLIP was frozen after upstream fitting on the original official training split; that split includes some internal regional photos. Official test photos are outside that split.",
+  "pooling": "Each official test photo counts once; the internal reserved region is reported separately.",
+  "files": {
+    "T7_full.joblib": "6884c390f35b6fe292624740db900da3aa0bc25c19fe9600a90cc422a1c60bbe",
+    "decisions.parquet": "371d0e5dddab86e1d22988ee408da60c1b080a3ab4045396a3ee27d0b213cef2"
+  }
+}

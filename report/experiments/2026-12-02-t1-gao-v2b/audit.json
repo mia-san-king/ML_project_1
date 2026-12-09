@@ -1,0 +1,30 @@
+{
+  "source_cache": {
+    "version": 6,
+    "encoder": "v2_vision_pooler_projection_eval_no_normalization",
+    "checkpoint_sha256": "28702f86d347d1d8b54c22bf5b7b2b39b6707d511c94d029f70cdd13ff50044e",
+    "snapshot": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "dtype": "float16",
+    "dim": 768,
+    "n": 269846,
+    "shard_size": 4096,
+    "key": "6dc10602ae1e0189ecc4ee45763eadea2d1513206a042398ebcdce8d0282d594",
+    "complete": true,
+    "raw_alignment_cosine_min": 0.9999998807907104,
+    "features_sha256": "a8b7d78ab386ec95ddb2e94c97063ca8250f4017f694be6645b27e9f48bb9ca5",
+    "ids_sha256": "1c2160186b427ee98cd630fde69652e0373a93b06c650d26d1b51f905ce9a40b"
+  },
+  "baseline_commit": "c2e7870c4ca07b7eccc60559dbe766c6fdce5d9e",
+  "frozen_baseline_run": "zhang7_T1_dual_time_available_s0_20261118",
+  "same_train_and_evaluation_ids": true,
+  "same_ordered_256_validation_ids": true,
+  "split_counts": {
+    "train": 176308,
+    "test_in": 47593,
+    "val": 29529,
+    "test_region": 13039,
+    "test_city": 3377
+  },
+  "alignment": "Original T1 row order restricted to the five active splits; Gao features joined by photo ID.",
+  "ordered_ids_npy_sha256": "1c2160186b427ee98cd630fde69652e0373a93b06c650d26d1b51f905ce9a40b"
+}

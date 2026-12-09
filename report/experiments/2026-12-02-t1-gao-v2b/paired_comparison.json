@@ -1,0 +1,53 @@
+{
+  "basis": "Paired photo IDs, Haversine distance; confidence intervals are not estimated.",
+  "splits": [
+    {
+      "split": "val",
+      "n": 29529,
+      "frozen_median_km": 28.449455250075683,
+      "gao_median_km": 22.093789927956877,
+      "median_delta_km": -6.355665322118806,
+      "frozen_acc25_pct": 46.58471333265603,
+      "gao_acc25_pct": 53.083409529614954,
+      "gao_closer_count": 15719,
+      "frozen_closer_count": 12845,
+      "equal_count": 965
+    },
+    {
+      "split": "test_in",
+      "n": 47593,
+      "frozen_median_km": 33.608863570640494,
+      "gao_median_km": 26.3206284442009,
+      "median_delta_km": -7.288235126439595,
+      "frozen_acc25_pct": 42.001975080368965,
+      "gao_acc25_pct": 48.605887420418966,
+      "gao_closer_count": 24960,
+      "frozen_closer_count": 21470,
+      "equal_count": 1163
+    },
+    {
+      "split": "test_city",
+      "n": 3377,
+      "frozen_median_km": 91.62815717937401,
+      "gao_median_km": 89.73855646967273,
+      "median_delta_km": -1.8896007097012841,
+      "frozen_acc25_pct": 9.268581581285163,
+      "gao_acc25_pct": 14.569144210838022,
+      "gao_closer_count": 1851,
+      "frozen_closer_count": 1319,
+      "equal_count": 207
+    },
+    {
+      "split": "test_region",
+      "n": 13039,
+      "frozen_median_km": 86.63288406719317,
+      "gao_median_km": 80.0097413011505,
+      "median_delta_km": -6.623142766042676,
+      "frozen_acc25_pct": 2.10138814326252,
+      "gao_acc25_pct": 3.619909502262444,
+      "gao_closer_count": 6620,
+      "frozen_closer_count": 6204,
+      "equal_count": 215
+    }
+  ]
+}
