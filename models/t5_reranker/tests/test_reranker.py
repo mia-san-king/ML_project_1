@@ -1,4 +1,6 @@
 """Tests for the validation-fitted weight and query-time T1 candidate scores."""
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -71,7 +73,7 @@ def test_per_query_cosines_match_independent_t1_scores_without_logit_scaling():
     torch.testing.assert_close(actual, expected)
 
 
-def test_new_photo_prediction_uses_train_parents_and_accepts_missing_dates(tmp_path, monkeypatch):
+def test_new_photo_prediction_uses_train_parents_and_accepts_missing_dates(tmp_path, monkeypatch, capsys):
     from models.geoclip_time.scripts.rerank_references import _ids_hash, _sha256
     from models.t5_reranker import predict_photo as inference
 
@@ -128,6 +130,24 @@ def test_new_photo_prediction_uses_train_parents_and_accepts_missing_dates(tmp_p
     gallery_path = tmp_path / "gallery.npz"
     np.savez(gallery_path, **gallery)
     indexed = dict(model_path=model_path, gallery_path=gallery_path, feature=query_path)
+    args = ["--model", str(model_path), "--feature", str(query_path), "--date-min", "2000-01-01",
+            "--date-max", "2000-01-01"]
+    inference.main([*args, "--data-root", str(tmp_path), "--split-csv", str(files["split"])])
+    assert json.loads(capsys.readouterr().out) == dated
     files["metadata"].rename(tmp_path / "archived_metadata.parquet")
     assert inference.predict_indexed_photo(**indexed) == undated
     assert inference.predict_indexed_photo(**indexed, date_min="2000-01-01", date_max="2000-01-01") == dated
+
+    inference.main([*args, "--gallery", str(gallery_path)])
+    assert json.loads(capsys.readouterr().out) == dated
+
+
+@pytest.mark.parametrize("source", [
+    [], ["--split-csv", "s"], ["--data-root", "data"],
+    ["--gallery", "g", "--split-csv", "s"], ["--gallery", "g", "--data-root", "d"],
+])
+def test_inference_cli_rejects_invalid_gallery_combinations(source):
+    from models.t5_reranker import predict_photo as inference
+    with pytest.raises(SystemExit) as error:
+        inference.main(["--model", "t", "--feature", "f", *source])
+    assert error.value.code == 2

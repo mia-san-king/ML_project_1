@@ -9,6 +9,18 @@ T3 得分 = 视觉相似度 − γ × min(|查询年份 − 参考年份| / 50, 
 
 T3 沿用其验证集选出的 γ，缺失年份时年份扣分为零。T1 的图片端和位置端都使用查询照片的日期区间，缺失时沿用 T1 的日期缺失编码。T5 固定两个编码器，在完整验证集上选取使地理误差中位数最小的非负 λ，平局取更小的权重。λ 为零时，候选及赢家均与 T3 一致。测试集共用同一个 λ。
 
+## 当前 Gao 版本
+
+当前 T5 的输入来自 Gao 微调的 CLIP ViT-L/14（v2B）。真实照片和扩增照片都用同一版冻结的视觉编码器提取特征，再用这些特征训练 T0 和 T1。官方 T5 的重排系数为 γ = 1、λ = 0.5。下面的单图命令使用预先计算的匹配图库。
+
+```sh
+python -m models.t5_reranker.predict_photo \
+  --model /path/to/official/experts/T5.pt --gallery /path/to/official/experts/t5_gallery.npz \
+  --feature photo.npy --date-min 1930 --date-max 1940
+```
+
+同一组官方测试上的 64,009 张照片中，7,014 张实际定位误差在 5 km 以内，中位误差为 36.24 km。[T9](../t9_reliability/README.md) 给相同的 T5 坐标附上预计误差，用来筛选需要优先复核的照片。
+
 ## 拟合与评估
 
 在仓库根目录运行以下三个入口。尖括号表示应替换的路径。`<图库>` 包含 `features/`、`meta/` 及实际使用的训练划分，`<T3目录>` 包含本次 T3 的 `summary.json` 和 `predictions.parquet`。两份编码器权重须来自同一训练条件。输出选择新的目录。

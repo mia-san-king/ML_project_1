@@ -6,10 +6,19 @@
 
 [Mac 开发与 RTX 5070 训练](infrastructure/rtx5070/README.md)说明如何把本地测试过的提交从 GitHub 交给 Windows 台式机，并查看原版 T1 的训练日志。
 
+## 当前定位与筛选模型
+
+- **T5** 对每张照片输出一个坐标。使用 Gao 微调并冻结的 CLIP ViT-L/14 图片特征，结合视觉检索、年份和 T1 的位置匹配分数，从参考图库中选定一张原图。见 [T5 推理入口](models/t5_reranker/README.md)。
+- **T9** 在同一次 T5 定位后，用重训的 T8 回归头估计误差公里数。需要优先复核部分照片时，按预计误差从小到大排序。见 [T9 推理和训练](models/t9_reliability/README.md) 和 [1%／5% 测试结果](report/experiments/2026-12-09-t9/results.md)。
+- **T7** 根据预估误差在直接回归的 T4 坐标与检索的 T5 坐标之间选择。见 [T7 方法与代码](models/t7_error_regression/)。
+
 ## 先按模型找文件
 
 ```text
 models/
+├── t9_reliability/     # T9：T5 坐标＋重训 T8 的预计误差
+├── t8_error/           # T8 误差回归头及候选分布特征
+├── t7_error_regression/ # T7 在 T4 与 T5 之间选择
 ├── t6_router/          # T6 用 T4、T5 的两个预测坐标和两个置信度选择定位结果
 ├── t5_reranker/        # T5：用 T1 的位置分重排 T3 的前 50 张训练照片
 ├── clip_regression/    # T4：冻结的 CLIP 特征和日期直接回归瑞士坐标

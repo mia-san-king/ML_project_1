@@ -114,18 +114,27 @@ def predict_indexed_photo(*, model_path, gallery_path, feature, date_min=None, d
         return _score_photo(bundle, gallery, query, date_min, date_max, device)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", dest="model_path", required=True, type=Path, help="Fitted T5.pt bundle")
-    parser.add_argument("--data-root", required=True, type=Path, help="Input gallery used to fit T5")
-    parser.add_argument("--split-csv", required=True, type=Path)
+    parser.add_argument("--model", "--t5-model", dest="model_path", required=True, type=Path, help="Fitted T5.pt bundle")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--gallery", type=Path, help="Indexed reference gallery (.npz) for this checkpoint")
+    source.add_argument("--data-root", type=Path, help="Dataset used to fit T5")
+    parser.add_argument("--split-csv", type=Path, help="Reference split required with --data-root")
     parser.add_argument("--feature", required=True, type=Path, help="Raw 768-D, pre-projection CLIP feature (.npy)")
     parser.add_argument("--date-min", help="Lower endpoint of the query capture interval (ISO date or year)")
     parser.add_argument("--date-max", help="Upper endpoint of the query capture interval (ISO date or year)")
     parser.add_argument("--device", default="cpu", help="T1 scoring device, e.g. cpu or cuda")
-    args = parser.parse_args()
+    args = vars(parser.parse_args(argv))
+    gallery, data_root, split = args.pop("gallery"), args.pop("data_root"), args.pop("split_csv")
+    if (data_root is None) != (split is None):
+        parser.error("--split-csv must be supplied with --data-root only")
     torch.set_num_threads(4)
-    print(json.dumps(predict_photo(**vars(args)), indent=2, allow_nan=False))
+    if gallery is not None:
+        result = predict_indexed_photo(gallery_path=gallery, **args)
+    else:
+        result = predict_photo(data_root=data_root, split_csv=split, **args)
+    print(json.dumps(result, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
