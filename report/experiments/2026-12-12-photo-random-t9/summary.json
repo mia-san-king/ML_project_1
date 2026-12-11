@@ -1,0 +1,103 @@
+{
+  "model": "T9",
+  "seed": 42,
+  "development_n": 26952,
+  "development_ids_sha256": "39b286491adfbf4f97a4139d63df141255624f9c56b74aa8979b8eb4b39bfdb9",
+  "development": "The frozen CLIP and T5 used the training split to fit their parameters. Validation photos were previously used for base-model selection and T5 reranker tuning. The T9 head fits validation errors; its epoch selection splits these photos by geographic blocks while keeping source families together. The final head refits on all validation rows.",
+  "target": "Euclidean distance in CH1903+ / LV95 (EPSG:2056), km",
+  "feature_columns": [
+    "T5_lat_pred",
+    "T5_lon_pred",
+    "t5_visual_rank",
+    "t5_t3_score",
+    "t5_location_cosine",
+    "t5_visual_top1",
+    "t5_visual_top1_minus_top2",
+    "t5_visual_top1_minus_50",
+    "t5_visual_std",
+    "t5_winner_visual_score",
+    "t5_candidate_median_km",
+    "t5_candidate_p90_km",
+    "t5_candidate_within5_frac",
+    "t5_candidate_within25_frac"
+  ],
+  "hidden": [
+    32,
+    16
+  ],
+  "selection": {
+    "epoch": 4,
+    "candidates": [
+      {
+        "epoch": 4,
+        "selected": {
+          "1%": {
+            "n": 54,
+            "mean_km": 0.21277042174845265,
+            "median_km": 0.17466098339950986
+          },
+          "5%": {
+            "n": 271,
+            "mean_km": 0.3873463389250699,
+            "median_km": 0.18700778230760667
+          }
+        },
+        "objective_km": 0.3000583803367613
+      },
+      {
+        "epoch": 12,
+        "selected": {
+          "1%": {
+            "n": 54,
+            "mean_km": 0.27504775295555556,
+            "median_km": 0.1787382379148591
+          },
+          "5%": {
+            "n": 271,
+            "mean_km": 0.4145948135479192,
+            "median_km": 0.20101954783619
+          }
+        },
+        "objective_km": 0.3448212832517374
+      },
+      {
+        "epoch": 30,
+        "selected": {
+          "1%": {
+            "n": 54,
+            "mean_km": 0.23978363481876516,
+            "median_km": 0.15671048104895013
+          },
+          "5%": {
+            "n": 271,
+            "mean_km": 0.3982430025211895,
+            "median_km": 0.1981551888245777
+          }
+        },
+        "objective_km": 0.31901331866997734
+      }
+    ],
+    "criterion": "Minimize the equally weighted mean of actual mean LV95 errors at 1% and 5% coverage on held-out development blocks. Ties choose the earliest epoch.",
+    "fit_photos": 21538,
+    "selection_photos": 5414,
+    "fit_ids_sha256": "5d97ad3a51b73c4cd4a4125b719e31d00746b73b108eb95ad3bc1cb3d002310d",
+    "selection_ids_sha256": "c702b4b4b47f2af31f5cc1875831fef73c3b10f316774d6469f0fe7965bfec7e"
+  },
+  "inputs": {
+    "split_sha256": "2a0597090de496e75c6562884dd9d801116ff777dfe8ad185338980eeed4880d",
+    "encoder_sha256": "fbb5a36472b1c29dbf271128f7bb07310f084a07c678793ec4f75d26ee337b69",
+    "feature_ids_sha256": "1c2160186b427ee98cd630fde69652e0373a93b06c650d26d1b51f905ce9a40b",
+    "features_sha256": "27e91c25a615e2af2891d847d21b5552f6b7399a1e63f5de479ca266bcfcbff7",
+    "test_predictions_sha256": "8d076cba6bf6e646bf686d20822fed65cd38240c1c3504b1c8435ce1457ebd31",
+    "t5_sha256": "315afeee954df3226baffe0a323d72c329c9f0c31a520534231a2c598adc9baa",
+    "gallery_sha256": "fef5909e0bcb4622dad48ef8cd81450e48aace98842e02578430020496f28b80",
+    "diagnostics_receipt_sha256": "599e1d9161010fc67568ca5222235cfd330045cd0abfef81b01b7b63429b0de3",
+    "metadata_sha256": "ca51dd23bcb61268e9da2cdcbb467df4d22c5b42eb7dc703e25aa5b3117e0ca7",
+    "availability_sha256": "d678c73199a43bd8c797c5a26f6c7bebcb64d26bb3c9be243e1b9223a632c420"
+  },
+  "artifacts_sha256": {
+    "T9.pt": "2549a70903bad779c4eeed66d23287b03352fc03794b23f149b944b6e75d1f5a",
+    "report_metrics.json": "602ffefc6eb2e658314df48be945c684a153c5294e58e191087d10cece824b38",
+    "test_predictions.parquet": "77233d5acb4c259ecedd8298b9e1a6649a8436ccd64c553817d027267e2d240f"
+  }
+}

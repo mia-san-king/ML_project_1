@@ -1,0 +1,25 @@
+{
+  "split": "test_in",
+  "test_ids_sha256": "e3639e53e8069e724a56905362e1c970de9e537c4d7dfbe5151efd29b835ec67",
+  "distance": "Euclidean distance in CH1903+ / LV95 (EPSG:2056), km",
+  "full": {
+    "n": 54100,
+    "mean_km": 14.566688433456973,
+    "median_km": 1.0950337952477365,
+    "n_lt_25_km": 45767,
+    "pct_lt_25_km": 84.59704251386322
+  },
+  "estimated_error_column": "T9_expected_km",
+  "selected": {
+    "1%": {
+      "n": 541,
+      "mean_km": 0.26423792366558174,
+      "median_km": 0.1497425945123061
+    },
+    "5%": {
+      "n": 2705,
+      "mean_km": 0.31674481738234556,
+      "median_km": 0.17535223419242432
+    }
+  }
+}

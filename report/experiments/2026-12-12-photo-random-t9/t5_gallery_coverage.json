@@ -1,0 +1,49 @@
+{
+  "train_real": 188794,
+  "test_real": 54100,
+  "train_synthetic": 0,
+  "shared_known_source_groups": 0,
+  "nearest_training_location": {
+    "n": 54100,
+    "median_km": 0.07422609126774117,
+    "mean_km": 0.12416311958796741,
+    "n_within_0km": 8556,
+    "n_within_0.01km": 11372,
+    "n_within_0.1km": 31709,
+    "n_within_1km": 53892,
+    "n_within_5km": 54099
+  },
+  "selected_t5_reference": {
+    "n": 54100,
+    "median_km": 1.0950337952477365,
+    "mean_km": 14.566688433456973,
+    "n_within_0km": 1277,
+    "n_within_0.01km": 1884,
+    "n_within_0.1km": 5900,
+    "n_within_1km": 26308,
+    "n_within_5km": 37280
+  },
+  "both_in_old_spatial_and_new_test": {
+    "photo_count": 9521,
+    "nearest_old_gallery": {
+      "n": 9521,
+      "median_km": 2.4023974394994996,
+      "mean_km": 2.593665417456855,
+      "n_within_0km": 0,
+      "n_within_0.01km": 0,
+      "n_within_0.1km": 31,
+      "n_within_1km": 1798,
+      "n_within_5km": 8854
+    },
+    "nearest_new_gallery": {
+      "n": 9521,
+      "median_km": 0.07835310342208879,
+      "mean_km": 0.12818765294126117,
+      "n_within_0km": 1730,
+      "n_within_0.01km": 2075,
+      "n_within_0.1km": 5474,
+      "n_within_1km": 9486,
+      "n_within_5km": 9520
+    }
+  }
+}
