@@ -50,3 +50,13 @@ python -m scripts.photo_random.train_t5 \
 每次运行先冻结可用原图清单。12 月 11 日的首轮对照取划分时已有特征、且共享盘有原图的真实照片。旧特征只标识哪些原图已经核对过。CLIP 从这些原图重新学习最后两个视觉 Transformer 层，再按验证集 LV95 中位误差选择一轮，为三个集合重新提取 768 维特征。补回的原图保存在独立目录，供复核后用于后续实验。
 
 T5 在本轮的真实训练照片上学习两座塔并建立参考图库。它先检索视觉上最相似的 50 张参考图，再结合年份和位置匹配分数选出一个坐标。两项重排权重在验证集上选择。`T5/summary.json` 汇总实际覆盖数和测试集平均、中位平面误差；`T5/test_predictions.parquet` 保存逐张测试照片的结果。
+
+**提交结果。** 按[报告的 Evaluations 小节](../../report/sections/data_benchmark.tex)，所有模型在同一批真实测试照片上报告三项指标：实际定位误差的均值、中位数（km），以及实际误差严格小于 25 km 的照片百分比。对能估计单张照片误差的模型，另按模型预计误差升序，分别取前 1% 和 5%，报告入选照片的实际平均和中位误差。分数相同时按照片 ID 升序。T5 单独提交时报告全体测试指标。首轮使用同一份已冻结的原图清单，共 54,100 张测试照片。
+
+用下面的入口从逐图预测生成提交指标。将 `AVAILABILITY` 指向本轮冻结的原图清单，将 `PREDICTIONS` 指向只含测试照片的 Parquet 文件，其中应有 `id`、`lat_pred` 和 `lon_pred`。有预计误差的模型再传入 `--estimated-error-column` 和对应的列名。评分器从档案元数据读取真实坐标，按瑞士 LV95 平面距离评分。
+
+```sh
+python -m scripts.photo_random.report_metrics \
+  --predictions "$PREDICTIONS" --availability "$AVAILABILITY" \
+  --metadata "$META" --output "$RUN/report_metrics.json"
+```
