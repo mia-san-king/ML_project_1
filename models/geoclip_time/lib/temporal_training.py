@@ -179,7 +179,8 @@ def load_temporal_checkpoint(path, *, device="cpu", model_factory=build_temporal
     return model.to(device).eval(), payload
 
 
-def run_training(cfg, *, data_root=None, split_csv=None, output_root=None, device="cpu", overwrite=False, model_factory=build_temporal_model):
+def run_training(cfg, *, data_root=None, split_csv=None, output_root=None, device="cpu", overwrite=False,
+                 model_factory=build_temporal_model, validation_distance=_distance_errors):
     """Train on train only; select and save the best exact-val checkpoint."""
     cfg = _configuration(cfg)
     root, split = _paths(cfg, data_root, split_csv)
@@ -239,7 +240,7 @@ def run_training(cfg, *, data_root=None, split_csv=None, output_root=None, devic
                 print(f"epoch=1 step={steps} seen={seen} mean_train_loss={total_loss / seen:.6f}", flush=True)
         model.eval()
         predicted = _predict_rows(model, data, validation, grid, cfg)
-        score = float(np.median(_distance_errors(data.table.iloc[validation], predicted)))
+        score = float(np.median(validation_distance(data.table.iloc[validation], predicted)))
         if not math.isfinite(score):
             raise FloatingPointError("nonfinite validation metric")
         history.append({"epoch": epoch, "train_loss": total_loss / seen, "train_examples": seen,

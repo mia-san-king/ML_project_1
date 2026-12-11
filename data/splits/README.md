@@ -29,3 +29,24 @@ python -m scripts.make_photo_random_split \
   --features "$DATASET/features/clip_vitl14.npy" \
   --output-dir /tmp/photo-random-v1-rebuilt
 ```
+
+**用新划分重新训练 CLIP 和 T5。** 在仓库根目录执行下面的命令。令 `RUN` 指向本轮私有输出目录，`META` 指向带档案信息的元数据，`IMAGES` 指向原图目录，`GEO` 指向含瑞士州界和网格的目录。`BASE` 是原版 OpenAI CLIP ViT-L/14 快照 `32bd64288804d66eefd0ccbe215aa642df71cc41` 的本地目录。
+
+```sh
+SPLIT=data/splits/photo_random_v1/main.csv.gz
+python -m scripts.photo_random.prepare_images \
+  --split-csv "$SPLIT" --metadata "$META" --images-root "$IMAGES" \
+  --output-dir "$RUN/raw"
+python -m scripts.photo_random.train_clip \
+  --split-csv "$SPLIT" --availability "$RUN/raw/availability.csv.gz" \
+  --metadata "$META" --cantons "$GEO/ne_admin1_ch.gpkg" --grid-source "$GEO/grid_1km.npy" \
+  --base-snapshot "$BASE" --data-root "$RUN/dataset" --run-dir "$RUN/clip" \
+  --device cuda --batch-size 16 --microbatch-size 8 --fp16 --epochs 5
+python -m scripts.photo_random.train_t5 \
+  --split-csv "$SPLIT" --data-root "$RUN/dataset" \
+  --encoder-checkpoint "$RUN/clip/encoder/model.safetensors" --output-dir "$RUN/t5" --device cuda
+```
+
+每次运行先冻结可用原图清单。12 月 11 日的首轮对照取划分时已有特征、且共享盘有原图的真实照片。旧特征只标识哪些原图已经核对过。CLIP 从这些原图重新学习最后两个视觉 Transformer 层，再按验证集 LV95 中位误差选择一轮，为三个集合重新提取 768 维特征。补回的原图保存在独立目录，供复核后用于后续实验。
+
+T5 在本轮的真实训练照片上学习两座塔并建立参考图库。它先检索视觉上最相似的 50 张参考图，再结合年份和位置匹配分数选出一个坐标。两项重排权重在验证集上选择。`T5/summary.json` 汇总实际覆盖数和测试集平均、中位平面误差；`T5/test_predictions.parquet` 保存逐张测试照片的结果。
