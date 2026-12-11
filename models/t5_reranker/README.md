@@ -9,9 +9,68 @@ T3 得分 = 视觉相似度 − γ × min(|查询年份 − 参考年份| / 50, 
 
 T3 沿用其验证集选出的 γ，缺失年份时年份扣分为零。T1 的图片端和位置端都使用查询照片的日期区间，缺失时沿用 T1 的日期缺失编码。T5 固定两个编码器，在完整验证集上选取使地理误差中位数最小的非负 λ，平局取更小的权重。λ 为零时，候选及赢家均与 T3 一致。测试集共用同一个 λ。
 
-## 当前 Gao 版本
+## Selected T5 release, 11 December 2026
 
-当前 T5 的输入来自 Gao 微调的 CLIP ViT-L/14（v2B）。真实照片和扩增照片都用同一版冻结的视觉编码器提取特征，再用这些特征训练 T0 和 T1。官方 T5 的重排系数为 γ = 1、λ = 0.5。下面的单图命令使用预先计算的匹配图库。
+This submission uses 188,794 real training photos, 26,952 validation photos and 54,100 test photos from the [frozen grouped split](../../data/splits/photo_random_v1/). Fine-tuning started from public OpenAI CLIP ViT-L/14. Epoch 4 had the lowest validation median (6.73 km). The new encoder supplied all three sets of 768-dimensional features. T0 retrieves 50 reference photos and T1 scores each candidate at the query date. Validation selected γ = 1.0 and λ = 0.25. The reference gallery contains the 188,794 training originals.
+
+On the frozen test cohort the mean LV95 distance error is **14.57 km**, the median is **1.10 km**, and **45,767 / 54,100 (84.60%)** are strictly below 25 km. See the [test scores](../../report/experiments/2026-12-11-photo-random-t5/report_metrics.json) and [encoder validation history](../../report/experiments/2026-12-11-photo-random-t5/clip_history.json).
+
+### Run the trained model
+
+The trained assets are in the run owner's private DHLAB directory `/rcp-scratch/students/zhang7/photo-random-v1-20261211`. Access requires the owner's account or a separately authorized copy. Set `RUN` to the root of that copy, preserving the layout below. The repository contains the [SHA-256 checksums](../../report/experiments/2026-12-11-photo-random-t5/SHA256SUMS) for these files.
+
+```text
+run/clip/encoder/{config.json,preprocessor_config.json,model.safetensors}
+run/t5/T5/{T5.pt,t5_gallery.npz}
+```
+
+From the repository root, extract the query feature with the release encoder. `PHOTO` points to a new image and `QUERY` is a writable path ending in `.npy`. The output is the raw visual projection, using the same float16 storage precision as the training cache.
+
+```sh
+export RUN=/path/to/private/photo-random-v1-20261211
+export PHOTO=/path/to/photo.jpg QUERY=/path/to/query.npy
+python - <<'PYTHON'
+import os
+from pathlib import Path
+import numpy as np
+from PIL import Image
+import torch
+from transformers import CLIPImageProcessor, CLIPVisionModelWithProjection
+
+encoder_dir = Path(os.environ["RUN"]) / "run/clip/encoder"
+processor = CLIPImageProcessor.from_pretrained(encoder_dir, local_files_only=True)
+encoder = CLIPVisionModelWithProjection.from_pretrained(encoder_dir, local_files_only=True).eval()
+with Image.open(os.environ["PHOTO"]) as photo, torch.inference_mode():
+    pixels = processor(images=photo.convert("RGB"), return_tensors="pt").pixel_values
+    feature = encoder(pixel_values=pixels).image_embeds.cpu().numpy().astype(np.float16)
+np.save(os.environ["QUERY"], feature, allow_pickle=False)
+PYTHON
+python -m models.t5_reranker.predict_photo \
+  --model "$RUN/run/t5/T5/T5.pt" --gallery "$RUN/run/t5/T5/t5_gallery.npz" \
+  --feature "$QUERY" --date-min 1930 --date-max 1940
+```
+
+### Refit and score the released T5
+
+Set `NEW` to a fresh private output directory, `GEO` to the directory containing the canton boundary and coordinate grid, and `BASE` to the public `openai/clip-vit-large-patch14` snapshot `32bd64288804d66eefd0ccbe215aa642df71cc41`. The original run's `inputs/cohort/availability.csv.gz` pins the real images available on 11 December. Its SHA-256 is `d678c73199a43bd8c797c5a26f6c7bebcb64d26bb3c9be243e1b9223a632c420`. The image paths must resolve on the training host. To prepare a manifest on another host, use `python -m scripts.photo_random.prepare_images --help` and confirm the same test ID checksum as the published scores.
+
+```sh
+SPLIT=data/splits/photo_random_v1/main.csv.gz
+AVAILABILITY="$RUN/inputs/cohort/availability.csv.gz"
+META="$RUN/inputs/smapshot.parquet"
+python -m scripts.photo_random.train_clip --split-csv "$SPLIT" --availability "$AVAILABILITY" \
+  --metadata "$META" --cantons "$GEO/ne_admin1_ch.gpkg" --grid-source "$GEO/grid_1km.npy" \
+  --base-snapshot "$BASE" --data-root "$NEW/dataset" --run-dir "$NEW/clip" \
+  --device cuda --batch-size 16 --microbatch-size 8 --fp16 --epochs 5
+python -m scripts.photo_random.train_t5 --split-csv "$SPLIT" --data-root "$NEW/dataset" \
+  --encoder-checkpoint "$NEW/clip/encoder/model.safetensors" --output-dir "$NEW/t5" --device cuda
+python -m scripts.photo_random.report_metrics --predictions "$NEW/t5/T5/test_predictions.parquet" \
+  --availability "$AVAILABILITY" --metadata "$META" --output "$NEW/t5/report_metrics.json"
+```
+
+## Archived Gao spatial-split release
+
+原地理划分的 T5 输入来自 Gao 微调的 CLIP ViT-L/14（v2B）。真实照片和扩增照片都用同一版冻结的视觉编码器提取特征，再用这些特征训练 T0 和 T1。官方 T5 的重排系数为 γ = 1、λ = 0.5。下面的单图命令使用预先计算的匹配图库。
 
 ```sh
 python -m models.t5_reranker.predict_photo \
@@ -21,7 +80,7 @@ python -m models.t5_reranker.predict_photo \
 
 同一组官方测试上的 64,009 张照片中，7,014 张实际定位误差在 5 km 以内，中位误差为 36.24 km。
 
-## 拟合与评估
+## Original spatial-split fitting and evaluation
 
 在仓库根目录运行以下三个入口。尖括号表示应替换的路径。`<图库>` 包含 `features/`、`meta/` 及实际使用的训练划分，`<T3目录>` 包含本次 T3 的 `summary.json` 和 `predictions.parquet`。两份编码器权重须来自同一训练条件。输出选择新的目录。
 

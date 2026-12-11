@@ -1,0 +1,32 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 3.052245062675582,
+    "validation_median_lv95_km": 10.769695556021603,
+    "validation_photos": 26952
+  },
+  {
+    "epoch": 2,
+    "train_loss": 2.083360216220468,
+    "validation_median_lv95_km": 8.11644490680301,
+    "validation_photos": 26952
+  },
+  {
+    "epoch": 3,
+    "train_loss": 1.5172392105998627,
+    "validation_median_lv95_km": 7.057482683018441,
+    "validation_photos": 26952
+  },
+  {
+    "epoch": 4,
+    "train_loss": 1.031563905938862,
+    "validation_median_lv95_km": 6.7276614413550195,
+    "validation_photos": 26952
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.6488393759518823,
+    "validation_median_lv95_km": 6.790404366711911,
+    "validation_photos": 26952
+  }
+]

@@ -1,0 +1,5 @@
+5401222a6d75dded4f2479a92af645f1a882375ecfb3480e53d296504489f4a2  run/clip/encoder/config.json
+205d45875859846dc1ca211b9a19f5db72f47e953b396954ee34d48d8e95c3c6  run/clip/encoder/preprocessor_config.json
+fbb5a36472b1c29dbf271128f7bb07310f084a07c678793ec4f75d26ee337b69  run/clip/encoder/model.safetensors
+315afeee954df3226baffe0a323d72c329c9f0c31a520534231a2c598adc9baa  run/t5/T5/T5.pt
+fef5909e0bcb4622dad48ef8cd81450e48aace98842e02578430020496f28b80  run/t5/T5/t5_gallery.npz
