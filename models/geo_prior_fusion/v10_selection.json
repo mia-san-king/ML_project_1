@@ -1,0 +1,27 @@
+{
+  "run_id": "9dd019dc43cce9c738fc01b5363260cc8b67f8b59dce9257c3ecd019f03187d8",
+  "fit_subset": "val_tune_only",
+  "acceptance_subset": "val_check_only",
+  "n_tune": 20619,
+  "n_check": 8910,
+  "fixed_weight": 2.0,
+  "candidate": {
+    "kind": "stump",
+    "signal": "coarse_concentration",
+    "signal_index": 0,
+    "threshold": 0.46725600957870483,
+    "low_weight": 0.5,
+    "high_weight": 16.0
+  },
+  "check_relative_gain": 0.02269974291363208,
+  "accepted_adaptive": true,
+  "deployed": {
+    "kind": "stump",
+    "signal": "coarse_concentration",
+    "signal_index": 0,
+    "threshold": 0.46725600957870483,
+    "low_weight": 0.5,
+    "high_weight": 16.0
+  },
+  "note": "No refitting on check; historical v2/v7 selection used val, so check is held out only for v10 policy fitting."
+}

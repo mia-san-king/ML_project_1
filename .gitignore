@@ -1,20 +1,14 @@
-# Dataset CSVs (keep locally; do not push)
-dataset/*.csv
-*.csv
-!outputs/submission_baseline.csv
-data/*.npz
+/data/*
+!/data/splits/
+!/data/local_runs/
+/data/local_runs/*
+!/data/local_runs/tools/
+*.npy
 *.npz
-
-# Python
+*.pt
+*.joblib
+images/
 __pycache__/
 *.py[cod]
-.venv/
-venv/
-
-# OS / editor
+.ipynb_checkpoints/
 .DS_Store
-.vscode/
-.idea/
-
-# Local notes and notebooks
-doc/
