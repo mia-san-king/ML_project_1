@@ -2,6 +2,8 @@
 
 瑞士历史照片定位：在相同的数据划分和评估标准下比较不同模型。当前分支为 `Yang_Zhang`。
 
+新一轮训练使用[按原片分组的随机划分](data/splits/README.md)。任一地点的不同原片可以分属不同集合，伯尔尼、提契诺和旧缓冲带均参与抽样。
+
 换电脑后可从[中文项目交接](doc/project2_handoff.md)继续。各模型指标见[实验报告](report/geoclip_time_baselines.md)，原版 T3 的前 50 名统计、运行配置和复算脚本在[实验归档](report/experiments/)。
 
 [Mac 开发与 RTX 5070 训练](infrastructure/rtx5070/README.md)说明如何把本地测试过的提交从 GitHub 交给 Windows 台式机，并查看原版 T1 的训练日志。

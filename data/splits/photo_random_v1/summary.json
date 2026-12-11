@@ -1,0 +1,107 @@
+{
+  "alias_counts_across_snapshot": {
+    "canonical_url_alias_rows": 1,
+    "identical_feature_alias_rows": 252,
+    "near_or_identical_feature_pairs": 275,
+    "owner_original_alias_rows": 0
+  },
+  "canonical_originals": 355281,
+  "counts": {
+    "originals": 283612,
+    "roles": {
+      "test_in": {
+        "originals": 56718,
+        "previous_split": {
+          "buffer": 2576,
+          "test_city": 691,
+          "test_in": 9521,
+          "test_region": 2595,
+          "train": 35402,
+          "val": 5933
+        },
+        "source_groups": 56671,
+        "with_cached_features": 54100,
+        "without_cached_features": 2618
+      },
+      "train": {
+        "originals": 198523,
+        "previous_split": {
+          "buffer": 9545,
+          "test_city": 2319,
+          "test_in": 33374,
+          "test_region": 9135,
+          "train": 123572,
+          "val": 20578
+        },
+        "source_groups": 198346,
+        "with_cached_features": 188794,
+        "without_cached_features": 9729
+      },
+      "val": {
+        "originals": 28371,
+        "previous_split": {
+          "buffer": 1394,
+          "test_city": 368,
+          "test_in": 4714,
+          "test_region": 1310,
+          "train": 17564,
+          "val": 3021
+        },
+        "source_groups": 28335,
+        "with_cached_features": 26952,
+        "without_cached_features": 1419
+      }
+    },
+    "source_group_sizes": {
+      "1": 283107,
+      "2": 230,
+      "3": 15
+    },
+    "source_groups": 283352,
+    "variants": {
+      "train": 5657,
+      "unused_variant": 2535
+    }
+  },
+  "eligible_original_roles": [
+    "buffer",
+    "test_city",
+    "test_in",
+    "test_region",
+    "train",
+    "val"
+  ],
+  "excluded_originals_by_previous_split": {
+    "nadir_buffer": 1407,
+    "nadir_outside": 274,
+    "nadir_test_city": 606,
+    "nadir_test_in": 7119,
+    "nadir_test_region": 1427,
+    "nadir_train": 25503,
+    "nadir_val": 4195,
+    "outside": 31138
+  },
+  "group_fractions": [
+    0.7,
+    0.1,
+    0.2
+  ],
+  "identity_checks": [
+    "parent_id",
+    "owner_id and original_id",
+    "canonical archive URL",
+    "identical cached feature",
+    "near-identical cached feature"
+  ],
+  "input_sha256": {
+    "canonical_split": "67d2a56bcad5ba826d73a63174315779827456fd9011e40583f743021e72a0a3",
+    "feature_ids": "581137c395519113438dda700b712c62605b8fdd083f888c8fb50c32264ed6db",
+    "features": "7eefb1da60e2d8102e298c3170571f064754d5c0719bf784786bff551fcf254b",
+    "metadata": "ca51dd23bcb61268e9da2cdcbb467df4d22c5b42eb7dc703e25aa5b3117e0ca7"
+  },
+  "manifest_sha256": "2a0597090de496e75c6562884dd9d801116ff777dfe8ad185338980eeed4880d",
+  "near_duplicate_cosine_threshold": 0.999,
+  "rng": "numpy.PCG64",
+  "seed": 0,
+  "visual_coverage": "Feature checks cover cached IDs. Differently cropped or separately catalogued copies may remain."
+}

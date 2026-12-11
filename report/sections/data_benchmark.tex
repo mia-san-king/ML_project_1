@@ -1,12 +1,21 @@
-% Data \& benchmark draft (not full 4-page report)
-\section{Data and benchmark}
+% Data and evaluation for the photo_random_v1 benchmark.
+\section{Data and evaluation}
 \label{sec:data}
+We use the database SMAPshot~\cite{produit2018smapshot}, from which we obtained 355,281 validated records of historical photos. Volunteers help to determine where the photos were taken.
+More precisely, each photo is accompanied by the latitude and longitude of the camera position and, when available, the earliest and latest possible capture dates.
+When the exact date of the capture is known, we just set the two dates to be the same.
+Then we select out the photos whose capture positions are inside Switzerland or up to 5 km away from its border, and also move out those photos taken vertically from above.
 
-We use the public SMAPshot corpus: validated historical photographs with camera pose (latitude, longitude) from a volunteer 3D georeferencing workflow.
-After filtering non-nadir views and removing rows without coordinates, we retain 176{,}538 training images and 29{,}532 validation images under a spatial split that holds out the canton of Ticino and a 10\,km disk around Bern city center for testing (Fig.~\ref{fig:split}).
-Split assignments are fixed in \texttt{data/splits/main.csv.gz}; ground-truth coordinates come from \texttt{smapshot.parquet} aligned by image id.
+\subsection{How we split the data}
+Suppose a museum has two photos of the same railway station taken on different occasions. If one has a known location, we would like the model to be able to use it to locate the other. We therefore allow different photos of the same place to fall in different sets. Photos from Bern, Ticino and their surrounding areas take part in the same draw as the rest of the collection.
 
-\paragraph{Baseline B0.}
-A constant predictor uses the component-wise median of training positions in LV95, converted back to WGS84 ($47.130^\circ\mathrm{N}$, $8.501^\circ\mathrm{E}$), applied to every image.
-On validation, median haversine error is $\approx 59.5$\,km and accuracy within 25\,km is $\approx 10.9\%$ (see \texttt{\$P2\_DATA/results/metrics/B0\_summary.json}).
-Stronger baselines (GeoCLIP zero-shot, kNN on cached CLIP features) and Swiss-grid oracle diagnostics are pending cached features (S6).
+We group known copies of the same original before drawing the split. We use archive identifiers and image links, and check for identical or nearly identical image features where available. We then shuffle the 283,352 groups with a fixed random seed of~0 and assign 70\% to training, 10\% to validation and 20\% to testing. If a model uses generated training photos, we allow only variants of training originals. All validation and test photos are real. For models that fine-tune CLIP, the new protocol starts from the original pretrained weights, uses only training photos to update the encoder, and selects the checkpoint on validation photos.
+
+Of the 283,612 real photos, 198,523 are assigned to training, 28,371 to validation and 56,718 to testing. At the time of the split, our image feature cache covered 188,794, 26,952 and 54,100 of these photos, respectively. The 13,766 photos without cached features include 13,515 from areas around Bern and Ticino that were omitted from our original image download. For these photos we can check archive records for duplicates, but a visual check is still pending.
+
+\subsection{Two ways to evaluate the predictions}
+Suppose a history museum wants to add the locations where its photos were taken to a database used for research in the social sciences. The museum might want a proposed location for every photo, or it might have time to check only a small part of its collection. These two uses lead us to ask different questions of the same predictions. In both cases, we express the predicted and recorded camera positions in Swiss LV95 coordinates (EPSG:2056). We take the Euclidean distance between the two points in the map plane and divide by 1,000 to convert metres to kilometres.
+
+First, how close are the predicted locations if we keep every photo? We compare all models on the same real test photos and report the mean and median location error over the whole set used in the comparison. We give the number of photos evaluated alongside the results. The median tells us how far a typical prediction misses by, while the mean gives more weight to predictions that are far from the correct location.
+
+Second, if the museum can check only a few photos, can the model tell which locations it has predicted most accurately? For a model that estimates its own error, we rank all test photos from the smallest estimated error to the largest. We keep the first 1\% or 5\% of those same test photos. Only after choosing the photos do we use their recorded locations to compute the mean and median of the actual distances in each group. We compare methods at the same fraction of photos kept. Under this criterion, a model can help the museum simply by choosing a more reliable set of photos, even if its predicted locations stay the same.
