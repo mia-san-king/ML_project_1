@@ -1,0 +1,163 @@
+{
+  "distance": "Euclidean distance in CH1903+ / LV95 (EPSG:2056), km",
+  "counts": {
+    "train": 188794,
+    "test_in": 54100,
+    "val": 26952
+  },
+  "test_ids_sha256": "e3639e53e8069e724a56905362e1c970de9e537c4d7dfbe5151efd29b835ec67",
+  "fallback_file": "test_predictions.parquet",
+  "fallback_full": {
+    "n": 54100,
+    "mean_km": 14.566688433456948,
+    "median_km": 1.0950337952470597,
+    "n_lt_25_km": 45767,
+    "pct_lt_25_km": 84.59704251386322,
+    "n_le_5_km": 37280,
+    "pct_le_5_km": 68.909426987061
+  },
+  "selection": "Only validation fits v31 thresholds. Only real training photos are anchors.",
+  "results": {
+    "val": {
+      "any_bracket": {
+        "coverage_pct": 84.66533095874146,
+        "total_available": 26952,
+        "abstained": 4133,
+        "among_covered": {
+          "n": 22819,
+          "mean_km": 9.89923494962459,
+          "median_km": 1.4106100164183881,
+          "n_lt_25_km": 20272,
+          "pct_lt_25_km": 88.83824882773128,
+          "n_le_5_km": 15952,
+          "pct_le_5_km": 69.9066567334239
+        }
+      },
+      "validation_fitted_strict": {
+        "coverage_pct": 44.805580290887505,
+        "total_available": 26952,
+        "abstained": 14876,
+        "among_covered": {
+          "n": 12076,
+          "mean_km": 1.684716815242269,
+          "median_km": 0.5003663904261421,
+          "n_lt_25_km": 11985,
+          "pct_lt_25_km": 99.2464392182842,
+          "n_le_5_km": 11565,
+          "pct_le_5_km": 95.76846637959589
+        }
+      }
+    },
+    "test_in": {
+      "any_bracket": {
+        "coverage_pct": 84.55822550831793,
+        "total_available": 54100,
+        "abstained": 8354,
+        "among_covered": {
+          "n": 45746,
+          "mean_km": 9.763158676719568,
+          "median_km": 1.377130351727307,
+          "n_lt_25_km": 40697,
+          "pct_lt_25_km": 88.96296943995104,
+          "n_le_5_km": 32087,
+          "pct_le_5_km": 70.14165172911292
+        },
+        "fallback_on_same_covered": {
+          "n": 45746,
+          "mean_km": 14.001119060528008,
+          "median_km": 1.0049362895081535,
+          "n_lt_25_km": 38970,
+          "pct_lt_25_km": 85.18777598041359,
+          "n_le_5_km": 32036,
+          "pct_le_5_km": 70.03016657194071
+        },
+        "archive_with_fallback_full": {
+          "n": 54100,
+          "mean_km": 10.983144335163031,
+          "median_km": 1.422182804985717,
+          "n_lt_25_km": 47494,
+          "pct_lt_25_km": 87.78927911275416,
+          "n_le_5_km": 37331,
+          "pct_le_5_km": 69.00369685767097
+        }
+      },
+      "validation_fitted_strict": {
+        "coverage_pct": 45.2365988909427,
+        "total_available": 54100,
+        "abstained": 29627,
+        "among_covered": {
+          "n": 24473,
+          "mean_km": 1.6236120434518864,
+          "median_km": 0.5074091182268097,
+          "n_lt_25_km": 24312,
+          "pct_lt_25_km": 99.34213214562988,
+          "n_le_5_km": 23373,
+          "pct_le_5_km": 95.50525068442774
+        },
+        "fallback_on_same_covered": {
+          "n": 24473,
+          "mean_km": 9.398716939131939,
+          "median_km": 0.623557161748416,
+          "n_lt_25_km": 22084,
+          "pct_lt_25_km": 90.23822171372532,
+          "n_le_5_km": 19095,
+          "pct_le_5_km": 78.02476198259306
+        },
+        "archive_with_fallback_full": {
+          "n": 54100,
+          "mean_km": 11.049495418448117,
+          "median_km": 0.8489257251557835,
+          "n_lt_25_km": 47995,
+          "pct_lt_25_km": 88.71534195933457,
+          "n_le_5_km": 41558,
+          "pct_le_5_km": 76.8170055452865
+        },
+        "t5_on_abstained": {
+          "n": 29627,
+          "mean_km": 18.83562441687127,
+          "median_km": 1.9645923274463453,
+          "n_lt_25_km": 23683,
+          "pct_lt_25_km": 79.93721942822425,
+          "n_le_5_km": 18185,
+          "pct_le_5_km": 61.37982245924326
+        },
+        "paired_5km_test_counts": {
+          "both_inside": 36634,
+          "only_archive_with_fallback_inside": 4924,
+          "only_t5_inside": 646,
+          "both_outside": 11896
+        }
+      }
+    }
+  },
+  "evaluation": "Archive catalogue interpolation (v31), photo_random_v1. Primary policy: validation_fitted_strict.",
+  "provenance": {
+    "compute": "macOS CPU (independent recomputation)",
+    "architecture": "arm64",
+    "python": "3.11.4",
+    "numpy": "2.0.0",
+    "pandas": "2.2.2",
+    "pyproj": "3.7.2",
+    "split_sha256": "2a0597090de496e75c6562884dd9d801116ff777dfe8ad185338980eeed4880d",
+    "availability_sha256": "d678c73199a43bd8c797c5a26f6c7bebcb64d26bb3c9be243e1b9223a632c420",
+    "metadata_sha256": "ca51dd23bcb61268e9da2cdcbb467df4d22c5b42eb7dc703e25aa5b3117e0ca7",
+    "fallback_sha256": "8d076cba6bf6e646bf686d20822fed65cd38240c1c3504b1c8435ce1457ebd31",
+    "archive_refit_py_sha256": "b6d4b03355945c92dbb55dea169c40b031b6c9df185d0a5b8ed4aec793b8521e",
+    "archive_localization_py_sha256": "e8f9a0a7faa227e3ac8ed9640088ade1fb8012c67f8d91fd9918f950969a662a"
+  },
+  "fit": {
+    "policy": "validation_fitted_strict",
+    "n_collection_view_rules": 36,
+    "min_validation_examples": 30,
+    "precision_radius_km": 5,
+    "target_precision": 0.9,
+    "wilson_one_sided_confidence": 0.9
+  },
+  "station_pooling": {
+    "status": "pending",
+    "required_inputs": [
+      "val_station_scores.npz",
+      "test_station_scores.npz"
+    ]
+  }
+}

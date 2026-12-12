@@ -17,3 +17,12 @@ python archive_localization.py frame frame_queries.csv geo_grid.csv frame_result
 ```
 
 Interpolation outputs only queries that have valid anchors, so compute coverage against the full query file. The original experiments are in `notebooks/` (v31 sequence, v39 station pooling, v44 multi-view gallery, v50 frame intervention).
+
+## Photo-random refit
+
+Run from the repository root. Use the same verified cohort file and metadata as T5. Catalogue interpolation fits its acceptance rules on validation records and uses training anchors. Station pooling uses the V7 grid probabilities saved by the geographic-prior experiment. The report for each method gives eligible-query coverage and errors. Passing full-cohort fallback predictions also produces a score for all test photos.
+
+```sh
+python -m scripts.photo_random.archive_refit interpolate --split-csv datasets/photo_random_v1/main.csv.gz --availability "$AVAILABILITY" --metadata "$METADATA" --output-dir "$OUT/catalogue" --fallback-predictions "$T5/test_predictions.parquet"
+python -m scripts.photo_random.archive_refit pool --split-csv datasets/photo_random_v1/main.csv.gz --availability "$AVAILABILITY" --metadata "$METADATA" --output-dir "$OUT/station" --val-scores "$OUT/geo/val_station_scores.npz" --test-scores "$OUT/geo/test_station_scores.npz" --fallback-predictions "$OUT/geo/test_v10.csv.gz"
+```

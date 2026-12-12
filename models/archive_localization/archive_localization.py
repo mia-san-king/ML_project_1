@@ -11,12 +11,8 @@ CLIP_MEAN = np.array([.48145466, .4578275, .40821073], np.float32)[:, None, None
 CLIP_STD = np.array([.26862954, .26130258, .27577711], np.float32)[:, None, None]
 
 
-def pool_stations(metadata, ids, scores, candidate_xy, kind):
-    """Pool a common candidate axis for every eligible station/date group."""
-    indexed = metadata.set_index("id")
-    if not indexed.index.is_unique or not pd.Index(ids).is_unique:
-        raise ValueError("Metadata and score rows must each have unique photo IDs.")
-    data = indexed.loc[ids].reset_index()
+def station_keys(data):
+    """A split-local station group key, missing for ineligible photos."""
     title = data.title.astype("string").str.lower().str.strip().str.replace(r"\s+", " ", regex=True)
     date = data.date_shot_min.astype("string").str[:10]
     valid = (
@@ -25,15 +21,25 @@ def pool_stations(metadata, ids, scores, candidate_xy, kind):
         & date.eq(data.date_shot_max.astype("string").str[:10])
         & title.str.contains(r"\bstation:\s*\S", na=False)
     )
+    return (title + "|" + date).where(valid)
+
+
+def pool_stations(metadata, ids, scores, candidate_xy, kind):
+    """Pool a common candidate axis for every eligible station/date group."""
+    indexed = metadata.set_index("id")
+    if not indexed.index.is_unique or not pd.Index(ids).is_unique:
+        raise ValueError("Metadata and score rows must each have unique photo IDs.")
+    data = indexed.loc[ids].reset_index()
+    keys = station_keys(data)
     if scores.shape != (len(data), len(candidate_xy)) or not np.isfinite(scores).all():
         raise ValueError("Scores must be finite and match the query and candidate axes.")
     if kind == "probability" and (np.any(scores < 0) or not np.allclose(scores.sum(1), 1)):
         raise ValueError("Probability rows must be nonnegative and sum to one.")
-    data["station"] = title + "|" + date
+    data["station"] = keys
     individual = scores.argmax(axis=1)
     output = []
     rng = np.random.default_rng(39025)
-    for split, split_rows in data.loc[valid].sort_values("id").groupby("split"):
+    for split, split_rows in data.loc[keys.notna()].sort_values("id").groupby("split"):
         groups = [g.index.to_numpy() for _, g in split_rows.groupby("station", sort=False) if len(g) >= 2]
         if not groups:
             continue

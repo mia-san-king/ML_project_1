@@ -2,13 +2,13 @@
 
 Given a historical photograph from [SMAPshot](https://smapshot.heig-vd.ch/), predict where it was taken. This branch holds the three approaches selected for submission.
 
-T5 has been retrained on the [grouped random photo split](datasets/photo_random_v1/). The geographic prior and archive results below are from their original evaluation sets. A direct comparison requires evaluating all three approaches on the same real test photos.
+The [results index](results/) separates the original geographic benchmark from the new photo-random benchmark. The new benchmark compares methods on the same 54,100 held-out real photos. The table identifies the dataset and coverage for each figure.
 
 | Approach | Idea | Result recorded by its author | Code |
 | --- | --- | --- | --- |
 | **T5 (photo-random refit)** | Use the T0 image tower to retrieve 50 training photos, then rerank with the date and the query-time T1 location score | 54,100 real test photos: mean **14.57 km**, median **1.10 km**, **84.60%** strictly below 25 km (45,767 photos) | [T5 release and asset locations](models/t5_reranker/) |
 | **Geographic prior fusion (V10 / V22)** | A probability map over a coordinate grid re-weights visual retrieval (V10); local feature matching with RANSAC then verifies candidates (V22) | V10, regular test: median 22.56 km, 52.55% within 25 km. V22: 27 of 2,048 sampled photos accepted, 26 of them within 5 km | [models/geo_prior_fusion/](models/geo_prior_fusion/) |
-| **Archive-assisted localization** | Pool scores over photos from the same survey station; interpolate between neighbouring catalogue numbers | Station pooling, 9,131 eligible photos: within 25 km 56.58% → 71.27%. Strict catalogue rules: 310 of 321 within 5 km (0.67% coverage) | [models/archive_localization/](models/archive_localization/) |
+| **Archive-assisted localization** | Pool scores over photos from the same survey station; interpolate between neighbouring catalogue numbers | Photo-random: catalogue interpolation accepted 24,473 of 54,100 photos, with 95.51% of accepted estimates within 5 km. Using T5 for the remaining photos gave a full-set mean of 11.05 km, median of 0.85 km, and 88.72% strictly below 25 km | [models/archive_localization/](models/archive_localization/) |
 
 The visual pipelines use CLIP ViT-L/14 with the last two vision blocks fine-tuned. The T5 release uses the encoder selected at epoch 4 on the new split. The original visual retrieval and station-pooling experiments use the [original v2B encoder](model_support/clip_v2b_encoder/). Catalogue interpolation uses catalogue numbers and the coordinates of training anchors.
 
@@ -28,8 +28,8 @@ The visual pipelines use CLIP ViT-L/14 with the last two vision blocks fine-tune
 1. **T5 data**: use the published photo-random split and its verified real-photo cohort.
 2. **T5 encoder**: `scripts/photo_random/train_clip.py` fine-tunes the public CLIP encoder and writes fresh features for the three sets.
 3. **T5 training and evaluation**: `scripts/photo_random/train_t5.py` fits T0/T1 and selects reranking weights on validation data. See the [release instructions](models/t5_reranker/README.md) for the exact commands and private artefact layout.
-4. **V10 / V22**: notebooks v5 (grid) → v7 (position model) → v10 (fusion) → v22 (verification).
-5. **Archive**: runs on the scores from step 4; see its README.
+4. **V10 / V22**: follow the [photo-random refit commands](models/geo_prior_fusion/README.md) to fit the grid model, rank training photos, and verify candidates.
+5. **Archive**: fit catalogue rules directly from train anchors and validation labels. For station pooling, use the grid probabilities from step 4. See the [archive commands](models/archive_localization/README.md).
 
 ## Before retraining
 
