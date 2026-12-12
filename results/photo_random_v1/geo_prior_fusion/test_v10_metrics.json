@@ -1,0 +1,11 @@
+{
+  "ids_sha256": "e3639e53e8069e724a56905362e1c970de9e537c4d7dfbe5151efd29b835ec67",
+  "distance": "Euclidean LV95 km",
+  "full": {
+    "n": 54100,
+    "mean_km": 15.03665291648633,
+    "median_km": 0.8216741423423335,
+    "n_lt_25_km": 45647,
+    "pct_lt_25_km": 84.37523105360444
+  }
+}

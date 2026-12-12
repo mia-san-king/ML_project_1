@@ -159,5 +159,13 @@
       "val_station_scores.npz",
       "test_station_scores.npz"
     ]
+  },
+  "windows_reproduction": {
+    "original_windows_report_sha256": "dfe812b7d397e5a53cf2bbdb069b2d258f209a8a24ec4b99da83113fab5e6fd2",
+    "same_test_photo_count": 54100,
+    "same_covered_photo_count": 24473,
+    "accepted_5km_hits": 23373,
+    "counts_and_fallback_verified_from_per_photo_predictions": true,
+    "max_absolute_difference_across_reported_numeric_summaries": 4.672040532227584e-12
   }
 }
