@@ -12,6 +12,8 @@ The [results index](results/) separates the original geographic benchmark from t
 
 The visual pipelines use CLIP ViT-L/14 with the last two vision blocks fine-tuned. The T5 release uses the encoder selected at epoch 4 on the new split. The photo-random V10 and station-pooling runs use the same refit encoder as T5. The original geographic benchmark experiments used the [original v2B encoder](model_support/clip_v2b_encoder/). Catalogue interpolation uses catalogue numbers and the coordinates of training anchors.
 
+The [project report](report/manuscript/) contains the editable LaTeX source and compiled draft.
+
 ## Repository layout
 
 | Folder | Contents |

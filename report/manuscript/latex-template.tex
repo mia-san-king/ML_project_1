@@ -1,0 +1,71 @@
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+
+\usepackage{hyperref}
+\usepackage{graphicx}	% For figure environment
+
+
+\begin{document}
+\title{Geolocalization of historical photos in Switzerland}
+
+\author{
+  Zhengyang Guo, Yijun Liu and Yang Zhang\\
+  \textit{EPFL Lausanne, Switzerland}
+}
+
+\maketitle
+
+\begin{abstract}
+	In this project affiliated to the course CS-433, we investigate in several models based on neural networks to predict the location where a historical photo of Switzerland is taken. 
+\end{abstract}
+
+\section{Introduction}
+In the study of many social scientific areas, the data for the study usually come from historical records, usually in the form of text, and some as photos and videos when it comes to a more recent epoch. 
+Unfortunately, a large part of the data is not well organized, as the records were often not initially intended to be a part of the history. 
+For researchers, it would be a large workload to retrieve the correct metadata for these data, such as what events a paragraph of a text describes, what building is inside a photo, or when was a video taken and what it records. 
+With the development of machine learning methods, we can apply neural networks on these data, training them to predict the metadata of the resources. 
+In this project, we focus on the case to predict the location where a historical photo is taken in Switzerland, given the photo itself and the time when it is taken. 
+
+There are readily many models focusing on predicting the locations of photos. 
+There are however, spaces to improve before directly applying them to our case. 
+First, we focus only on those historical photos taken inside Switzerland, so a neural network trained for global datapoints is supposed to behave less well than a specific model trained only for datapoints inside Switzerland. 
+Second, we have the extra input of the time when the photo is taken. These existing models only learn the geography of the contemporary world, but with the development in cities and nature in the last century, it could be fairly possible that a photo taken decades ago looks totally different as a photo taken now at the same location, which of course leads to larger errors. 
+
+In the project, we base ourselves on the existing model GeoCLIP, and fine-tuned it in several different ways. 
+We select and present here three models. 
+%Write descriptions and performances here 
+
+\subsection*{Acknowledgements}
+This project is done under the supervision of Ziyi Liu and R\'emi Petitpierre from the DHLab at EPFL Lausanne. 
+The authors are grateful for their patience on instructing and advising on the project. 
+During the work of the project, the third author is supported by the grant \#200021-
+231484 of the Swiss National Science Foundation. 
+
+\section{Data and evaluation}
+\subsection{Database}
+We use the database SMAPshot~\cite{produit2018smapshot}, from which we obtained 355,281 validated records of historical photos. Volunteers help to determine where the photos were taken.
+More precisely, each photo is accompanied by the latitude and longitude of the camera position and, when available, the earliest and latest possible capture dates.
+When the exact date of the capture is known, we just set the two dates to be the same. 
+Then we select out the photos whose capture positions are inside Switzerland or up to 5 km away from its border, and also move out those photos taken vertically from above. 
+
+\subsection{How we split the data}
+We randomly split the photos into three sets, using about 70\% for training, 10\% for validation and 20\% for testing.
+We use the training set to fit each model, the validation set to choose its settings, and the test set to measure how accurately it locates new photos.
+
+\subsection{Evaluations}
+Suppose a history museum wants to add the locations where its photos were taken to a database used for research in the social sciences. 
+The museum might want a proposed location for every photo, or it might have time to check only a small part of its collection. 
+These two uses lead us to ask different questions of the same predictions. 
+
+First, how close are the predicted locations if we keep every photo? 
+We compare all models on the same real test photos and report the mean and median location error, and the percentage of photos having an error less than 25 km over the whole set. 
+
+Second, if the museum can only check by human the output of a few photos, can the model tell which locations it has predicted most accurately? 
+For a model that estimates its own error, we rank all test photos from the smallest estimated error to the largest. 
+We keep the first 1\% or 5\% of those same test photos. 
+Only after choosing the photos, we use their recorded locations to compute the mean and median of the actual distances in each group. 
+Under this criterion, a model can help the museum simply by choosing a more reliable set of photos, even if its predicted locations stay the same. 
+
+\bibliographystyle{IEEEtran}
+\bibliography{literature}
+
+\end{document}
