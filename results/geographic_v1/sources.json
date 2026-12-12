@@ -1,0 +1,30 @@
+{
+  "original_run_files": {
+    "geo_prior_fusion/test_metrics.csv": {
+      "original_run": "region_v10_20261122_224331_5809ff",
+      "file": "test_metrics.csv",
+      "sha256": "9969ebbf6bf6775e1bb6409345d25ccfcda51ca7c161656c90800280c0769b75"
+    },
+    "geo_prior_fusion/acceptance.csv": {
+      "original_run": "region_v22_geometry_cbdb957affc6",
+      "file": "acceptance.csv",
+      "sha256": "fb5fd40d3a0d6d9c19e395aafa71d31a3392d4798ebacb8e091cfe6fff80eac4"
+    },
+    "archive_localization/sequence_reliability.csv": {
+      "original_run": "region_v31_archive_sequence_pilot",
+      "file": "sequence_reliability.csv",
+      "sha256": "0b1b23c546cda3eca2c962b46a5822d3b94265cf1af71cc59419b7a0174d7a1d"
+    },
+    "archive_localization/station_distribution_pooling.csv": {
+      "original_run": "region_v39_station_pooling",
+      "file": "station_distribution_pooling.csv",
+      "sha256": "ee79a2cfe6fded3eaf57d4e1dff18b8f72cc0924ca7de582da7d762f89a086e0"
+    }
+  },
+  "t5_source": {
+    "experiment": "2026-12-07-t7-gao-v2b official frozen T5 expert",
+    "test_predictions_sha256": "74c9f57be0470a949652a16c191337b5ab35d8019830def94c78b42de7c00293",
+    "matched_photo_random_t5_predictions_sha256": "8d076cba6bf6e646bf686d20822fed65cd38240c1c3504b1c8435ce1457ebd31",
+    "verification": "64009 T5 reference IDs, coordinates and original errors matched the separate 2026-12-09-t8 official T5 replay exactly."
+  }
+}

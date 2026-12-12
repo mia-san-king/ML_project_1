@@ -33,7 +33,7 @@ def training_config(model, data_root, output_root):
     if model not in CONFIGS:
         raise ValueError("training model must be T0 or T1")
     data_root, output_root = _paths(data_root, output_root)
-    cfg = yaml.safe_load((ROOT / "models/geoclip_time/configs" / CONFIGS[model]).read_text())
+    cfg = yaml.safe_load((ROOT / "model_support/geoclip_time/configs" / CONFIGS[model]).read_text())
     cfg.update({"run_name": f"{model}_augmented_s0", "initialization": "pretrained",
                 "data_root": str(output_root / model / "data"),
                 "split_csv": str(data_root / "splits/main.csv.gz"),

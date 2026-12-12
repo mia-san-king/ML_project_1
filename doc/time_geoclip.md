@@ -49,7 +49,7 @@ geo/grid_1km.npy
 
 ```bash
 export P2_DATA=/rcp-scratch/students/yijliu/ml-project2/data
-python models/geoclip_time/scripts/train_time.py --config models/geoclip_time/configs/T1_dual_time.yaml --check-data
+python model_support/geoclip_time/scripts/train_time.py --config model_support/geoclip_time/configs/T1_dual_time.yaml --check-data
 ```
 
 可用 `--data-root` 和 `--split-csv` 覆盖路径。缺少缓存时，使用项目已有的 `scripts/cache_features.py`；时间模型不需要重新提取图片特征。训练仅实例化 GeoCLIP 的图像 MLP 和位置编码器，不构建完整 CLIP 图像／文本网络。
@@ -60,14 +60,14 @@ python models/geoclip_time/scripts/train_time.py --config models/geoclip_time/co
 
 | 配置 | 用途 |
 | --- | --- |
-| `models/geoclip_time/configs/T0_no_time.yaml` | 不使用时间的对照 |
-| `models/geoclip_time/configs/T1_dual_time.yaml` | 两塔通过残差网络结合时间 |
-| `models/geoclip_time/configs/T1_image_only.yaml` | 仅图片侧保留 T1 的时间残差网络，位置编码器继续训练 |
-| `models/geoclip_time/configs/T2_direct_time.yaml` | 把时间直接加入两塔的第一层 |
+| `model_support/geoclip_time/configs/T0_no_time.yaml` | 不使用时间的对照 |
+| `model_support/geoclip_time/configs/T1_dual_time.yaml` | 两塔通过残差网络结合时间 |
+| `model_support/geoclip_time/configs/T1_image_only.yaml` | 仅图片侧保留 T1 的时间残差网络，位置编码器继续训练 |
+| `model_support/geoclip_time/configs/T2_direct_time.yaml` | 把时间直接加入两塔的第一层 |
 
 本目录的 `T0_no_time` 是无日期的 GeoCLIP。队友的 [T0 检索实验](https://github.com/mia-san-king/ML_project_1/blob/f019e23583dc236a80ea28dcbdb1b2584d561a19/scripts/run_knn_time.py) 按视觉相似度取前 50 张训练照片，再按年份差重排。小组报告中可分别标为“无时间 GeoCLIP”和“图像近邻＋年份重排”。
 
-本分支的 **T3（Yang_Zhang）** 冻结 T0 的图片编码器，从训练照片中检索视觉上最像的 50 张，按拍摄年份重排后输出胜出照片的坐标。跨分支汇报时用分支名区分同名实验。`project_2_Yijun_Liu` 的 T3 在查询图片侧加入日期残差，并微调图片投影和位置编码器。[本分支 T3 运行说明](../models/geoclip_time/README.md) · [队友的 T3 配置](https://github.com/mia-san-king/ML_project_1/blob/f019e23583dc236a80ea28dcbdb1b2584d561a19/configs/T3.yaml)
+本分支的 **T3（Yang_Zhang）** 冻结 T0 的图片编码器，从训练照片中检索视觉上最像的 50 张，按拍摄年份重排后输出胜出照片的坐标。跨分支汇报时用分支名区分同名实验。`project_2_Yijun_Liu` 的 T3 在查询图片侧加入日期残差，并微调图片投影和位置编码器。[本分支 T3 运行说明](../model_support/geoclip_time/README.md) · [队友的 T3 配置](https://github.com/mia-san-king/ML_project_1/blob/f019e23583dc236a80ea28dcbdb1b2584d561a19/configs/T3.yaml)
 
 T2 图像侧把三个日期特征拼到 768 维 CLIP 特征之后。位置侧在每个尺度的 512 维空间 Fourier 特征之后拼入同一个查询日期。两个输入层都复制 GeoCLIP 的预训练权重，并把新增日期输入的权重置零，随后联合训练。推理时，日期向量完全相同的照片共享该日期下的候选位置向量。T1 和 T2 的参数量不同，结果比较反映两套完整结构的表现。
 
@@ -78,8 +78,8 @@ export HF_HOME=/rcp-scratch/students/yijliu/hf_cache
 export TORCH_HOME=/rcp-scratch/students/yijliu/hf_cache/torch
 export TMPDIR=/rcp-scratch/students/yijliu/tmp
 
-python models/geoclip_time/scripts/train_time.py --config models/geoclip_time/configs/T0_no_time.yaml --device cuda
-python models/geoclip_time/scripts/train_time.py --config models/geoclip_time/configs/T1_dual_time.yaml --device cuda
+python model_support/geoclip_time/scripts/train_time.py --config model_support/geoclip_time/configs/T0_no_time.yaml --device cuda
+python model_support/geoclip_time/scripts/train_time.py --config model_support/geoclip_time/configs/T1_dual_time.yaml --device cuda
 ```
 
 训练保存最佳验证 checkpoint 到 `$P2_DATA/ckpt/<run_name>.pt`，日志和数据审计位于 `$P2_DATA/results/metrics/<run_name>_train_log.json`。同名产物默认拒绝覆盖；更改实验时优先设置新的 `run_name`。`--overwrite-run` 只在明确要替换这个实验时使用，不是恢复训练。
@@ -87,7 +87,7 @@ python models/geoclip_time/scripts/train_time.py --config models/geoclip_time/co
 训练完成后单独导出预测：
 
 ```bash
-python models/geoclip_time/scripts/predict_time.py \
+python model_support/geoclip_time/scripts/predict_time.py \
   --checkpoint "$P2_DATA/ckpt/T1_dual_time.pt" \
   --data-root "$P2_DATA" \
   --splits val test_in test_city test_region \
@@ -113,8 +113,8 @@ T4 和 T1 读取同一份冻结的 768 维 CLIP 图片特征，以及查询照�
 从仓库根目录运行，输出位置选用新目录。最后一条命令按照片 ID 与原始 T1 网格检索结果配对。
 
 ```bash
-python models/clip_regression/scripts/train.py --data-root "$P2_DATA" --output "$RUN/T4"
-python models/clip_regression/scripts/compare_t1.py --t4 "$RUN/T4/predictions.parquet" \
+python model_support/clip_regression/scripts/train.py --data-root "$P2_DATA" --output "$RUN/T4"
+python model_support/clip_regression/scripts/compare_t1.py --t4 "$RUN/T4/predictions.parquet" \
   --t1 "$P2_DATA/results/preds/zhang7_T1_dual_time_available_s0_20261118.parquet" \
   --output "$RUN/T4/comparison.json"
 ```
@@ -130,9 +130,9 @@ python models/clip_regression/scripts/compare_t1.py --t4 "$RUN/T4/predictions.pa
 项目运行环境之外，测试额外需要 `pytest`。在仓库根目录执行：
 
 ```bash
-python -m pytest -q models/geoclip_time/tests
-python models/geoclip_time/scripts/train_time.py --help
-python models/geoclip_time/scripts/predict_time.py --help
+python -m pytest -q model_support/geoclip_time/tests
+python model_support/geoclip_time/scripts/train_time.py --help
+python model_support/geoclip_time/scripts/predict_time.py --help
 ```
 
 测试使用小型真实 PyTorch 网络和合成元数据检查日期／ID 对齐、查询时间条件化、梯度、分块检索、训练保存与恢复，不依赖 SMAPshot 图片或服务器 GPU。合成测试通过不代表真实历史图片上的精度已得到验证。

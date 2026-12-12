@@ -159,7 +159,7 @@ def test_cli_help_does_not_create_data_directories(tmp_path):
     sentinel = tmp_path / "does-not-exist"
     env = {**os.environ, "P2_DATA": str(sentinel)}
     for script in ("train_time.py", "predict_time.py"):
-        result = subprocess.run([sys.executable, str(project / "models/geoclip_time/scripts" / script), "--help"], env=env, capture_output=True, text=True)
+        result = subprocess.run([sys.executable, str(project / "model_support/geoclip_time/scripts" / script), "--help"], env=env, capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
     assert not sentinel.exists()
 
@@ -178,7 +178,7 @@ def test_check_data_cli_never_imports_geoclip_or_writes_outputs(fixture_data, tm
     config.write_text(yaml.safe_dump(cfg))
     (tmp_path / "geoclip.py").write_text("raise RuntimeError('GeoCLIP must not be imported for data checks')\n")
     env = {**os.environ, "PYTHONPATH": str(tmp_path), "HF_HUB_OFFLINE": "1"}
-    script = Path(__file__).resolve().parents[3] / "models/geoclip_time/scripts/train_time.py"
+    script = Path(__file__).resolve().parents[3] / "model_support/geoclip_time/scripts/train_time.py"
     result = subprocess.run([sys.executable, str(script), "--config", str(config), "--check-data"], env=env, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["coverage"]["train"]["available"] == 3

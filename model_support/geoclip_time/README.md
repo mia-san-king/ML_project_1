@@ -8,7 +8,7 @@
 - `tests/`：合成数据与小型网络的行为验证。
 
 ```bash
-python -m pytest -q models/geoclip_time/tests
+python -m pytest -q model_support/geoclip_time/tests
 ```
 
 共享数据仍位于 `P2_DATA`，划分文件位于仓库的 `data/splits/`；checkpoint 和预测产物路径保持不变。

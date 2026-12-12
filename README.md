@@ -2,7 +2,7 @@
 
 Given a historical photograph from [SMAPshot](https://smapshot.heig-vd.ch/), predict where it was taken. This branch holds the three approaches selected for submission.
 
-T5 has been retrained on the [grouped random photo split](data/splits/photo_random_v1/). The geographic prior and archive results below are from their original evaluation sets. A direct comparison requires evaluating all three approaches on the same real test photos.
+T5 has been retrained on the [grouped random photo split](datasets/photo_random_v1/). The geographic prior and archive results below are from their original evaluation sets. A direct comparison requires evaluating all three approaches on the same real test photos.
 
 | Approach | Idea | Result recorded by its author | Code |
 | --- | --- | --- | --- |
@@ -10,26 +10,18 @@ T5 has been retrained on the [grouped random photo split](data/splits/photo_rand
 | **Geographic prior fusion (V10 / V22)** | A probability map over a coordinate grid re-weights visual retrieval (V10); local feature matching with RANSAC then verifies candidates (V22) | V10, regular test: median 22.56 km, 52.55% within 25 km. V22: 27 of 2,048 sampled photos accepted, 26 of them within 5 km | [models/geo_prior_fusion/](models/geo_prior_fusion/) |
 | **Archive-assisted localization** | Pool scores over photos from the same survey station; interpolate between neighbouring catalogue numbers | Station pooling, 9,131 eligible photos: within 25 km 56.58% → 71.27%. Strict catalogue rules: 310 of 321 within 5 km (0.67% coverage) | [models/archive_localization/](models/archive_localization/) |
 
-The three approaches use CLIP ViT-L/14 with the last two vision blocks fine-tuned. The T5 release uses the encoder selected on epoch 4 of the new split. The other two published results use the [original v2B encoder](models/clip_v2b_encoder/).
+The visual pipelines use CLIP ViT-L/14 with the last two vision blocks fine-tuned. The T5 release uses the encoder selected at epoch 4 on the new split. The original visual retrieval and station-pooling experiments use the [original v2B encoder](model_support/clip_v2b_encoder/). Catalogue interpolation uses catalogue numbers and the coordinates of training anchors.
 
-## Layout
+## Repository layout
 
-```text
-models/
-  clip_v2b_encoder/      original v2B encoder training and feature cache
-  t5_reranker/           submission T5: retrieval, reranking and single-photo prediction
-  geoclip_time/          T0 and T1 towers used by T5, and the T3 retrieval step
-  t6_router/             fold runner that fits the official T4/T5 experts (region_experts.py)
-  clip_regression/, t7_error_regression/   imported by that runner
-  geo_prior_fusion/      V10 retrieval and V22 verification, plus the research notebooks
-  archive_localization/  station pooling, catalogue interpolation, frame ablation
-lib/                     metadata, splits, geography, features
-scripts/                 data download, splits, feature cache, diffusion augmentation
-data/splits/photo_random_v1/  frozen grouped random split used for this T5 release
-data/splits/main.csv.gz       original geographic split
-data/local_runs/tools/   diffusion tools used in earlier T5 experiments
-report/experiments/      dated model receipts, aggregate scores and earlier experiments
-```
+| Folder | Contents |
+| --- | --- |
+| [datasets](datasets/) | Frozen geographic and grouped random-photo split manifests |
+| [models](models/) | The three submitted approaches: T5, geographic prior fusion and archive-assisted localization |
+| [results](results/) | Evaluation outputs grouped by dataset and model |
+| [model_support](model_support/) | Encoders, GeoCLIP towers and earlier models used by the training pipeline |
+| [lib](lib/), [scripts](scripts/) | Shared code and training entry points |
+| [doc](doc/), [report](report/) | Method notes and the dated experiment records |
 
 ## Retraining order
 
