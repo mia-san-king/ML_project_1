@@ -1,0 +1,206 @@
+{
+  "test_ids_sha256": "e3639e53e8069e724a56905362e1c970de9e537c4d7dfbe5151efd29b835ec67",
+  "distance": "Euclidean LV95 km",
+  "n_lt_25_definition": "strictly below 25 km",
+  "n_le_5_definition": "at most 5 km",
+  "test_cohort": 54100,
+  "geometry_checked_test_queries": 10726,
+  "deployed": "best_verified/5km/0.90",
+  "calibration_queries": 3072,
+  "calibration_checked_from_saved_evidence": true,
+  "operating_points": {
+    "v10_only/5km/0.80": {
+      "n_all": 54100,
+      "accepted": 7443,
+      "within_radius": 7440,
+      "among_accepted": {
+        "n": 7443,
+        "mean_km": 0.24410353430927023,
+        "median_km": 0.16213733243896702,
+        "n_lt_25_km": 7443,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 7440,
+        "pct_le_5_km": 99.95969367190649
+      },
+      "coverage_pct": 13.757855822550832
+    },
+    "v10_only/5km/0.90": {
+      "n_all": 54100,
+      "accepted": 7443,
+      "within_radius": 7440,
+      "among_accepted": {
+        "n": 7443,
+        "mean_km": 0.24410353430927023,
+        "median_km": 0.16213733243896702,
+        "n_lt_25_km": 7443,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 7440,
+        "pct_le_5_km": 99.95969367190649
+      },
+      "coverage_pct": 13.757855822550832
+    },
+    "v10_only/25km/0.80": {
+      "n_all": 54100,
+      "accepted": 7443,
+      "within_radius": 7443,
+      "among_accepted": {
+        "n": 7443,
+        "mean_km": 0.24410353430927023,
+        "median_km": 0.16213733243896702,
+        "n_lt_25_km": 7443,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 7440,
+        "pct_le_5_km": 99.95969367190649
+      },
+      "coverage_pct": 13.757855822550832
+    },
+    "v10_only/25km/0.90": {
+      "n_all": 54100,
+      "accepted": 7443,
+      "within_radius": 7443,
+      "among_accepted": {
+        "n": 7443,
+        "mean_km": 0.24410353430927023,
+        "median_km": 0.16213733243896702,
+        "n_lt_25_km": 7443,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 7440,
+        "pct_le_5_km": 99.95969367190649
+      },
+      "coverage_pct": 13.757855822550832
+    },
+    "best_verified/5km/0.80": {
+      "n_all": 54100,
+      "accepted": 8145,
+      "within_radius": 8141,
+      "among_accepted": {
+        "n": 8145,
+        "mean_km": 0.23412495308550912,
+        "median_km": 0.15372881995021456,
+        "n_lt_25_km": 8145,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 8141,
+        "pct_le_5_km": 99.95089011663597
+      },
+      "coverage_pct": 15.055452865064694
+    },
+    "best_verified/5km/0.90": {
+      "n_all": 54100,
+      "accepted": 8145,
+      "within_radius": 8141,
+      "among_accepted": {
+        "n": 8145,
+        "mean_km": 0.23412495308550912,
+        "median_km": 0.15372881995021456,
+        "n_lt_25_km": 8145,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 8141,
+        "pct_le_5_km": 99.95089011663597
+      },
+      "separate_hypothetical_v22_with_v10_fallback": {
+        "n": 54100,
+        "mean_km": 14.99753841268698,
+        "median_km": 0.7966397737985103,
+        "n_lt_25_km": 45660,
+        "pct_lt_25_km": 84.39926062846581,
+        "n_le_5_km": 37958,
+        "pct_le_5_km": 70.16266173752311
+      },
+      "coverage_pct": 15.055452865064694
+    },
+    "best_verified/25km/0.80": {
+      "n_all": 54100,
+      "accepted": 8145,
+      "within_radius": 8145,
+      "among_accepted": {
+        "n": 8145,
+        "mean_km": 0.23412495308550912,
+        "median_km": 0.15372881995021456,
+        "n_lt_25_km": 8145,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 8141,
+        "pct_le_5_km": 99.95089011663597
+      },
+      "coverage_pct": 15.055452865064694
+    },
+    "best_verified/25km/0.90": {
+      "n_all": 54100,
+      "accepted": 8145,
+      "within_radius": 8145,
+      "among_accepted": {
+        "n": 8145,
+        "mean_km": 0.23412495308550912,
+        "median_km": 0.15372881995021456,
+        "n_lt_25_km": 8145,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 8141,
+        "pct_le_5_km": 99.95089011663597
+      },
+      "coverage_pct": 15.055452865064694
+    }
+  },
+  "top_positive_geometry": {
+    "v10_only": {
+      "1%": {
+        "requested": 541,
+        "positive_geometry": 7449,
+        "among_selected": {
+          "n": 541,
+          "mean_km": 0.09969585043509235,
+          "median_km": 0.05460692030821371,
+          "n_lt_25_km": 541,
+          "pct_lt_25_km": 100.0,
+          "n_le_5_km": 541,
+          "pct_le_5_km": 100.0
+        }
+      },
+      "5%": {
+        "requested": 2705,
+        "positive_geometry": 7449,
+        "among_selected": {
+          "n": 2705,
+          "mean_km": 0.1544815132518684,
+          "median_km": 0.10398363640767468,
+          "n_lt_25_km": 2705,
+          "pct_lt_25_km": 100.0,
+          "n_le_5_km": 2704,
+          "pct_le_5_km": 99.9630314232902
+        }
+      }
+    },
+    "best_verified": {
+      "1%": {
+        "requested": 541,
+        "positive_geometry": 8149,
+        "among_selected": {
+          "n": 541,
+          "mean_km": 0.10011672313372255,
+          "median_km": 0.05536165472569163,
+          "n_lt_25_km": 541,
+          "pct_lt_25_km": 100.0,
+          "n_le_5_km": 541,
+          "pct_le_5_km": 100.0
+        }
+      },
+      "5%": {
+        "requested": 2705,
+        "positive_geometry": 8149,
+        "among_selected": {
+          "n": 2705,
+          "mean_km": 0.15012913961937102,
+          "median_km": 0.10010781404785658,
+          "n_lt_25_km": 2705,
+          "pct_lt_25_km": 100.0,
+          "n_le_5_km": 2704,
+          "pct_le_5_km": 99.9630314232902
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "test_v22_metrics.json": "59a3627644551748c7d8cdfb4331197a9406c6663df4eacd62afe05a8ed9b383",
+    "val_v10.csv.gz": "b8ad32cfb66a236fb89e5dbe001027e693f72a21298ae458a717f7b7824041ea",
+    "test_v10.csv.gz": "8e862e37282f81480c1a3fc8a55467cccba6b4cbfc0399ba91190ac6f5df105d",
+    "test_v22.csv.gz": "c6641eb8a33ae3ec6754de1da6c64b94c708454c07b99a6c6adcecb00102602c"
+  }
+}
