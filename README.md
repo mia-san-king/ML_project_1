@@ -29,7 +29,7 @@ The [project report](report/manuscript/) contains the editable LaTeX source and 
 
 1. **T5 data**: use the published photo-random split and its verified real-photo cohort.
 2. **T5 encoder**: `scripts/photo_random/train_clip.py` fine-tunes the public CLIP encoder and writes fresh features for the three sets.
-3. **T5 training and evaluation**: `scripts/photo_random/train_t5.py` fits T0/T1 and selects reranking weights on validation data. See the [release instructions](models/t5_reranker/README.md) for the exact commands and private artefact layout.
+3. **T5 training and evaluation**: `scripts/photo_random/train_t5.py` fits T0/T1 and selects reranking weights on validation data. See the [release instructions](models/t5_reranker/README.md) for the exact commands and trained release files.
 4. **V10 / V22**: follow the [photo-random refit commands](models/geo_prior_fusion/README.md) to fit the grid model, rank training photos, and verify candidates.
 5. **Archive**: fit catalogue rules directly from train anchors and validation labels. For station pooling, use the grid probabilities from step 4. See the [archive commands](models/archive_localization/README.md).
 
@@ -37,7 +37,7 @@ The [project report](report/manuscript/) contains the editable LaTeX source and 
 
 - Notebooks and some scripts contain absolute DHLab paths (`/rcp-scratch/students/...`) and load earlier run directories.
 - Several scripts check SHA-256 digests of the original caches and splits. New data or a new encoder will fail those checks until the expected digests are updated.
-- Model weights, images and feature caches are not in Git. The original v2B weights are at `/rcp-scratch/students/zhengyan/ml-project2/backups/B_tune2_epoch03_20261122_153732_3b6c23/B_tune2.pt` (SHA-256 `28702f86…`).
+- Use Git LFS to download the [trained T5 release](models/t5_reranker/#run-the-trained-model), including the CLIP encoder, reranker and reference index. Training images and full feature caches are stored separately. The original v2B weights are at `/rcp-scratch/students/zhengyan/ml-project2/backups/B_tune2_epoch03_20261122_153732_3b6c23/B_tune2.pt` (SHA-256 `28702f86…`).
 - Retraining the new encoder requires the Swiss canton boundaries (`ne_admin1_ch.gpkg`) and the Swiss coordinate grid (`grid_1km.npy`). Single-photo T5 inference uses the selected encoder, T5 checkpoint and its reference gallery.
 
 ## Environment

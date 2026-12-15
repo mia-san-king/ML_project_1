@@ -17,42 +17,27 @@ On the frozen test cohort the mean LV95 distance error is **14.57 km**, the medi
 
 ### Run the trained model
 
-The trained assets are in the run owner's private DHLAB directory `/rcp-scratch/students/zhang7/photo-random-v1-20261211`. Access requires the owner's account or a separately authorized copy. Set `RUN` to the root of that copy, preserving the layout below. The repository contains the [SHA-256 checksums](../../report/experiments/2026-12-11-photo-random-t5/SHA256SUMS) for these files.
-
-```text
-run/clip/encoder/{config.json,preprocessor_config.json,model.safetensors}
-run/t5/T5/{T5.pt,t5_gallery.npz}
-```
-
-From the repository root, extract the query feature with the release encoder. `PHOTO` points to a new image and `QUERY` is a writable path ending in `.npy`. The output is the raw visual projection, using the same float16 storage precision as the training cache.
+From a clone of this repository, install Git LFS and the project's T5 Python dependencies (see [environment](../../README.md#environment)). Then run these commands at the repository root. Replace the example path and year with your own.
 
 ```sh
-export RUN=/path/to/private/photo-random-v1-20261211
-export PHOTO=/path/to/photo.jpg QUERY=/path/to/query.npy
-python - <<'PYTHON'
-import os
-from pathlib import Path
-import numpy as np
-from PIL import Image
-import torch
-from transformers import CLIPImageProcessor, CLIPVisionModelWithProjection
+git lfs pull --include="models/t5_reranker/release/run/**"
+python models/t5_reranker/release/predict_image.py --image /path/to/photo.jpg --year 1871
+```
 
-encoder_dir = Path(os.environ["RUN"]) / "run/clip/encoder"
-processor = CLIPImageProcessor.from_pretrained(encoder_dir, local_files_only=True)
-encoder = CLIPVisionModelWithProjection.from_pretrained(encoder_dir, local_files_only=True).eval()
-with Image.open(os.environ["PHOTO"]) as photo, torch.inference_mode():
-    pixels = processor(images=photo.convert("RGB"), return_tensors="pt").pixel_values
-    feature = encoder(pixel_values=pixels).image_embeds.cpu().numpy().astype(np.float16)
-np.save(os.environ["QUERY"], feature, allow_pickle=False)
-PYTHON
+The command runs on CPU and outputs the predicted latitude and longitude, the selected training photo ID and its visual rank. The release contains the fine-tuned CLIP vision encoder, the T5 checkpoint and the reference index for 188,794 training photos. The index stores photo IDs, projected image features, years and coordinates. See the [SHA-256 checksums](../../report/experiments/2026-12-11-photo-random-t5/SHA256SUMS).
+
+For a precomputed raw 768-dimensional CLIP feature from the release encoder, the feature-based entry point also accepts an interval or an unknown date.
+
+```sh
 python -m models.t5_reranker.predict_photo \
-  --model "$RUN/run/t5/T5/T5.pt" --gallery "$RUN/run/t5/T5/t5_gallery.npz" \
-  --feature "$QUERY" --date-min 1930 --date-max 1940
+  --model models/t5_reranker/release/run/t5/T5/T5.pt \
+  --gallery models/t5_reranker/release/run/t5/T5/t5_gallery.npz \
+  --feature /path/to/query.npy --date-min 1930 --date-max 1940
 ```
 
 ### Refit and score the released T5
 
-Set `NEW` to a fresh private output directory, `GEO` to the directory containing the canton boundary and coordinate grid, and `BASE` to the public `openai/clip-vit-large-patch14` snapshot `32bd64288804d66eefd0ccbe215aa642df71cc41`. The original run's `inputs/cohort/availability.csv.gz` pins the real images available on 11 December. Its SHA-256 is `d678c73199a43bd8c797c5a26f6c7bebcb64d26bb3c9be243e1b9223a632c420`. The image paths must resolve on the training host. To prepare a manifest on another host, use `python -m scripts.photo_random.prepare_images --help` and confirm the same test ID checksum as the published scores.
+Set `RUN` to the private training run root (originally `/rcp-scratch/students/zhang7/photo-random-v1-20261211`), `NEW` to a fresh private output directory, `GEO` to the directory containing the canton boundary and coordinate grid, and `BASE` to the public `openai/clip-vit-large-patch14` snapshot `32bd64288804d66eefd0ccbe215aa642df71cc41`. The original run's `inputs/cohort/availability.csv.gz` pins the real images available on 11 December. Its SHA-256 is `d678c73199a43bd8c797c5a26f6c7bebcb64d26bb3c9be243e1b9223a632c420`. The image paths must resolve on the training host. To prepare a manifest on another host, use `python -m scripts.photo_random.prepare_images --help` and confirm the same test ID checksum as the published scores.
 
 ```sh
 SPLIT=data/splits/photo_random_v1/main.csv.gz
