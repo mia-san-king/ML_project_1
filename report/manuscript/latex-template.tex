@@ -1,6 +1,7 @@
 \documentclass[10pt,conference,compsocconf]{IEEEtran}
 
-\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
 \usepackage{graphicx}	% For figure environment
 
 
@@ -15,62 +16,70 @@
 \maketitle
 
 \begin{abstract}
-	In this project conducted as part of the CS-433 course, we investigate several models based on neural networks to predict the location where a historical photograph was taken in Switzerland. 
+Given a historical photo taken in Switzerland, we would like to know where the camera was. We compare three ways of using photos whose locations we know. We take into account when they were taken, which details in the images match and, when available, how they were numbered in the archive. On 54,100 randomly held-out photos, using catalogue numbers together with image retrieval reduces the mean error from 14.57 to 11.05 km. For the 1\% of photos with the best geometric matches, the median error is 55 metres. All three methods perform considerably worse in regions left out of training.
 \end{abstract}
 
 \section{Introduction}
-In many areas of social science, the data for the study usually come from historical records, usually in the form of text, and some as photos and videos for more recent periods. 
-Unfortunately, a large part of the data is not well organized, as the records were often not initially intended to be part of the historical record. 
-For researchers, it would be laborious to retrieve the correct metadata for these data, such as what events a paragraph of a text describes, which building appears in a photograph, or when a video was taken and what it records. 
-With the development of machine learning methods, we can apply neural networks to these data, training them to predict the metadata of the resources. 
-In this project, we focus on predicting the location where a historical photo is taken in Switzerland, given the photo itself and the time when it is taken. 
+Suppose we find an old photo of the Matterhorn. We may recognise the mountain at first sight and still have difficulty telling where the photographer was standing. If we want to take another photo a hundred years later to see how much a glacier has receded, where should we put the camera? In this project we try to determine where historical photos were taken in Switzerland.
 
-There are already many models focusing on predicting the locations of photos. 
-There is, however, room for improvement before directly applying them to our case. 
-First, we focus only on those historical photos taken inside Switzerland, so a neural network trained on global data is expected to perform worse than a specific model trained only on data points inside Switzerland. 
-Second, we have the extra input of the time when the photo is taken. These existing models only learn the geography of the contemporary world, but with the development in cities and nature in the last century, it is possible that a photo taken decades ago looks completely different from a photo taken now at the same location, which of course leads to larger errors. 
+One way to locate a photo is to look for similar photos whose locations we know, as in IM2GPS~\cite{hays2008im2gps}. GeoCLIP~\cite{vivanco2023geoclip} allows us to compare a photo directly with a location by mapping both to the same feature space. In our case, two photos of the same street taken a hundred years apart may have very few buildings in common. We often know roughly when each photo was taken, even when we do not know where it was taken.
 
-In the project, we built on the existing model GeoCLIP and fine-tuned it in several different ways. 
-We present three selected models. 
-The first retrieves similar photos, the second uses a geographic prior and checks local image details, and the third also uses catalogue numbers when available.
-
-\subsection*{Acknowledgements}
-This project was conducted under the supervision of Ziyi Liu and R\'emi Petitpierre from the DHLab at EPFL Lausanne. 
-The authors are grateful for their patience in instructing and advising on the project. 
-During this project, the third author is supported by the grant \#200021-
-231484 of the Swiss National Science Foundation. 
+In our first method we therefore compare the dates as well as the photos. In the second, we estimate in which part of Switzerland the photo was taken and check whether details such as the windows of a building match. In the third, we ask what we can tell from the photos filed just before and after ours in the same collection.
 
 \section{Data and evaluation}
 \subsection{Database}
-We use the SMAPshot database~\cite{produit2018smapshot}, from which we obtained 355,281 validated records of historical photos. Volunteers help to determine where the photos were taken.
-More precisely, each photo is accompanied by the latitude and longitude of the camera position and, when available, the earliest and latest possible capture dates.
-When the exact capture date is known, we just set the two dates to be the same. 
-Then we select the photos whose capture positions are inside Switzerland or up to 5 km away from its border, and also exclude those photos taken vertically from above. 
+We obtained 355,281 validated records from SMAPshot~\cite{produit2018smapshot}. Volunteers locate a photo by matching points in it to points on a three-dimensional map~\cite{produit2018volunteers}. Figure~\ref{fig:smapshot} shows how the photo then fits into the landscape.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[trim=0bp 0bp 0bp 52bp,clip,width=\columnwidth]{smapshot_interface.jpg}
+\caption{A photo taken on 16 August 1935, shown over the corresponding terrain in SMAPshot. Image from the Federal Office of Topography swisstopo~\cite{swisstopo2019}.}
+\label{fig:smapshot}
+\end{figure}
+
+For each photo we have the latitude and longitude of the camera and, when available, the earliest and latest possible capture dates. When we know the exact date, the two dates coincide. We keep photos taken in Switzerland or up to 5 km from its border and exclude those taken vertically from above. This leaves us with 283,612 photos.
 
 \subsection{How we split the data}
-We randomly split the photos into three sets, using about 70\% for training, 10\% for validation and 20\% for testing.
-We use the training set to fit each model, the validation set to choose its settings, and the test set to measure how accurately it locates new photos.
+Some photos appear more than once. If we put two copies in different sets, we may locate a test photo simply by finding its copy. We therefore group photos with the same original identifier in a collection, the same archive URL or a cosine similarity of at least 0.999 between their image features.
+
+We randomly assign whole groups to the training, validation and test sets in proportions of about 70\%, 10\% and 20\%. Of the 269,846 original photos for which we have image features, we use 188,794 to train the models, 26,952 to choose their settings and 54,100 to test them.
+
+With this random split, we may already have training photos of the same street. To test how well the models perform in areas not covered by the training set, we also consider a \emph{blockwise split}. In a separate experiment, we divide the area into $10\times10$ km blocks and assign whole blocks to the three sets. We also hold out the city of Bern and the canton of Ticino for testing, each with a buffer.
 
 \subsection{Evaluation}
-Suppose a history museum wants to add the locations where its photos were taken to a database used for research in the social sciences. 
-The museum might want a proposed location for every photo, or it might have time to check only a small part of its collection. 
-These two uses lead us to ask different questions of the same predictions. 
+Suppose a history museum wants to add the locations of its photos to a database. We consider two questions.
 
-First, how close are the predicted locations if we keep every photo? 
-We compare all models on the same real test photos and report the mean and median location error, and the percentage of photos with an error of less than 25 km over the whole set. 
+First, how close are our predictions if we keep every photo? We measure the distance $e_i=\|\hat{x}_i-x_i\|_2$ between the predicted and recorded camera positions in Swiss LV95 coordinates, expressed in kilometres. We report the mean and median error and the percentage of photos with $e_i<25$~km.
 
-Second, if the museum can only manually check the predictions for a few photos, can the model tell which locations it has predicted most accurately? 
-For a model that estimates its own error, we rank all test photos from the smallest estimated error to the largest. 
-When a model gives a confidence score, we take the photos with the highest scores first.
-We keep the first 1\% or 5\% of those same test photos. 
-Only after choosing the photos do we use their recorded locations to compute the mean and median of the actual distances in each group. 
-Under this criterion, a model can help the museum simply by choosing a more reliable set of photos, even if its predicted locations stay the same. 
+Second, if the museum can check only a few photos, which ones should it start with? We rank all test photos by how well details in the images match and take the 1\% and 5\% with the highest geometric scores (Section~\ref{sec:gpf}). Only then do we use their recorded positions to compute the mean and median errors and count how many predictions fall within 5 km.
 
 \section{Methods}
-We use the 188,794 training photos and their recorded camera positions as references. For the methods that compare images, we start from the CLIP ViT-L/14 image encoder~\cite{radford2021clip} and fine-tune its last two vision blocks on the training set.
+We use the 188,794 training photos and their camera positions as references. Figure~\ref{fig:methods} shows how we obtain a position with each method.
+
+We fine-tune the last two vision blocks of CLIP ViT-L/14~\cite{radford2021clip} to predict the canton and the region within it. We train for five epochs with AdamW, batches of 16 and learning rates of $10^{-5}$ for CLIP and $3\times10^{-4}$ for the new layers. The median validation error fell from 10.77 km after the first epoch to 6.73 km after the fourth and rose to 6.79 km after the fifth. We therefore kept the encoder from the fourth epoch and used its 768-dimensional features in the following experiments.
+
+\begin{figure}[!htbp]
+\centering
+\footnotesize
+\setlength{\fboxsep}{3pt}
+\setlength{\fboxrule}{0.3pt}
+\newcommand{\stage}[1]{\fbox{\parbox[c][23pt][c]{.252\columnwidth}{\centering #1}}}
+\newcommand{\route}[4]{%
+\makebox[\columnwidth][l]{\textbf{#1}}\par\nobreak\smallskip
+\makebox[\columnwidth]{\stage{#2}\hfill$\longrightarrow$\hfill\stage{#3}\hfill$\longrightarrow$\hfill\stage{#4}}\par}
+\route{TAR}{Retrieve 50 similar photos}{Score by date and location}{Use the top reference}
+\medskip
+\route{GPF + LGV}{Rank by image and region}{Check matching points}{Use the verified match or GPF}
+\medskip
+\route{CBI + TAR}{Find catalogue neighbours}{Check gaps and distances}{Interpolate or use TAR}
+\caption{Three ways of locating the same photo. If verification fails, we keep the GPF prediction. If we cannot use the catalogue numbers, we use TAR.}
+\label{fig:methods}
+\end{figure}
 
 \subsection{Time-Aware Retrieval (TAR)}
-TAR uses two models trained to match photos to camera positions, following GeoCLIP~\cite{vivanco2023geoclip}. The first (Visual Encoder, VE) uses the image alone. In the second (Date-Conditioned GeoCLIP, DC-GeoCLIP), the image encoder takes the photo and its date interval, and the location encoder takes a candidate position and that same date interval.
+Following GeoCLIP~\cite{vivanco2023geoclip}, we train two models to match photos to camera positions. The Visual Encoder (VE) uses the photo alone. In Date-Conditioned GeoCLIP (DC-GeoCLIP), we give both the image and location encoders the date interval of the query photo.
+
+For example, for a photo dated between 1890 and 1900, we take the midpoint $m=1895$ and half-width $h=5$. We encode the interval as $((m-1950)/100,h/100,1)$ and use $(0,0,0)$ for missing or invalid dates.
 
 We train VE and DC-GeoCLIP separately with the same contrastive loss. For a batch of $B$ photos, we take their $B$ recorded positions and sample another 128 positions from the Swiss grid. Let $s_{ij}$ be the cosine similarity between photo $i$ and candidate position $j$, multiplied by a learned positive scale. If $P_i$ contains all candidate indices with the recorded coordinates of photo $i$, the loss is
 \begin{equation}
@@ -79,7 +88,9 @@ We train VE and DC-GeoCLIP separately with the same contrastive loss. For a batc
          {\sum_{j=1}^{B+128}\exp(s_{ij})}.
 \label{eq:t5-training}
 \end{equation}
-The fraction is the probability the model assigns to the correct position. If several photos share that position, their matching entries all count towards it.
+The fraction is the probability we assign to the correct position. If several photos share that position, all their matching entries count towards it.
+
+We train for 15 epochs with Adam, batches of 32 and learning rates of $10^{-4}$ for the image projection and $3\times10^{-5}$ for the location encoder. We choose the epoch for each model on the same 256 validation photos.
 
 For a new photo $q$, we use VE to retrieve the 50 most visually similar training photos. We then give each reference photo $r$ a score
 \begin{equation}
@@ -87,17 +98,20 @@ S(q,r)=v_{qr}-\gamma\min\!\left(\frac{|y_q-y_r|}{50},1\right)
        +\lambda\,g_{qr}.
 \label{eq:t5-rerank}
 \end{equation}
-Here $v_{qr}$ is the VE cosine similarity between the two photos, and $g_{qr}$ is the DC-GeoCLIP cosine similarity between the query and the reference position, both encoded at the query date. The years $y_q$ and $y_r$ come from the midpoints of the capture intervals. If either year is missing, the year penalty is zero. With the encoders fixed, we first chose $\gamma$ with $\lambda=0$, then chose $\lambda$ with $\gamma$ fixed. Each step minimized the median location error on the validation set, giving $\gamma=1$ and $\lambda=0.25$. TAR returns the recorded position of the reference with the highest score.
+Here $v_{qr}$ is the VE cosine similarity of the two photos and $g_{qr}$ the DC-GeoCLIP cosine similarity of the query and the reference position, both encoded at the query date. The years $y_q$ and $y_r$ are the midpoints of the date intervals. If either is missing, we omit the year penalty. For example, we compare our photo dated 1890--1900 with two references taken in 1895 and 1945. We encode both reference positions at the date of our photo. Only the second term in~(\ref{eq:t5-rerank}) uses the dates of the references, giving penalties of zero and $\gamma$, respectively.
+
+We minimise the median error on the full validation set, first choosing $\gamma=1$ with $\lambda=0$, then $\lambda=0.25$ with $\gamma$ fixed. TAR returns the position of the highest-scoring reference.
 
 \subsection{Geographic Prior Fusion with Local Geometric Verification (GPF + LGV)}
-GPF uses the appearance of the query both to retrieve similar photos and to predict which regions of Switzerland are likely. To make the regional prediction we train a network on a 5 km grid. One encoder maps the CLIP features of photo $q$ to a vector, and another maps each grid centre $g$ to a vector. A softmax over their cosine similarities, divided by 0.07, gives a probability $p_q(g)$ for each centre.
+\label{sec:gpf}
+Two villages may look very much alike. Could we first tell in which part of Switzerland to look? We train one encoder for the CLIP features of the photo $q$ and another for the centres $g$ of a 5 km grid. A softmax over their cosine similarities divided by 0.07 gives a probability $p_q(g)$ for each centre.
 
 A camera can lie between grid centres. We therefore distribute its training label over the eight centres nearest its recorded position. For one photo the loss is
 \begin{equation}
 \mathcal L_q=-\sum_{g\in N_8(q)} w_{qg}\log p_q(g).
 \label{eq:grid-training}
 \end{equation}
-Here $N_8(q)$ is the set of those eight centres. Their weights sum to one and are proportional to $\exp[-d_{qg}^2/(2\sigma^2)]$, where $d_{qg}$ is the LV95 distance from the camera to the centre and $\sigma=3$ km. We minimize the mean of this loss over each training batch.
+Here $N_8(q)$ is the set of those eight centres. Their weights sum to one and are proportional to $\exp[-d_{qg}^2/(2\sigma^2)]$, where $d_{qg}$ is the LV95 distance from the camera to the centre and $\sigma=3$ km. We minimise the mean loss over batches of 256 photos for 20 epochs with AdamW and a learning rate of $2\times10^{-4}$.
 
 For a reference photo $r$, we sum the predicted probabilities within 10 km of the grid centre nearest its camera. We call this sum $P_q(r)$, with a floor of $10^{-12}$ so that its logarithm is defined. GPF ranks all training photos by
 \begin{equation}
@@ -105,16 +119,18 @@ S_{\mathrm{GPF}}(q,r)=\frac{\cos(f_q,f_r)}{0.07}
              +\beta\log P_q(r),
 \label{eq:v10-ranking}
 \end{equation}
-where $f_q$ and $f_r$ are the fine-tuned CLIP features. Validation selected $\beta=0.25$. If two mountain villages look equally similar, GPF favours the one in the region with higher predicted probability. It returns the camera position of the winning reference.
+where $f_q$ and $f_r$ are the fine-tuned CLIP features. Of two equally similar villages, GPF favours the one in the more likely region. It returns the position of the highest-scoring reference.
 
-LGV checks local details if its best visual similarity is at least 0.7475 (rounded), the 80th percentile of the best similarities on the validation set. We compare the original query image with the GPF winner and the top three visual matches, checking each distinct reference once. We match points in both directions with SIFT~\cite{lowe2004sift}. Of the $M$ matched pairs, let $I$ be the number that agree with a single perspective transformation fitted by RANSAC~\cite{fischler1981ransac} to within four pixels in both directions. The geometric score is
+Should we give the same weight to the geographic prior for every photo? We used 18,830 validation photos to choose a rule for varying $\beta$ and the remaining 8,122 to compare it with a fixed weight. The median error decreased by only 0.28\%, below the 1\% improvement we had required. We therefore kept $\beta=0.25$.
+
+LGV checks local details if the best visual match scores at least 0.7475 (rounded), the 80th percentile of the best similarities on the validation set. We compare the original query image with the GPF winner and the top three visual matches, checking each distinct reference once. We match points in both directions with SIFT~\cite{lowe2004sift}. Of the $M$ matched pairs, let $I$ be the number that agree with a single perspective transformation fitted by RANSAC~\cite{fischler1981ransac} to within four pixels in both directions. The geometric score is
 \begin{equation}
 G(q,r)=\min(1,I/30)\,\frac{I}{M}\sqrt{A_q A_r},
 \label{eq:v22-geometry}
 \end{equation}
 where $A_q$ and $A_r$ are the fractions of the two images enclosed by the agreeing points. For example, matches spread across a building facade give stronger evidence than the same number confined to one window. We give a pair a score of zero if the fit fails, fewer than eight points agree, $I/M<0.25$, or either area fraction is below 0.015.
 
-We take the reference with the highest geometric score. On validation photos we chose the threshold that accepted the most queries while keeping at least 90\% of accepted predictions within 5 km, with at least 30 accepted queries. This gave a threshold of approximately 0.00367. In the full-set comparison we keep GPF whenever LGV has no accepted match. To select the top 1\% and 5\%, we rank queries by their best positive geometric score before applying this threshold.
+We keep the match with the highest score. Using 3,072 validation photos, we choose the threshold that accepts the most predictions, with at least 30 accepted and at least 90\% of them within 5 km. This gives a threshold of about 0.00367. If no match passes, we use GPF. For the top 1\% and 5\%, we rank photos by their best positive geometric score before applying this threshold.
 
 \subsection{Catalogue-Based Interpolation (CBI)}
 Photos filed consecutively in an archive may have been taken along the same route. For a query with catalogue number $n$, we look in the same collection and numbering series for the nearest lower and higher training numbers, $a<n<b$. We use only reference numbers that identify a single training photo in that series. If their recorded LV95 camera positions are $x_a$ and $x_b$, our estimate is the point on the segment between them given by
@@ -122,15 +138,14 @@ Photos filed consecutively in an archive may have been taken along the same rout
 t=\frac{n-a}{b-a},\qquad \hat{x}_n=(1-t)x_a+t x_b.
 \label{eq:catalogue-interpolation}
 \end{equation}
-For example, photo 101 lies one quarter of the way from the position of photo 100 to that of photo 104 in this estimate. The catalogue numbers determine $t$ directly.
+For example, we place photo 101 a quarter of the way from the position of photo 100 to that of photo 104.
 
 What we learn from validation is when to trust this estimate. For each collection and view type, we try limits on the larger of the two numbering gaps, $\max(n-a,b-n)$, and on the distance between the two known positions. Some rules also use one additional reference on each side to check whether the positions predicted by continuing the route from either end agree with the interpolation.
 
-We choose the rule that accepts the most validation photos, subject to two conditions. It must accept at least 30 photos, and the one-sided 90\% Wilson lower bound on the fraction within 5 km must reach 0.90. This accounts for how many examples support the observed accuracy. At test time we use the interpolated position only when the query has both references and passes its group's fixed rule. Otherwise we return the TAR prediction.
+We choose the rule accepting the most validation photos, with at least 30 accepted and a one-sided 90\% Wilson lower bound of at least 0.90 on the fraction within 5 km. At test time we interpolate only if we have both references and the rule for that group is satisfied. Otherwise we use TAR.
 
 \section{Results}
 \subsection{Locating every photo}
-Table~\ref{tab:full-results} compares the three methods on the same 54,100 real test photos. We measure the distance from the predicted camera position to the recorded one in the Swiss LV95 coordinate system.
 
 \begin{table}[htbp]
 \centering
@@ -149,12 +164,16 @@ CBI + TAR & \textbf{11.05} & 0.85 & \textbf{88.72} \\
 \end{tabular}
 \end{table}
 
-Half of the TAR predictions are within 1.10 km of the recorded position, but the mean error is 14.57 km. GPF + LGV gives the lowest median error of the three methods, 0.80 km, though its mean error is slightly higher than that of TAR.
+On the random split (Table~\ref{tab:full-results}), half of the TAR predictions are within 1.10 km, but the mean error is 14.57 km. GPF + LGV gives the lowest median error (0.80 km) and CBI + TAR the lowest mean (11.05 km).
 
-CBI met the acceptance rules for 24,473 photos (45.24\% of the test set). On those photos, interpolation reduced the mean error from 9.40 km with TAR to 1.62 km. Across the whole test set, this put 2,228 more photos within the 25 km threshold.
+Adding LGV to GPF reduced the median error from 0.82 to 0.80 km. Of the 54,100 test photos, 10,726 passed the visual similarity check. LGV accepted 8,145 of these. For the remaining 45,955 photos in the test set we kept the position predicted by GPF.
+
+CBI accepted 24,473 photos (45.24\%). On these photos, interpolation reduced the mean error from 9.40 km with TAR to 1.62 km. Over the whole test set, 2,228 more photos had an error below 25 km than with TAR alone.
+
+Why not interpolate whenever we have both neighbouring catalogue numbers? We could then interpolate for 45,746 photos. We used TAR for the remaining photos in both cases. With the rules, the median error fell from 1.42 to 0.85 km and 501 more photos had an error below 25 km. The mean rose slightly from 10.98 to 11.05 km.
 
 \subsection{Choosing a small set of photos}
-In applications where the predicted location needs human verification and human reviewers can check only a few of the predictions, we use the geometric matching score from LGV to choose which photos to keep. Table~\ref{tab:selective-results} gives the actual errors for the highest-scoring 1\% and 5\% of the full test set. If the museum checks 541 photos, half of the proposed locations are within 55 metres of the recorded camera position. Increasing the selection to 2,705 photos raises the median error to 100 metres, and only one of those photos has an error above 5 km.
+If the museum starts with the 541 photos with the highest geometric scores, half the positions are within 55 metres (Table~\ref{tab:selective-results}). If it checks five times as many, the median error rises to 100 metres and only one error exceeds 5~km.
 
 \begin{table}[htbp]
 \centering
@@ -172,18 +191,24 @@ Top 5\% & 2,705 & 150 & 100 & 2,704 \\
 \end{tabular}
 \end{table}
 
+We also tried verifying only the reference chosen by GPF. We chose each threshold to meet the same accuracy requirement on the validation set. Checking the three most visually similar photos as well allowed us to accept 702 more photos (8,145 compared with 7,443). Among the accepted photos, the proportion within 5 km went from 99.96\% to 99.95\%.
+
 \section{Discussion}
 \subsection{How does the blockwise split affect accuracy?}
-In the random split, a test photo may have training references taken nearby. We use the blockwise split as a comparison to see how the three methods perform when entire areas are held out. Figure~\ref{fig:geographic-split} shows which areas were available for training.
+Even if we recognise the valley in a photo of Ticino, how close can we get to the camera without a single reference in the canton (Figure~\ref{fig:geographic-split})?
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[trim=0bp 56bp 0bp 70bp,clip,width=\columnwidth]{fig1_split_map.png}
-\caption{Blockwise split. Outside the Bern city and Ticino holdouts (red and purple) and their buffers (grey), we assigned whole $10 \times 10$ km blocks to training, validation or testing. The legend counts all assigned photos before filtering for available image features.}
+% The original map has a hard-coded figure number. Keep the y-axis
+% multiplier at the top left and let LaTeX number the figure below.
+\resizebox{\columnwidth}{!}{%
+  \rlap{\includegraphics[trim=0bp 56bp 490bp 75bp,clip]{fig1_split_map.png}}%
+  \includegraphics[trim=0bp 56bp 0bp 94.5bp,clip]{fig1_split_map.png}}
+\caption{Blockwise split. We held out Bern (red) and Ticino (purple) and excluded their buffers (grey). The legend counts photos before checking the availability of image features.}
 \label{fig:geographic-split}
 \end{figure}
 
-Table~\ref{tab:old-spatial} gives the results for the earlier versions of all three methods on the regular held-out blocks (47,593 test photos), the Bern city area (3,377) and the canton of Ticino (13,039). As in Table~\ref{tab:full-results}, we used GPF where LGV abstained and TAR where CBI abstained.
+Table~\ref{tab:old-spatial} shows our earlier results on the regular test blocks (47,593 photos), Bern (3,377) and Ticino (13,039). On the regular blocks, adding the geographic prior with the earlier adaptive weight reduced the median error from 28.69 km for visual retrieval alone to 22.56 km.
 
 \begin{table}[htbp]
 \centering
@@ -216,11 +241,9 @@ CBI + TAR & 94.18 & 81.83 & 3.70 \\
 \end{tabular}
 \end{table}
 
-On the same 2,048 regular queries, GPF alone had a median error of 24.37 km, which fell to 24.15 km with verification. LGV accepted 27 predictions and 26 of those were within 5 km. It accepted none in Bern or in the Ticino sample. CBI accepted 321 of the 47,593 regular queries and placed 310 of them within 5 km. In Bern and Ticino it accepted none, so the archive method used TAR for every photo in both regions.
+On the same 2,048 regular queries, LGV reduced the median error of GPF from 24.37 to 24.15 km. Of the 27 photos it accepted, 26 were within 5 km. CBI accepted 321 of the 47,593 regular queries and placed 310 within 5 km. In Bern and Ticino, neither method accepted any of the photos it checked. We therefore used GPF in place of LGV and TAR in place of CBI for these photos.
 
-TAR returns the position of a training photo. Its smallest possible error on each test photo is therefore the distance to the nearest training position, even if it recognizes the right valley. We use the recorded test coordinates to calculate this lower bound after prediction.
-
-To compare the splits on the same photos, we use the 12,807 queries that belonged to both test sets. The median distance to the nearest training position was 3.32 km under the blockwise split and 69 metres under the random split. On those same queries, TAR's median error fell from 35.71 km to 1.16 km (Table~\ref{tab:paired-gallery}).
+TAR returns the position of a training photo. Its smallest possible error is therefore the distance to the nearest training position. We calculate this distance after prediction for the 12,807 photos common to both test sets (Table~\ref{tab:paired-gallery}). Its median was 3.32 km with the blockwise split and 69 metres with the random split.
 
 \begin{table}[htbp]
 \centering
@@ -237,20 +260,28 @@ Random split & 0.069 & 1.16 \\
 \end{tabular}
 \end{table}
 
-In Ticino, none of the 2,595 shared test photos had a training position less than 5 km away under the blockwise split. By contrast, all of them did under the random split. The latter measures how well a museum can locate another photo in a region its collection already covers.
+Consider the 2,595 photos of Ticino common to both test sets. In the random split, each had a training photo less than 5 km away. In the blockwise split, even if TAR always chose the closest training photo, it could never get below 5 km on any of them. We also changed how we trained the image encoder and augmented the data, so we cannot attribute the whole difference to the split.
+
+The two splits therefore answer different questions. If the museum receives another photo of a street already in its collection, the random split is closer to its situation. If it receives a whole collection from a region it has never covered, the blockwise split gives a better idea of the difficulties it may encounter.
 
 \subsection{When is a prediction useful to an archive?}
-Reference coverage also matters for CBI. Interpolation passed our checks for 45.24\% of the random test set but only 0.67\% of the regular blockwise test set. Both runs were accurate on the records they accepted. The difference for a museum is how often it can find two reliable training references on either side of a catalogue number.
+CBI accepted 45.24\% of the random test photos but only 0.67\% of the photos in the regular test blocks. Even when we can interpolate very accurately, we still need a reliable reference on each side of the catalogue number.
 
-On the random split, a museum with limited time can start with LGV's most confident matches. For a budget of 541 photos, the median error was about 55 metres. Its validation threshold yielded 8,145 proposals (15.06\% of the random test set), of which 8,141 fell within 5 km. By comparison, only 1.32\% of the queries sampled from the regular held-out blocks passed its verification threshold. An archive therefore needs both the error among accepted predictions and the number of photos it can expect to review.
+Similarly, LGV placed 8,141 of its 8,145 accepted photos within 5 km on the random split. This gave the museum locations to check for 15.06\% of its photos, compared with only 1.32\% in the sample from the regular test blocks.
 
 \section{Conclusion}
-On the Swiss historical photos studied here, combining CBI with TAR gave the lowest mean error when every photo needed a position. Geometric verification identified a smaller set of highly accurate matches for review. For a new archive, the geographic coverage of the reference photos and the availability of catalogue records determine where these methods can help.
+For a museum trying to locate its whole collection, it is worth keeping the original catalogue numbers. In our case they helped reduce the mean error from 14.57 to 11.05 km. If we could check only a few photos, we would start with those for which we can match details in the images. These proposed positions could help a volunteer decide where on the map to look first.
 
+If all 50 photos retrieved by TAR were taken in the same village, we might be quite confident in our prediction. What if the photo came from a neighbouring village missing from our collection? Given more time, we would leave out one village at a time to see how often these apparently convincing matches are wrong.
+
+\clearpage
 \section*{Ethical risks}
 The main ethical risk we identified is the uneven representation of different regions in the historical records. Our models rely on the availability of reference photos, which varies considerably across Switzerland. If a museum uses our models to complete the locations of its collection, photos from regions with fewer references are more likely to receive incorrect locations. Researchers using these records to study changes in cities or landscapes may draw incorrect conclusions, while the history of less documented regions may become less visible to the public. We consider this risk likely, given the uneven geographic coverage of our training data. Its impact is moderate, since archivists can correct individual records, but errors may remain unnoticed for a long time and be reproduced in subsequent research.
 
 To evaluate this risk, we compared the random and blockwise splits on the same 12,807 test photos. The median error of TAR increased from 1.16 km to 35.71 km when entire areas were held out. We therefore reported the results separately for different regions and investigated whether geometric verification could help archivists select reliable predictions. However, LGV accepted 15.06\% of the photos on the random split, compared with only 1.32\% of the sampled regular queries on the blockwise split, and none in Bern or in the Ticino sample. Reviewing only the most confident predictions could thus further favour well-documented regions. We suggest that archivists reserve part of their review time for photos from poorly represented regions. The remaining difficulty is that our retrieval methods depend on existing reference photos, and improving the coverage of these regions requires additional georeferencing work.
+
+\section*{Acknowledgements}
+This project was conducted under the supervision of Ziyi Liu and R\'emi Petitpierre from the DHLab at EPFL Lausanne. The authors are grateful for their patience in instructing and advising on the project. The third author acknowledges support from grant \mbox{\#200021-231484} of the Swiss National Science Foundation.
 
 \bibliographystyle{IEEEtran}
 \bibliography{literature}
@@ -259,133 +290,5 @@ To evaluate this risk, we compared the random and blockwise splits on the same 1
 
 \subsection{Use of AI Tools}
 We used AI tools, including Claude in Cursor and OpenAI Codex, to assist us in implementing and debugging the data processing, training and evaluation scripts. We also used them to run and monitor experiments on the lab server, compare the results of different model configurations and explore previous research relevant to our study. During the preparation of this report, we used these tools to help organise our findings, draft and revise parts of the text, and correct grammatical errors. The authors made the final decisions on the choice of technical approaches, the experimental design, the selection of methods and the interpretation of the results, and take full responsibility for the contents of this report.
-
-\subsection{Data Preparation}
-Of the 355,281 validated records obtained from SMAPshot, 283,612 remained after removing vertically taken photos and those outside our study area. Some photos appear more than once in the database. If two copies of the same photo were assigned to the training and test sets separately, the model could retrieve the correct location simply by recognising the same image.
-
-To reduce this possibility, we grouped photos using their original identifiers, archive URLs and the cosine similarity of their cached image features. We used a similarity threshold of 0.999 to identify nearly identical images. This gave us 283,352 groups, which we randomly assigned to the training, validation and test sets with a random seed of 0. All photos belonging to the same group were assigned to the same set.
-
-We retained the original photos for which image features were available. Table~\ref{tab:appendix-data} gives the number of photos at each stage. The same 54,100 test photos were used for all three methods in the random split.
-
-\begin{table}[htbp]
-\centering
-\caption{Number of original photos in the random split before and after checking feature availability.}
-\label{tab:appendix-data}
-\footnotesize
-\begin{tabular}{@{}lrr@{}}
-\hline
-Split & Before & After \\
-\hline
-Training & 198,523 & 188,794 \\
-Validation & 28,371 & 26,952 \\
-Test & 56,718 & 54,100 \\
-\hline
-\textbf{Total} & \textbf{283,612} & \textbf{269,846} \\
-\hline
-\end{tabular}
-\end{table}
-
-\subsection{Training Details and Model Selection}
-We started from the pretrained CLIP ViT-L/14 image encoder and fine-tuned its last two vision blocks. During fine-tuning, we trained a classifier to predict the canton and the geographic region within that canton. We used a smaller learning rate for the pretrained encoder than for the newly added classification layers. After fine-tuning, we extracted a 768-dimensional feature vector for each photo and reused these features in the following experiments.
-
-We trained the image encoder for five epochs. The median validation error decreased from 10.77 km after the first epoch to 6.73 km after the fourth epoch, and increased slightly to 6.79 km after the fifth. We therefore retained the encoder from the fourth epoch. Table~\ref{tab:appendix-training} summarises the training configurations.
-
-\begin{table}[htbp]
-\centering
-\caption{Training configurations of the models used in the random split.}
-\label{tab:appendix-training}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lccc@{}}
-\hline
-Parameter & CLIP & VE / DC-GeoCLIP & GPF grid model \\
-\hline
-Optimizer & AdamW & Adam & AdamW \\
-Batch size & 16 & 32 & 256 \\
-Epochs & 5 & 15 & 20 \\
-Learning rate & $10^{-5}$ & $10^{-4}$ & $2\times10^{-4}$ \\
-Random seed & 42 & 0 & 42 \\
-\hline
-\end{tabular}
-\end{table}
-
-For CLIP, the learning rate of the classification layers was $3\times10^{-4}$. For VE and DC-GeoCLIP, we used a learning rate of $3\times10^{-5}$ for the location encoder and sampled 128 additional negative coordinates per batch. We selected the checkpoints of these two models using a fixed random subset of 256 validation photos. We then used all 26,952 validation photos to select the two reranking weights of TAR.
-
-For DC-GeoCLIP, we represented the capture date by three values. Given the earliest and latest possible years $y_{\min}$ and $y_{\max}$, the first two values are
-\[
-\frac{(y_{\min}+y_{\max})/2-1950}{100},
-\qquad
-\frac{y_{\max}-y_{\min}}{200}.
-\]
-The third value indicates whether the date interval is valid. We set all three values to zero when the date is unavailable or invalid.
-
-For GPF, we also investigated whether the weight of the geographic prior should depend on the query photo. We used 18,830 validation photos to select the weighting rule and the remaining 8,122 to compare it with a constant weight. The adaptive rule reduced the median error by only 0.28\%, below our predefined threshold of 1\%. We therefore retained the constant weight $\beta=0.25$.
-
-\subsection{Additional Experiments}
-\subsubsection{Contribution of the geographic prior}
-We first investigated how much the geographic prior improved retrieval over visual similarity alone. In this experiment, we used the earlier models trained on the blockwise split and evaluated them on the same 47,593 regular test photos. The visual nearest neighbour returns the position of the training photo with the highest cosine similarity to the query. The grid model returns the position of the grid centre with the highest predicted probability.
-
-\begin{table}[htbp]
-\centering
-\caption{Comparison of retrieval methods on the regular test blocks of the blockwise split.}
-\label{tab:appendix-prior}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}lrrr@{}}
-\hline
-Method & Mean (km) & Median (km) & $\leq$ 25 km (\%) \\
-\hline
-Visual retrieval & 48.25 & 28.69 & 46.49 \\
-Grid model & 44.20 & 23.99 & 51.20 \\
-GPF (fixed weight) & 42.84 & 23.18 & 52.01 \\
-GPF (adaptive weight) & \textbf{42.34} & \textbf{22.56} & \textbf{52.55} \\
-\hline
-\end{tabular}
-\end{table}
-
-As shown in Table~\ref{tab:appendix-prior}, combining the two sources of information reduced the median error from 28.69 km to 22.56 km compared with visual retrieval alone. The improvement was smaller when we replaced the fixed weight by an adaptive one. This was also the case in the random split, where the adaptive weight did not meet our selection criterion.
-
-\subsubsection{Number of candidates for geometric verification}
-In LGV, we can either verify only the reference photo selected by GPF or also consider the three most visually similar photos. We compared the two choices on the random split, using the same validation requirement of at least 90\% of accepted predictions within 5 km.
-
-\begin{table}[htbp]
-\centering
-\caption{Effect of the number of candidates on geometric verification. The last column is calculated over the accepted photos.}
-\label{tab:appendix-verification}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}
-\hline
-Candidates & Accepted & Coverage (\%) & $\leq$ 5 km (\%) \\
-\hline
-GPF winner only & 7,443 & 13.76 & 99.96 \\
-GPF and top three & 8,145 & 15.06 & 99.95 \\
-\hline
-\end{tabular}
-\end{table}
-
-Checking the additional candidates allowed us to accept 702 more photos with almost the same accuracy among the accepted predictions (Table~\ref{tab:appendix-verification}). This suggests that the reference selected by GPF is sometimes less suitable for local image matching than another visually similar photo.
-
-\subsubsection{Acceptance rules for catalogue interpolation}
-We also investigated what would happen if we applied catalogue interpolation whenever a lower and a higher reference number were available, without using the acceptance rules learned on the validation set. In both cases, we used TAR for the remaining photos.
-
-\begin{table}[htbp]
-\centering
-\caption{Effect of the acceptance rules for catalogue interpolation on the 54,100 photos of the random test set. Both CBI variants use TAR when interpolation is unavailable or rejected.}
-\label{tab:appendix-interpolation}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}
-\hline
-Method & Mean (km) & Median (km) & $<$ 25 km (\%) \\
-\hline
-TAR & 14.57 & 1.10 & 84.60 \\
-CBI without rules & \textbf{10.98} & 1.42 & 87.79 \\
-CBI with rules & 11.05 & \textbf{0.85} & \textbf{88.72} \\
-\hline
-\end{tabular}
-\end{table}
-
-Without the acceptance rules, interpolation was possible for 45,746 photos, compared with 24,473 when the rules were applied. Although the former gave a slightly lower mean error, its median error was higher than that of TAR alone (Table~\ref{tab:appendix-interpolation}). The acceptance rules reduced the median error from 1.42 km to 0.85 km and increased the number of photos with an error below 25 km by 501. This illustrates why the availability of two neighbouring catalogue numbers alone is insufficient to decide whether interpolation is reliable.
 
 \end{document}
