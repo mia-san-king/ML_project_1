@@ -1,0 +1,6 @@
+numpy
+pandas
+scipy
+torch>=2.1
+Pillow
+opencv-python>=4.5
