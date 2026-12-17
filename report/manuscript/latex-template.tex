@@ -16,15 +16,15 @@
 \maketitle
 
 \begin{abstract}
-Given a historical photo taken in Switzerland, we would like to know where the camera was. We compare three ways of using photos whose locations we know. We take into account when they were taken, which details in the images match and, when available, how they were numbered in the archive. On 56,674 randomly held-out photos, using catalogue numbers together with image retrieval reduces the mean error from 14.47 to 10.94 km. For the 1\% of photos with the best geometric matches, the median error is 51 metres. All three methods perform considerably worse in regions left out of training.
+In this report we attempt to predict the location of camera given a historical photo taken in Switzerland. We compare three ways of training incorporating the metadata. We take into account when the photos were taken, the detailed features of the images and, when available, their number in the archive. Among the 56,674 randomly held-out photos, using catalogue numbers together with image retrieval reduces the mean error from 14.47 to 10.94 km. For the 1\% of photos with the best geometric matches, the median error reaches 51 metres. All three methods encounters challenges when generalizing to unseen areas, and are dependent to the distribution of the training set.
 \end{abstract}
 
 \section{Introduction}
-Suppose we find an old photo of the Matterhorn. We may recognise the mountain at first sight and still have difficulty telling where the photographer was standing. If we want to take another photo a hundred years later to see how much a glacier has receded, where should we put the camera? In this project we try to determine where historical photos were taken in Switzerland.
+To this date many vintage photos in archives remain unlabelled. While locating them manually can attain high accuracy, it is a very laborious task. In this project we try to determine where historical photos were taken in Switzerland through machine learning methods.
 
-One way to locate a photo is to look for similar photos whose locations we know, as in IM2GPS~\cite{hays2008im2gps}. GeoCLIP~\cite{vivanco2023geoclip} allows us to compare a photo directly with a location by mapping both to the same feature space. In our case, two photos of the same street taken a hundred years apart may have very few buildings in common. We often know roughly when each photo was taken, even when we do not know where it was taken.
+One way to locate a photo is to look for similar photos with known location, as in IM2GPS~\cite{hays2008im2gps}. GeoCLIP~\cite{vivanco2023geoclip} allows us to compare a photo directly with a location by embedding both inputs to the same feature space. In our case, two photos of the same street taken a hundred years apart may have very few buildings in common, and we need to draw from temporal information to facilitate prediction.
 
-In our first method we therefore compare the dates as well as the photos. In the second, we estimate in which part of Switzerland the photo was taken and check whether details such as the windows of a building match. In the third, we ask what we can tell from the photos filed just before and after ours in the same collection.
+In our first method we therefore embedded the dates as well as the photos. In the second, we estimated in which part of Switzerland the photo was taken first and check whether its details in pictures such as the windows of a building match with pictures known to be taken in the same place. In the third, we infer from the location of photos filed just before and after ours in the same collection.
 
 \section{Data and evaluation}
 \subsection{Database}
@@ -37,24 +37,24 @@ We obtained 355,281 validated records from SMAPshot~\cite{produit2018smapshot}. 
 \label{fig:smapshot}
 \end{figure}
 
-For each photo we have the latitude and longitude of the camera and, when available, the earliest and latest possible capture dates. When we know the exact date, the two dates coincide. We keep photos taken in Switzerland or up to 5 km from its border and exclude those taken vertically from above. This leaves us with 283,612 photos.
+For each photo we have the latitude and longitude of the camera and, when available, the earliest and latest possible capture dates. If we know the exact date, then the earliest and latest possible late is labelled to be the same date. We only keep photos taken in Switzerland or up to 5 km from its border and exclude the photos taken vertically from above. This leaves us with 283,612 photos.
 
 \subsection{How we split the data}
 Some photos appear more than once. If we put two copies in different sets, we may locate a test photo simply by finding its copy. We therefore group photos with the same original identifier in a collection, the same archive URL or a cosine similarity of at least 0.999 between their image features.
 
 We randomly assign whole groups to three sets in proportions of about 70\%, 10\% and 20\%. We exclude 252 photos without features in this experiment and a pair of near duplicates found in different sets. Of the 283,358 photos left, we use 198,338 for training, 28,346 to choose the model settings and 56,674 for testing.
 
-With this random split, we may already have training photos of the same street. To test how well the models perform in areas not covered by the training set, we also consider a \emph{blockwise split}. In a separate experiment, we divide the area into $10\times10$ km blocks and assign whole blocks to the three sets. We also hold out the city of Bern and the canton of Ticino for testing, each with a buffer.
+With this random split, we may already have training photos of the same street. To test how well the models perform in areas not covered by the training set, we also implemented a \emph{blockwise split}. In a separate experiment, we divide the area into $10\times10$ km blocks and assign whole blocks to the three sets. We also hold out the city of Bern and the canton of Ticino for testing, each with a buffer.
 
 \subsection{Evaluation}
 Suppose a history museum wants to add the locations of its photos to a database. We consider two questions.
 
 First, how close are our predictions if we keep every photo? We measure the distance $e_i=\|\hat{x}_i-x_i\|_2$ between the predicted and recorded camera positions in Swiss LV95 coordinates, expressed in kilometres. We report the mean and median error and the percentage of photos with $e_i<25$~km.
 
-Second, if the museum can check only a few photos, which ones should it start with? We rank all test photos by how well details in the images match and take the 1\% and 5\% with the highest geometric scores (Section~\ref{sec:gpf}). Only then do we use their recorded positions to compute the mean and median errors and count how many predictions fall within 5 km.
+Second, if the museum wishes to use the results without checking it manually again, which ones should it start with? We rank all test photos by how well the details in the images match with photos known to be taken at the place and take the 1\% and 5\% with the highest geometric scores (Section~\ref{sec:gpf}). Only then do we use their recorded positions to compute the mean and median errors and count how many predictions fall within 5 km.
 
 \section{Methods}
-We use the 198,338 training photos and their camera positions as references. Figure~\ref{fig:methods} shows how we obtain a position with each method.
+We use the 198,338 training photos and their camera positions as labels. Figure~\ref{fig:methods} shows how we reached a prediction with each method.
 
 We fine-tune the last two vision blocks of CLIP ViT-L/14~\cite{radford2021clip} to predict the canton and the region within it. We train for five epochs with AdamW, batches of 16 and learning rates of $10^{-5}$ for CLIP and $3\times10^{-4}$ for the new layers. The median validation error fell from 10.70 km after the first epoch to 6.71 km after the fourth and rose to 6.73 km after the fifth. We therefore kept the encoder from the fourth epoch and used its 768-dimensional features in the following experiments.
 
@@ -79,9 +79,9 @@ We fine-tune the last two vision blocks of CLIP ViT-L/14~\cite{radford2021clip} 
 \subsection{Time-Aware Retrieval (TAR)}
 Following GeoCLIP~\cite{vivanco2023geoclip}, we train two models to match photos to camera positions. The Visual Encoder (VE) uses the photo alone. In Date-Conditioned GeoCLIP (DC-GeoCLIP), we give both the image and location encoders the date interval of the query photo.
 
-For example, for a photo dated between 1890 and 1900, we take the midpoint $m=1895$ and half-width $h=5$. We encode the interval as $((m-1950)/100,h/100,1)$ and use $(0,0,0)$ for missing or invalid dates.
+For example, for a photo estimated to be taken between 1890 and 1900, we take the midpoint $m=1895$ and half-width $h=5$. We encode the interval as $((m-1950)/100,h/100,1)$ and use $(0,0,0)$ for missing or invalid dates.
 
-We train VE and DC-GeoCLIP separately with the same contrastive loss. For a batch of $B$ photos, we take their $B$ recorded positions and sample another 128 positions from the Swiss grid. Let $s_{ij}$ be the cosine similarity between photo $i$ and candidate position $j$, multiplied by a learned positive scale. If $P_i$ contains all candidate indices with the recorded coordinates of photo $i$, the loss is
+We train VE and DC-GeoCLIP separately with the same contrastive loss. For a batch of $B$ photos, we take their $B$ recorded positions and sample another 128 positions randomly from the Swiss grid. Let $s_{ij}$ be the cosine similarity between photo $i$ and candidate position $j$, multiplied by a learned positive scale. If $P_i$ contains all candidate indices with the recorded coordinates of photo $i$, the loss is
 \begin{equation}
 \mathcal{L}=-\frac{1}{B}\sum_{i=1}^{B}
 \log\frac{\sum_{j\in P_i}\exp(s_{ij})}
@@ -260,9 +260,9 @@ Random split & 0.069 & 1.14 \\
 \end{tabular}
 \end{table}
 
-Consider the 2,595 photos of Ticino common to both test sets. In the random split, each had a training photo less than 5 km away. In the blockwise split, even if TAR always chose the closest training photo, it could never get below 5 km on any of them. We also changed how we trained the image encoder and augmented the data, so we cannot attribute the whole difference to the split.
+Consider the 2,595 photos of Ticino common to both test sets. In the random split, each had a training photo less than 5 km away. In the blockwise split, none did, so TAR could never get below 5 km. We also changed how we trained the image encoder and augmented the data, so we cannot attribute the whole difference to the split.
 
-The two splits therefore answer different questions. If the museum receives another photo of a street already in its collection, the random split is closer to its situation. If it receives a whole collection from a region it has never covered, the blockwise split gives a better idea of the difficulties it may encounter.
+The two splits therefore answer different questions. A museum might receive another photo of a street already in its collection (random split) or photos from a region it has never covered (blockwise split).
 
 \subsection{When is a prediction useful to an archive?}
 CBI accepted 45.35\% of the random test photos but only 0.67\% of the photos in the regular test blocks. Even when we can interpolate very accurately, we still need a reliable reference on each side of the catalogue number.
