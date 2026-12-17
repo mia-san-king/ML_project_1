@@ -44,4 +44,4 @@ The project report (LaTeX source and compiled PDF) is on the [`report_AI4Science
 
 Python dependencies: [requirements-lock.txt](requirements-lock.txt) (Gao T5) and [requirements-geo-archive.txt](requirements-geo-archive.txt) (the other two).
 
-The previous contents of `main` (Project 1) are on the `project_1` branch.
+The previous contents of `main` (Project 1) are in the [`project_1/`](https://github.com/mia-san-king/Project_2_AI4Science/tree/other/project_1) folder of the `other` branch.
