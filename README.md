@@ -6,4 +6,4 @@ This branch holds only the CS-433 Project 2 report. The code, models, splits, re
 | --- | --- |
 | [`report/manuscript/`](report/manuscript/) | LaTeX source, bibliography, figures and compiled PDF |
 
-Do not merge this branch into `main`: the merge would delete the code there. Copy the `report/` folder across instead.
+Do not merge this branch into `main`: the merge would delete the code there.
