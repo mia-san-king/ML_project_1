@@ -6,7 +6,7 @@
 
 队友的结果只作为**背景和参照**（§2）。本教程里的数据、划分、代码和实验全部由你自己从零完成。
 
-**工作地点**：只在 DHLAB 上做。代码在 `/rcp-scratch/students/yijliu/ml-project2/ML_project_1`，数据在 `/rcp-scratch/students/yijliu/ml-project2/data`，不进 Git。
+**工作地点**：只在 DHLAB 上做。代码在 `/rcp-scratch/students/yijliu/ml-project2/ML_project_1/project_2`，数据在 `/rcp-scratch/students/yijliu/ml-project2/data`，不进 Git。
 
 ---
 
@@ -171,7 +171,7 @@ $$
 
 ```text
 全部在 DHLAB
-/rcp-scratch/students/yijliu/ml-project2/ML_project_1
+/rcp-scratch/students/yijliu/ml-project2/ML_project_1/project_2
 S1 环境与仓库骨架
 S2 拉元数据 → $P2_DATA/meta/smapshot.parquet
 S3 EDA：看分布、选留出地区

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="/rcp-scratch/students/yijliu/ml-project2/ML_project_1"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export P2_DATA="/rcp-scratch/students/yijliu/ml-project2/data"
 export HF_HOME="/rcp-scratch/students/yijliu/hf_cache"
 export TORCH_HOME="/rcp-scratch/students/yijliu/hf_cache/torch"
