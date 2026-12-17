@@ -4,7 +4,7 @@
 
 | | 路径 |
 | --- | --- |
-| 代码 | `/rcp-scratch/students/yijliu/ml-project2/ML_project_1/project_2` |
+| 代码 | `/rcp-scratch/students/yijliu/ml-project2/ML_project_1/Yijun_Liu/project_2` |
 | 数据 `P2_DATA` | `/rcp-scratch/students/yijliu/ml-project2/data` |
 | 环境 | `/rcp-scratch/students/yijliu/.conda/envs/ml-p2` |
 

@@ -17,7 +17,7 @@ How-To 写明：
 ssh yijliu@dhlabsrv1.epfl.ch
 ```
 
-当前工作就在这台机器上。项目目录是 `/rcp-scratch/students/yijliu/ml-project2/ML_project_1/project_2`。
+当前工作就在这台机器上。项目目录是 `/rcp-scratch/students/yijliu/ml-project2/ML_project_1/Yijun_Liu/project_2`。
 
 - **Gaspar 用户名：** `yijliu`（不是 SCiper 402257，不是邮箱 `yijun.liu@epfl.ch`）
 - **密码：** Gaspar 密码
@@ -97,6 +97,6 @@ export CUDA_VISIBLE_DEVICES=0   # 或 0,1，总共不超过 2 块
 
 ```bash
 cd /scratch/students/yijliu/ml-project2   # 按实际 scratch 路径改
-git clone git@github.com:mia-san-king/ML_project_1.git
-cd ML_project_1 && git checkout Yijun_Liu && cd project_2
+git clone git@github.com:mia-san-king/Project_2_AI4Science.git ML_project_1
+cd ML_project_1 && git checkout other && cd Yijun_Liu/project_2
 ```

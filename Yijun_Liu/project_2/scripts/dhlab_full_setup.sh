@@ -5,8 +5,8 @@
 set -euo pipefail
 
 USER_NAME="${USER:-yijliu}"
-REPO_URL="${DHLAB_REPO_URL:-https://github.com/mia-san-king/ML_project_1.git}"
-REPO_BRANCH="${DHLAB_REPO_BRANCH:-Yijun_Liu}"
+REPO_URL="${DHLAB_REPO_URL:-https://github.com/mia-san-king/Project_2_AI4Science.git}"
+REPO_BRANCH="${DHLAB_REPO_BRANCH:-other}"
 ENV_NAME="ml-p2"
 MARK_BEGIN="# >>> DHLAB ml-p2 >>>"
 MARK_END="# <<< DHLAB ml-p2 <<<"
@@ -142,7 +142,7 @@ if ! grep -qF "${MARK_BEGIN}" "$BASHRC" 2>/dev/null; then
 
 ${MARK_BEGIN}
 export DHLAB_SCRATCH="${SCRATCH}"
-export DHLAB_PROJECT="${SCRATCH}/ml-project2/ML_project_1/project_2"
+export DHLAB_PROJECT="${SCRATCH}/ml-project2/ML_project_1/Yijun_Liu/project_2"
 export HF_HOME="${SCRATCH}/hf_cache"
 export TORCH_HOME="${SCRATCH}/hf_cache/torch"
 export TMPDIR="${SCRATCH}/tmp"
@@ -165,7 +165,7 @@ cat >"$QUICK" <<EOF
 DHLAB ready for Project 2 (${USER_NAME}@$(hostname -f))
 
 Scratch:    ${SCRATCH}
-Project:    ${SCRATCH}/ml-project2/ML_project_1/project_2
+Project:    ${SCRATCH}/ml-project2/ML_project_1/Yijun_Liu/project_2
 Conda env:  ${ENV_PREFIX}
 
 After login:
@@ -176,7 +176,7 @@ After login:
 
 Put datasets under: ${SCRATCH}/ml-project2/data
 
-Docs: ${SCRATCH}/ml-project2/ML_project_1/project_2/scripts/dhlab_connect.md (after sync)
+Docs: ${SCRATCH}/ml-project2/ML_project_1/Yijun_Liu/project_2/scripts/dhlab_connect.md (after sync)
 EOF
 
 log "Smoke test..."

@@ -1,6 +1,6 @@
 # Individual branches, collected
 
-Each folder is an exact copy of the branch with the same name, taken on 2026-12-17.
+Each folder started as an exact copy of the branch with the same name, taken on 2026-12-17. Those branches have since been deleted, and their history is kept here.
 
 | Folder | Contents |
 | --- | --- |
