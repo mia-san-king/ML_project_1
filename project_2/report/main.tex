@@ -1,0 +1,247 @@
+% CS-433 Project 2 report — IEEEtran setup from
+% ML_course/projects/project1/latex-example-paper/latex-template.tex
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+
+\newcommand{\km}{\,km}
+\newcommand{\pct}{\,\%}
+
+\begin{document}
+
+\title{Where Was This Photo Taken? Adapting GeoCLIP to Fine-Grained Geolocation of Historical Swiss Photographs}
+
+\author{
+  Yijun Liu, Yang Zhang, and Zhengyang Guo\\
+  \textit{Supervisors: Ziyi Liu and Rémi Petitpierre}\\
+  \textit{\'{E}cole polytechnique f\'{e}d\'{e}rale de Lausanne (EPFL), Switzerland}\\
+  \textit{Hosted by the Digital Humanities Laboratory (DHLAB), EPFL}
+}
+
+\maketitle
+
+\begin{abstract}
+Archives hold large collections of historical photographs whose location is unknown.
+We study whether a global image geolocation model, GeoCLIP, can be adapted to locate SMAPshot photographs of Switzerland at the scale of a few kilometres, and whether the adaptation still works in regions never seen during training.
+We build a spatially disjoint benchmark of 270{,}000 photographs with a held-out city (Bern) and a held-out canton (Ticino).
+Replacing the global gallery by a Swiss grid and fine-tuning with Swiss negatives and a distance-smoothed target lowers the median error on spatially held-out blocks from 249\km{} (zero-shot GeoCLIP) to 32\km{}; adding the archival capture date lowers it further to 25\km{}.
+Neither model transfers to Ticino, where a linear regression from image features to coordinates is the best method (median 47\km{}, 20\pct{} within 25\km{}).
+\end{abstract}
+
+\section{Introduction}
+
+Swiss archives and libraries have digitised hundreds of thousands of historical photographs, but many lack a precise location, which limits search and reuse.
+SMAPshot~\cite{produit2018smapshot} addresses this with volunteers who georeference each photograph by aligning it with a 3D virtual globe.
+The resulting labels are accurate but slow to obtain.
+An automatic model that proposes a starting location within a few kilometres would let volunteers skip the coarse search.
+
+Global geolocation models are trained on modern consumer photographs and target country-level accuracy.
+Retrieval models such as GeoCLIP~\cite{vivanco2023geoclip} align CLIP~\cite{radford2021clip} image embeddings with an embedding of GPS coordinates; classification and hybrid models such as PIGEON~\cite{haas2024pigeon} predict geographic cells; generative models such as PLONK~\cite{dufour2025plonk} model a distribution of locations.
+Their usual metrics (1, 25, 200, 750 and 2500\km{}~\cite{astruc2024osv5m}) are too coarse for a country that is 350\km{} wide.
+Historical photographs also differ from modern street views in colour, viewpoint and content, a strong domain shift~\cite{yildiz2022amstertime}.
+Finally, an archive needs a model that works where no labelled photographs exist yet, so random train/test splits that place near-duplicate views on both sides overestimate the usable accuracy~\cite{astruc2024osv5m}.
+
+We ask three research questions.
+\textbf{RQ1:} Which simple adaptations of GeoCLIP to Switzerland reduce the error the most, compared with a zero-shot model and with image retrieval?
+\textbf{RQ2:} Most archival photographs come with a capture-date interval. Does conditioning on this date improve localisation?
+\textbf{RQ3:} Do the gains hold in a city and a canton that are absent from training?
+
+Our contributions are:
+(i)~a spatially disjoint SMAPshot benchmark with in-distribution blocks, a held-out city and a held-out canton;
+(ii)~a Swiss adaptation of GeoCLIP (Swiss candidate grid, Swiss negatives, distance-smoothed targets) and a date-conditioned variant, with baselines run under the same protocol;
+(iii)~evidence that these retrieval models do not transfer to an unseen canton, while a much simpler coordinate regression does.
+
+\section{Method}
+
+\subsection{Data}
+
+We downloaded the metadata of all 355{,}281 validated SMAPshot images through the public API.
+Each record contains the camera position (latitude and longitude of the viewpoint, not of the photographed scene), a view type (terrestrial, low-oblique aerial, high-oblique aerial or nadir) and a capture-date interval [\texttt{date\_shot\_min}, \texttt{date\_shot\_max}].
+No coordinate is missing.
+93\pct{} of the photographs used below have a valid date interval; their midpoints span 1850--2020 and cluster in the 1920s--30s and after 1960 (Fig.~\ref{fig:data}b).
+Image titles often contain place names, so we never use them as input.
+
+\subsection{Cleaning and spatial split}
+
+We keep photographs whose camera lies within 5\km{} of the Swiss border (Natural Earth 10m boundaries~\cite{naturalearth}), which removes 31{,}412 images taken abroad.
+Nadir views (40{,}531) look straight down and are excluded from all main experiments.
+Two regions are held out entirely (Fig.~\ref{fig:data}a):
+\emph{test-city}, all photographs within 10\km{} of Bern's centre (46.948$^\circ$N, 7.447$^\circ$E), and \emph{test-region}, the canton of Ticino, which lies south of the Alps, is Italian-speaking and has a different landscape.
+A 10\km{} ring around Bern and a 10\km{} band around Ticino are removed (13{,}515 images), so that no training photograph is closer than 10\km{} to a held-out region.
+The remaining area is divided into 10$\times$10\km{} blocks in the Swiss LV95 projection (EPSG:2056), and whole blocks are assigned at random (seed 0) to \emph{train}, \emph{val} and \emph{test-in} with ratios 70/10/20.
+Assigning blocks rather than photographs keeps near-identical views of the same place on one side of the split.
+All hyper-parameters and checkpoints are selected on val only.
+The split is fixed in \texttt{data/splits/main.csv.gz}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/data_split.pdf}
+  \caption{(a) Camera positions of the non-nadir SMAPshot photographs in LV95 coordinates, coloured by split; counts before feature extraction. test-in and val are 10\km{} blocks interleaved with train; Bern and Ticino are held out with a 10\km{} buffer. (b) Midpoint of the capture-date interval for the 93\pct{} of these photographs that have a valid date.}
+  \label{fig:data}
+\end{figure*}
+
+\subsection{Image features}
+
+We downloaded 308{,}672 images through the IIIF interface at a maximum side of 512 pixels.
+Each image is encoded once by the frozen CLIP ViT-L/14 image encoder used in GeoCLIP, and we cache the 768-dimensional output that enters GeoCLIP's image MLP; we checked that it reproduces GeoCLIP's forward pass (absolute tolerance $10^{-3}$).
+All models below work on these cached features, so a fine-tuning run takes minutes on one GPU.
+After removing 230 failed downloads, the experiments use 176{,}308 train, 29{,}529 val, 47{,}593 test-in, 3{,}377 test-city and 13{,}039 test-region photographs.
+
+\subsection{GeoCLIP and its adaptation to Switzerland}
+
+GeoCLIP~\cite{vivanco2023geoclip} maps an image to $u=\mathrm{MLP}(\mathrm{CLIP}(x))\in\mathbb{R}^{512}$ and a coordinate $g$ to $v=\mathrm{Loc}(g)\in\mathbb{R}^{512}$, where $\mathrm{Loc}$ applies the Equal Earth projection~\cite{savric2019equalearth} followed by random Fourier features~\cite{tancik2020fourier} at three scales and one MLP per scale.
+Both embeddings are $\ell_2$-normalised and scored by $s(x,g)=e^{t}\,u^\top v$ with a learned temperature $t$.
+The prediction is the highest-scoring coordinate in a gallery, by default 100{,}000 GPS points from the MP-16 training set.
+We change three parts of this pipeline.
+
+\textbf{Swiss gallery (A2).} We replace the global gallery by a regular 1\km{} LV95 grid that covers Switzerland plus a 5\km{} buffer (48{,}554 points).
+For val, the grid point nearest to the true location is at a median distance of only 0.39\km{}, so the grid resolution is not the bottleneck.
+
+\textbf{Fine-tuning with Swiss negatives (A3).} We fine-tune the image MLP, the temperature and the location encoder on train, keeping CLIP frozen.
+Each batch contains 512 photographs with their coordinates, jittered with Gaussian noise of standard deviation 1\km{}, plus 4{,}096 negative coordinates sampled from the Swiss grid.
+Because GeoCLIP's own negatives are spread over the whole world, they are trivially easy to reject once the model knows that a photograph is Swiss; Swiss negatives force it to separate nearby Swiss locations.
+The loss is the cross-entropy of each image over the $512+4096$ candidate coordinates with the image's own coordinate as target.
+
+\textbf{Distance-smoothed target (A4).} A one-hot target treats a candidate 1\km{} away as wrong as one 200\km{} away.
+Following the haversine label smoothing of PIGEON~\cite{haas2024pigeon}, A4 replaces it by
+\begin{gather}
+  w_{ij}=\frac{\exp(-d(g_i,c_j)/\tau)}{\sum_{k}\exp(-d(g_i,c_k)/\tau)},\\
+  \mathcal{L}=-\frac{1}{B}\sum_{i=1}^{B}\sum_{j} w_{ij}\log p_{ij},
+\end{gather}
+where $c_j$ runs over all candidates of the batch, $d$ is the great-circle distance, $p_{ij}$ is the softmax of the scores of image $i$, and $\tau=5\km{}$.
+We train with AdamW~\cite{loshchilov2019adamw} (weight decay $10^{-4}$, learning rate $10^{-4}$ for the MLP and temperature and $3\times10^{-5}$ for the location encoder) for 15 epochs, and keep the epoch with the lowest median error on a fixed subset of 5{,}000 val images, predicted on the Swiss grid.
+We repeat A4 with three seeds.
+
+\subsection{Conditioning on the capture date (T3)}
+
+The date may help because buildings, forests and photographic styles change over time, and because archive collections were taken in specific places at specific times.
+We encode the date interval as 13 features: the normalised midpoint year $(y-1960)/40$, $\sin$ and $\cos$ of $2\pi y/P$ for periods $P\in\{2,5,10,25,50\}$ years, $\log(1+\text{interval length in days})$ and a validity flag.
+A small network (13$\to$128$\to$512, GELU) maps them to a unit vector $e$, and the image query becomes $\tilde u=\mathrm{normalise}(u+\alpha e)$ with a learned scalar $\alpha$ initialised at~0, so training starts exactly from A4.
+Photographs without a valid date use a learned ``unknown'' vector instead of the features.
+The location encoder and the grid are unchanged, so the prediction is still the best grid point.
+T3 starts from the trained A4 model, uses the same loss and batches, randomly replaces the date by ``unknown'' for 30\pct{} of the training images so that the model still works without a date, and trains the date network (learning rate $10^{-3}$), the image MLP and the location encoder for 5 epochs.
+On val, this was better than training the date network alone or without the date dropout.
+We repeat T3 with three seeds, each initialised from the same A4 model.
+
+\subsection{Linear coordinate regression (T4)}
+
+T4, developed by Y.~Zhang, does not retrieve anything.
+It concatenates the 768 CLIP features with three date features (midpoint year $(y-1950)/100$, half-width of the interval $/100$, validity flag) and a constant, and fits by ordinary least squares one linear map to the LV95 easting and northing in kilometres (1{,}544 parameters).
+Predictions outside Switzerland are projected to the nearest point of the border.
+We re-ran it in our pipeline and obtained identical numbers.
+
+\subsection{Baselines}
+
+\textbf{B0} predicts for every image the coordinate-wise median of the train locations in LV95 (47.130$^\circ$N, 8.501$^\circ$E).
+\textbf{B1} is the pretrained GeoCLIP with its global MP-16 gallery, without any change.
+\textbf{B2} is 1-nearest-neighbour retrieval: it returns the location of the train photograph whose CLIP feature has the highest cosine similarity with the query; it cannot predict a location where no train photograph exists.
+
+\subsection{Evaluation}
+
+The error is the great-circle (haversine) distance between the predicted and the true camera position, with Earth radius 6{,}371\km{}.
+We report the median error and the share of photographs within 1, 5 and 25\km{} on test-in, test-city and test-region; 25\km{} is roughly the size of a Swiss district.
+For A4 and T3 we report the mean and sample standard deviation over three seeds; B0, B2 and T4 are deterministic and B1 has no training.
+
+\section{Results}
+
+\begin{table*}[t]
+  \centering
+  \caption{Median error (km, lower is better) and share of photographs within 25\,km (\%, higher is better) on the three test sets. A4 and T3: mean $\pm$ standard deviation over three seeds. All methods are evaluated on the same 64{,}009 test photographs. Best value per column in bold.}
+  \label{tab:main}
+  \begin{tabular}{llrrrrrr}
+    \toprule
+    & & \multicolumn{2}{c}{test-in (47{,}593)} & \multicolumn{2}{c}{test-city, Bern (3{,}377)} & \multicolumn{2}{c}{test-region, Ticino (13{,}039)} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+    & Method & median & $\le$25\,km & median & $\le$25\,km & median & $\le$25\,km \\
+    \midrule
+    B0 & constant (median of train) & 60.6 & 12.1 & 82.3 & 0.0 & 93.4 & 0.0 \\
+    B1 & GeoCLIP zero-shot, global gallery & 248.7 & 10.8 & 274.4 & 9.7 & 740.8 & 4.2 \\
+    B2 & kNN on CLIP features & 43.5 & 32.8 & 93.5 & 5.2 & 92.8 & 2.2 \\
+    A2 & GeoCLIP zero-shot, Swiss grid & 64.1 & 19.2 & 84.4 & \textbf{18.8} & 90.4 & \textbf{23.9} \\
+    A4 & fine-tuned, Swiss negatives, $\tau=5$\,km & 32.0$\pm$1.9 & 43.2$\pm$1.7 & 93.3$\pm$0.6 & 8.1$\pm$0.9 & 79.8$\pm$0.9 & 3.7$\pm$0.1 \\
+    T3 & A4 + capture date & \textbf{25.2}$\pm$0.8 & \textbf{49.8}$\pm$0.7 & 93.7$\pm$0.3 & 8.2$\pm$2.4 & 97.3$\pm$7.9 & 4.2$\pm$0.7 \\
+    T4 & linear regression + date (Y.~Zhang) & 48.3 & 21.0 & \textbf{61.1} & 10.5 & \textbf{47.5} & 20.4 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/error_cdf.pdf}
+  \caption{Cumulative distribution of the localisation error (log scale) on the three test sets; dotted lines mark 1, 5 and 25\,km. A4 and T3 are seed 0. Fine-tuning (A4) and the date (T3) shift the curve to the left on test-in but not in the held-out regions, where only the linear regression T4 improves over the baselines.}
+  \label{fig:cdf}
+\end{figure*}
+
+Table~\ref{tab:main} and Fig.~\ref{fig:cdf} summarise the results.
+These results are preliminary: further runs are in progress.
+
+\textbf{Adapting GeoCLIP to Switzerland (RQ1).}
+Zero-shot GeoCLIP (B1) has a median error of 249\km{} on test-in, worse than the constant B0, because many predictions fall outside Switzerland.
+Restricting the gallery to the Swiss grid (A2) brings it to 64\km{} without any training, still worse than B0 in median but with more photographs within 25\km{} (19.2 vs.\ 12.1\pct{}).
+Image retrieval (B2) is a strong baseline on test-in (43.5\km{}) because train and test-in blocks are interleaved.
+Fine-tuning with Swiss negatives and the smoothed target (A4) beats all baselines on test-in, with median 32.0\km{} and 43.2\pct{} within 25\km{}.
+Among the fine-tuning variants (not shown), the smoothed target improves the median on val from 29.9\km{} (hard target, A3) to 27.7\km{} (A4, seed 0).
+Since the nearest grid point is only 0.39\km{} away, the remaining error comes from ranking the candidates, not from the grid.
+
+\textbf{Capture date (RQ2).}
+Adding the date (T3) lowers the test-in median from 32.0 to 25.2\km{} and raises the share within 25\km{} from 43.2 to 49.8\pct{}, an improvement larger than the variation between seeds.
+To check that the model uses the date itself, we shuffled the dates among test-in photographs: the median of the seed-0 model rose from 25.1 to 33.9\km{}, close to A4.
+
+\textbf{Unseen regions (RQ3).}
+In Bern and Ticino, A4 and T3 lose most of their advantage: their medians (79--97\km{}) are similar to or worse than B0, and fewer than 9\pct{} of the photographs are within 25\km{}.
+B2 is equally poor, since it can only return locations of train photographs.
+The date does not help in Ticino (T3 median 97.3\km{} vs.\ 79.8\km{} for A4), presumably because the date--location association learned outside Ticino does not hold there.
+Zero-shot GeoCLIP on the Swiss grid (A2) places 24\pct{} of the Ticino photographs within 25\km{}, more than any fine-tuned model: fine-tuning on the rest of Switzerland made the model forget regions it never saw.
+The linear regression T4 is weak on test-in (48.3\km{}) but the best method in both held-out regions (Bern 61.1\km{}, Ticino 47.5\km{} with 20.4\pct{} within 25\km{}).
+It predicts a smooth function of the image features, so its predictions are less spread out and stay close to plausible regions, whereas a retrieval model must pick one point and is confidently wrong when the true region was never seen.
+In short, the best method depends on whether the photograph comes from a region covered by the training data: T3 there, T4 elsewhere.
+
+\textbf{Confidence.}
+We also trained a gradient-boosted classifier~\cite{pedregosa2011sklearn} on val to predict whether the A4 error is below 25\km{}, from the top-1 probability, the score margin, the entropy and spatial spread of the top-20 candidates, and the agreement with B2.
+After isotonic calibration it ranks the test-in predictions better than the top-1 probability alone (AUROC 0.687 vs.\ 0.634) and is well calibrated there (expected calibration error~\cite{guo2017calibration}, ECE, 0.052), but it is overconfident in Ticino (ECE 0.354), where only 3.8\pct{} of the A4 predictions are within 25\km{}.
+
+\section{Discussion and limitations}
+
+The camera position is the label, but for oblique aerial views the photographed scene can lie several kilometres away, which bounds the achievable accuracy for these views.
+Volunteers georeference popular areas first, so the training data are denser around cities and tourist sites; the held-out results show what happens elsewhere.
+The test sets have been inspected several times during development, so they are no longer fully blind.
+Combining the in-distribution strength of T3 with the robustness of T4, for example by choosing between them per photograph, is the most direct next step.
+
+\section*{Ethical risks}
+
+The main risk we identified is \emph{uneven quality across regions}.
+SMAPshot labels come from volunteers, who georeference some collections and regions much more than others.
+A model trained on these labels is accurate where data are dense and poor elsewhere, and its confidence does not reveal this.
+If an archive used it to pre-fill locations, photographs from under-represented regions would receive wrong locations more often, and users of the catalogue (archivists, researchers and the public) could trust them.
+Over time this could make the catalogue even more biased toward already well-documented places.
+We consider the impact moderate (wrong metadata can be corrected, but errors in large catalogues are rarely revisited) and likely, because the data are clearly uneven.
+
+We measured this risk with the held-out city and canton.
+In Ticino, which is absent from training, the share of A4 predictions within 25\km{} drops from 43\pct{} to 4\pct{}, and the confidence model predicts far more hits than occur (ECE 0.354 vs.\ 0.052 on test-in).
+We therefore report results per region instead of a single average, and we present the model as a suggestion tool for volunteers, not as a source of final metadata.
+A remaining barrier is that the confidence model is only reliable in-distribution; flagging photographs from regions far from the training data would require an explicit out-of-distribution check, which we have not built.
+
+A second, smaller risk is misuse of geolocation on modern private photographs to track people.
+Our models are trained on historical public photographs of landscapes and buildings and are only meant for Switzerland, but the method itself is general.
+We do not redistribute any image; the repository contains only identifiers, download scripts and code, and follows the licences of the contributing archives.
+
+\bibliographystyle{IEEEtran}
+\bibliography{literature}
+
+\appendix
+
+\subsection*{Use of AI tools}
+We used an AI coding assistant (Claude in the Cursor editor) to write and refactor parts of the data pipeline, training and evaluation scripts, to run and monitor experiments on the lab server, to compare our branches, and to draft and edit this report.
+All experimental design choices were made by the authors.
+All numbers in this report were recomputed from the saved predictions, and every reference was checked against the original publication.
+The authors are responsible for the content.
+
+\subsection*{Reproducibility}
+Code: \texttt{lib/} (splits, GeoCLIP operations, metrics), \texttt{scripts/} (\texttt{make\_splits.py}, \texttt{cache\_features.py}, \texttt{run\_baselines.py}, \texttt{train.py}, \texttt{run\_t4\_linreg.py}, \texttt{plot\_report\_figures.py}) and \texttt{configs/A4\_tau5.yaml}, \texttt{configs/T3.yaml}.
+Software: PyTorch~\cite{paszke2019pytorch}, the \texttt{geoclip} package (version 1.3.0) and scikit-learn~\cite{pedregosa2011sklearn}.
+
+\end{document}
