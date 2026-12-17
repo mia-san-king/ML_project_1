@@ -12,7 +12,7 @@ The [results index](results/) separates the original geographic benchmark from t
 
 The visual pipelines use CLIP ViT-L/14 with the last two vision blocks fine-tuned. The T5 release uses the encoder selected at epoch 4 on the new split. The photo-random V10 and station-pooling runs use the same refit encoder as T5. The original geographic benchmark experiments used the [original v2B encoder](model_support/clip_v2b_encoder/). Catalogue interpolation uses catalogue numbers and the coordinates of training anchors.
 
-The [project report](report/manuscript/) contains the editable LaTeX source and compiled draft.
+The project report (LaTeX source and compiled PDF) is on the [`report_AI4Science`](https://github.com/mia-san-king/Project_2_AI4Science/tree/report_AI4Science) branch.
 
 ## Repository layout
 
@@ -23,7 +23,7 @@ The [project report](report/manuscript/) contains the editable LaTeX source and 
 | [results](results/) | Evaluation outputs grouped by dataset and model |
 | [model_support](model_support/) | Encoders, GeoCLIP towers and earlier models used by the training pipeline |
 | [lib](lib/), [scripts](scripts/) | Shared code and training entry points |
-| [doc](doc/), [report](report/) | Method notes and the dated experiment records |
+| [doc](doc/), [experiments](experiments/) | Method notes and the dated experiment records |
 
 ## Retraining order
 

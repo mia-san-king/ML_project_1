@@ -13,7 +13,7 @@ from gao_inputs import DATASET_FILES, ENCODER, REAL_FEATURES, REAL_IDS, require_
 OFFICIAL = {"test_in": 47593, "test_city": 3377, "test_region": 13039}
 CANONICAL = "67d2a56bcad5ba826d73a63174315779827456fd9011e40583f743021e72a0a3"
 BORDER = "d2260ef267949d6816b8dee35d780b97cf85636af7caef4af2fc8a164637928f"
-DEFAULT_REPO = Path(__file__).resolve().parents[3]
+DEFAULT_REPO = Path(__file__).resolve().parents[2]
 
 
 def official_roles(canonical, ids):
@@ -159,7 +159,7 @@ def run(args):
                 kwargs["border_path"] = args.border
             run_experts(args.workspace, args.data_root, splits[name], root / name, **kwargs)
     if args.stage != "experts":
-        baseline = args.repo / "report/experiments/2026-11-22-local-models/t7/full_official.json"
+        baseline = args.repo / "experiments/2026-11-22-local-models/t7/full_official.json"
         return fit_and_evaluate(root, splits, args.data_root, baseline)
 
 

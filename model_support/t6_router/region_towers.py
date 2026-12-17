@@ -14,7 +14,7 @@ from models.geoclip_time.scripts.rerank_references import _sha256
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CONFIG_DIR = ROOT / "report/experiments/2026-11-18-geoclip-time/run"
+CONFIG_DIR = ROOT / "experiments/2026-11-18-geoclip-time/run"
 CONFIGS = {"T0": "T0_no_time_full.yaml", "T1": "T1_dual_time_full.yaml"}
 
 

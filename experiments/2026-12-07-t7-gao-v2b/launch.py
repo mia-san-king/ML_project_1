@@ -12,7 +12,7 @@ import traceback
 from gao_inputs import require_digest
 
 SUITE = Path(__file__).resolve().parent
-REPO = SUITE.parents[2]
+REPO = SUITE.parents[1]
 FOLDS = [f"dev{i}" for i in range(1, 8)] + ["new_final", "official"]
 
 
@@ -67,7 +67,7 @@ def launch(args):
         state["versions"] = {name: version(name) for name in ("torch","numpy","pandas","transformers","geoclip","scikit-learn","geopandas")}
         state["gpu"] = torch.cuda.get_device_name(0)
         state["regressor_parameters"] = REGRESSOR_PARAMS
-        archived = REPO / "report/experiments/2026-11-22-local-models/t7/full_official.json"
+        archived = REPO / "experiments/2026-11-22-local-models/t7/full_official.json"
         if not archived.is_file():
             raise FileNotFoundError(archived)
         canonical = args.canonical or REPO/"data/splits/main.csv.gz"

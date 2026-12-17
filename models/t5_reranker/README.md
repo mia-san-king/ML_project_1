@@ -13,7 +13,7 @@ T3 沿用其验证集选出的 γ，缺失年份时年份扣分为零。T1 的�
 
 This submission uses 188,794 real training photos, 26,952 validation photos and 54,100 test photos from the [frozen grouped split](../../data/splits/photo_random_v1/). Fine-tuning started from public OpenAI CLIP ViT-L/14. Epoch 4 had the lowest validation median (6.73 km). The new encoder supplied all three sets of 768-dimensional features. T0 retrieves 50 reference photos and T1 scores each candidate at the query date. Validation selected γ = 1.0 and λ = 0.25. The reference gallery contains the 188,794 training originals.
 
-On the frozen test cohort the mean LV95 distance error is **14.57 km**, the median is **1.10 km**, and **45,767 / 54,100 (84.60%)** are strictly below 25 km. See the [test scores](../../report/experiments/2026-12-11-photo-random-t5/report_metrics.json) and [encoder validation history](../../report/experiments/2026-12-11-photo-random-t5/clip_history.json).
+On the frozen test cohort the mean LV95 distance error is **14.57 km**, the median is **1.10 km**, and **45,767 / 54,100 (84.60%)** are strictly below 25 km. See the [test scores](../../experiments/2026-12-11-photo-random-t5/report_metrics.json) and [encoder validation history](../../experiments/2026-12-11-photo-random-t5/clip_history.json).
 
 ### Run the trained model
 
@@ -24,7 +24,7 @@ git lfs pull --include="models/t5_reranker/release/run/**"
 python models/t5_reranker/release/predict_image.py --image /path/to/photo.jpg --year 1871
 ```
 
-The command runs on CPU and outputs the predicted latitude and longitude, the selected training photo ID and its visual rank. The release contains the fine-tuned CLIP vision encoder, the T5 checkpoint and the reference index for 188,794 training photos. The index stores photo IDs, projected image features, years and coordinates. See the [SHA-256 checksums](../../report/experiments/2026-12-11-photo-random-t5/SHA256SUMS).
+The command runs on CPU and outputs the predicted latitude and longitude, the selected training photo ID and its visual rank. The release contains the fine-tuned CLIP vision encoder, the T5 checkpoint and the reference index for 188,794 training photos. The index stores photo IDs, projected image features, years and coordinates. See the [SHA-256 checksums](../../experiments/2026-12-11-photo-random-t5/SHA256SUMS).
 
 For a precomputed raw 768-dimensional CLIP feature from the release encoder, the feature-based entry point also accepts an interval or an unknown date.
 

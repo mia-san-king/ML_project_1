@@ -14,7 +14,7 @@ from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[3]
 RUNS = ROOT / "data/local_runs"
-ARCHIVE = ROOT / "report/experiments/2026-11-18-geoclip-time"
+ARCHIVE = ROOT / "experiments/2026-11-18-geoclip-time"
 CONFIG = ARCHIVE / "run/T1_dual_time_full.yaml"
 SPLIT = ROOT / "data/splits/main.csv.gz"
 

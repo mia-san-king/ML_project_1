@@ -34,7 +34,7 @@ from models.geoclip_time.lib.temporal_training import EVAL_SPLITS, _distance_err
 OLD_COUNT = 512
 NEW_COUNT = 7680
 ORIGINAL = ROOT / "data/t1_original"
-PRIOR = ROOT / "report/experiments/2026-11-20-diffusion-augmentation"
+PRIOR = ROOT / "experiments/2026-11-20-diffusion-augmentation"
 RAW = RUNS / "clip_variants/variant_rows.bin"
 ORIGINAL_CONFIG = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
 BASE_NAME = ORIGINAL_CONFIG["run_name"]

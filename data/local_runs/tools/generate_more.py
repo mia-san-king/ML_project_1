@@ -20,7 +20,7 @@ import sdxl_recipe as recipe
 
 
 ROOT = Path(__file__).resolve().parents[3]
-ARCHIVE = ROOT / "report/experiments/2026-11-20-diffusion-augmentation"
+ARCHIVE = ROOT / "experiments/2026-11-20-diffusion-augmentation"
 ASSETS = VOLUME / "public-assets"
 ARCHIVED_COUNT = 512
 TARGET = 7680

@@ -13,7 +13,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[3]
-MANIFEST = ROOT / "report/experiments/2026-11-20-diffusion-augmentation/augmented/build_manifest.json"
+MANIFEST = ROOT / "experiments/2026-11-20-diffusion-augmentation/augmented/build_manifest.json"
 ORIGINAL = ROOT / "data/t1_original/features"
 RESULTS = ROOT / "data/local_runs/clip_variants"
 

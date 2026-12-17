@@ -28,7 +28,7 @@ from models.geo_prior_fusion.geo_prior_matching import PRIOR_RADIUS_M, TEMPERATU
 
 HERE = Path(__file__).resolve().parent
 RELEASE = ROOT / "data/splits/photo_random_v1"
-T5_RESULTS = ROOT / "report/experiments/2026-12-11-photo-random-t5"
+T5_RESULTS = ROOT / "experiments/2026-12-11-photo-random-t5"
 LAMBDAS = (0., .25, .5, 1., 2., 4., 8., 16.)
 SIGNALS = ("coarse_concentration", "visual_margin", "disagreement_km")
 GRID_HASH = "cf0b9fce809ba38ea5c8bdc53a8ec8e4ddb935d829f3081fc54480e33efc11de"
