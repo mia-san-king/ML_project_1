@@ -1,10 +1,13 @@
 # Evaluation datasets
 
-Both benchmarks use historical photographs from SMAPshot. Each manifest assigns a photo ID to a split. The same photo can have different roles across the two benchmarks.
+Use [photo_random_v2/main.csv.gz](photo_random_v2/main.csv.gz) for the numbers in the report. The three sets contain only real photos. Join on SMAPshot `id`. Use `split` for this experiment and `previous_split` only for the blockwise comparison.
 
-| Split | Unit of assignment | Test set |
-| --- | --- | --- |
-| [Geographic](geographic_v1/main.csv.gz) | Geographic blocks, with separate regional holdouts | Regular test, Bern and Ticino, reported separately |
-| [Photo-random](photo_random_v1/main.csv.gz) | Randomly assigned groups of related source records | One Swiss-wide test cohort of 54,100 available real photos |
+| Experiment | Training | Validation | Test | Purpose |
+| --- | ---: | ---: | ---: | --- |
+| [Random v2](photo_random_v2/) | 198,338 | 28,346 | 56,674 | Report and current model release |
+| [Random v1](photo_random_v1/) | 188,794 | 26,952 | 54,100 | Earlier experiment on the same group assignment |
+| [Blockwise](geographic_v1/) | By block | By block | Regular blocks, Bern, Ticino | Geographic coverage comparison |
 
-The photo-random experiment uses 188,794 real training and 26,952 real validation photographs. Use rows with positive IDs and verified features for the published cohort. The [split summary](photo_random_v1/summary.json) also counts records outside that cohort. Photos, model weights and feature matrices are stored privately. The same compressed manifests remain under `data/splits/` for existing training commands.
+The [v1 assignment](photo_random_v1/main.csv.gz) includes unavailable records and synthetic variants. Its original cache flags describe v1 only. Use [the v2 availability file](photo_random_v2/availability.csv.gz) alongside the v1 assignment for training scripts that require both files. The [v2 summary](photo_random_v2/summary.json) records the exact membership of each split by SHA-256. The copies under `data/splits/` retain their original names and contents for legacy commands.
+
+The [evaluation results](../results/) are grouped by experiment. The repository distributes the model weights and TAR inference index. Original photographs and the full training cache are private.

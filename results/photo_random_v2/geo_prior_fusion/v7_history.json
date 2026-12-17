@@ -1,0 +1,82 @@
+[
+  {
+    "epoch": 1,
+    "validation_median_km": 7.465264660452592
+  },
+  {
+    "epoch": 2,
+    "validation_median_km": 6.334139551845141
+  },
+  {
+    "epoch": 3,
+    "validation_median_km": 5.809838596733456
+  },
+  {
+    "epoch": 4,
+    "validation_median_km": 5.574001986419468
+  },
+  {
+    "epoch": 5,
+    "validation_median_km": 5.507814910587163
+  },
+  {
+    "epoch": 6,
+    "validation_median_km": 5.441171880131724
+  },
+  {
+    "epoch": 7,
+    "validation_median_km": 5.363585565954334
+  },
+  {
+    "epoch": 8,
+    "validation_median_km": 5.300449436301669
+  },
+  {
+    "epoch": 9,
+    "validation_median_km": 5.279951584270853
+  },
+  {
+    "epoch": 10,
+    "validation_median_km": 5.261214455994574
+  },
+  {
+    "epoch": 11,
+    "validation_median_km": 5.226068559196758
+  },
+  {
+    "epoch": 12,
+    "validation_median_km": 5.242346475329343
+  },
+  {
+    "epoch": 13,
+    "validation_median_km": 5.24862753414265
+  },
+  {
+    "epoch": 14,
+    "validation_median_km": 5.244631562506822
+  },
+  {
+    "epoch": 15,
+    "validation_median_km": 5.271309816942116
+  },
+  {
+    "epoch": 16,
+    "validation_median_km": 5.218770244552376
+  },
+  {
+    "epoch": 17,
+    "validation_median_km": 5.261404746717645
+  },
+  {
+    "epoch": 18,
+    "validation_median_km": 5.245383352612084
+  },
+  {
+    "epoch": 19,
+    "validation_median_km": 5.238120209313572
+  },
+  {
+    "epoch": 20,
+    "validation_median_km": 5.261404746717645
+  }
+]

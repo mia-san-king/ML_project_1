@@ -65,17 +65,29 @@ def save_json(path, values):
     atomic(path, lambda handle: handle.write(json.dumps(values, indent=2, allow_nan=False).encode()))
 
 
+def release_for_encoder(encoder_sha):
+    """Both runs use the same frozen assignment, but different available photo IDs."""
+    current = ROOT / "results/photo_random_v2/t5_reranker"
+    receipt = json.loads((current / "refit_receipt.json").read_text())
+    if encoder_sha == receipt["encoder_sha256"]:
+        return ROOT / "datasets/photo_random_v2", current
+    previous = (T5_RESULTS / "SHA256SUMS").read_text().splitlines()
+    if any(row.endswith("encoder/model.safetensors") and row.split()[0] == encoder_sha
+           for row in previous):
+        return RELEASE, T5_RESULTS
+    raise ValueError("Expected a published CLIP encoder for photo_random_v1 or photo_random_v2")
+
+
 def read_inputs(data_root, splits):
     features = data_root / "features"
     paths = {"features_sha256": features / "clip_vitl14.npy",
              "feature_ids_sha256": features / "clip_vitl14_ids.npy",
              "metadata_sha256": data_root / "meta/smapshot.parquet", "split_sha256": splits}
     receipt = json.loads((features / "refit_receipt.json").read_text())
-    release = json.loads((RELEASE / "summary.json").read_text())
-    encoder_checksums = (T5_RESULTS / "SHA256SUMS").read_text().splitlines()
-    encoder_sha = next(row.split()[0] for row in encoder_checksums if row.endswith("encoder/model.safetensors"))
-    if receipt["encoder_sha256"] != encoder_sha or receipt["split_sha256"] != release["manifest_sha256"]:
-        raise ValueError("Expected the released split and its newly refitted CLIP encoder")
+    dataset, scores = release_for_encoder(receipt["encoder_sha256"])
+    release = json.loads((dataset / "summary.json").read_text())
+    if receipt["split_sha256"] != release.get("source_manifest_sha256", release["manifest_sha256"]):
+        raise ValueError("Expected the frozen assignment used by the published encoder")
     for key, path in paths.items():
         if file_hash(path) != receipt[key]:
             raise ValueError(f"{key} disagrees with the refitted CLIP receipt")
@@ -97,12 +109,14 @@ def read_inputs(data_root, splits):
         raise ValueError("Photo metadata contains duplicate IDs")
     rows = rows.join(metadata, how="left")
     roles = {"train": receipt["fit_train_ids_sha256"], "val": receipt["validation_ids_sha256"],
-             "test_in": json.loads((T5_RESULTS / "report_metrics.json").read_text())["test_ids_sha256"]}
+             "test_in": json.loads((scores / "report_metrics.json").read_text())["test_ids_sha256"]}
     if set(rows.split.unique()) != set(roles):
-        raise ValueError("Expected the three photo_random_v1 splits")
+        raise ValueError("Expected the three photo-random roles")
     for role, digest in roles.items():
         actual = rows.loc[rows.split.eq(role)]
-        if ids_hash(actual.index) != digest or len(actual) != release["counts"]["roles"][role]["with_cached_features"]:
+        expected = release["counts"]["roles"][role]
+        if (ids_hash(actual.index) != digest or len(actual) != expected["with_cached_features"]
+                or digest != expected.get("ids_sha256", digest)):
             raise ValueError(f"Real {role} IDs differ from the official T5 cohort")
     xy = Transformer.from_crs(4326, 2056, always_xy=True).transform(rows.longitude, rows.latitude, errcheck=True)
     rows["x"], rows["y"] = xy
@@ -322,7 +336,9 @@ def error_summary(km):
     hits = int((km < 25).sum())
     return dict(n=len(km), mean_km=float(km.mean()) if len(km) else None,
                 median_km=float(np.median(km)) if len(km) else None, n_lt_25_km=hits,
-                pct_lt_25_km=100 * hits / len(km) if len(km) else None)
+                pct_lt_25_km=100 * hits / len(km) if len(km) else None,
+                n_le_5_km=int(np.count_nonzero(km <= 5)),
+                pct_le_5_km=100 * float(np.mean(km <= 5)) if len(km) else None)
 
 
 def run(data_root, splits, out, device, epochs=20, batch_size=32):

@@ -1,0 +1,209 @@
+{
+  "test_ids_sha256": "baa7f697a8d73320696f7786385fdb190e4b7a0a997404da97f3b45df2114c0c",
+  "test_cohort": 56674,
+  "geometry_checked_test_queries": 11263,
+  "calibration_queries": 3072,
+  "distance": "Euclidean LV95 km",
+  "full_gpf_lgv": {
+    "n": 56674,
+    "mean_km": 14.603511411599804,
+    "median_km": 0.7901161820390749,
+    "n_lt_25_km": 48109,
+    "pct_lt_25_km": 84.88724988530896,
+    "n_le_5_km": 40029,
+    "pct_le_5_km": 70.63027137664537
+  },
+  "deployed": "best_verified/5km/0.90",
+  "operating_points": {
+    "v10_only/5km/0.80": {
+      "test_denominator": 56674,
+      "accepted": 7762,
+      "coverage": 0.13695874651515685,
+      "threshold": 0.004942765668826305,
+      "actual": {
+        "n": 7762,
+        "mean_km": 0.24275945314654804,
+        "median_km": 0.16221692018098147,
+        "n_lt_25_km": 7762,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 7758,
+        "pct_le_5_km": 99.9484668899768
+      },
+      "within_target_radius": 7758
+    },
+    "v10_only/5km/0.90": {
+      "test_denominator": 56674,
+      "accepted": 7762,
+      "coverage": 0.13695874651515685,
+      "threshold": 0.004942765668826305,
+      "actual": {
+        "n": 7762,
+        "mean_km": 0.24275945314654804,
+        "median_km": 0.16221692018098147,
+        "n_lt_25_km": 7762,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 7758,
+        "pct_le_5_km": 99.9484668899768
+      },
+      "within_target_radius": 7758
+    },
+    "v10_only/25km/0.80": {
+      "test_denominator": 56674,
+      "accepted": 7762,
+      "coverage": 0.13695874651515685,
+      "threshold": 0.004942765668826305,
+      "actual": {
+        "n": 7762,
+        "mean_km": 0.24275945314654804,
+        "median_km": 0.16221692018098147,
+        "n_lt_25_km": 7762,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 7758,
+        "pct_le_5_km": 99.9484668899768
+      },
+      "within_target_radius": 7762
+    },
+    "v10_only/25km/0.90": {
+      "test_denominator": 56674,
+      "accepted": 7762,
+      "coverage": 0.13695874651515685,
+      "threshold": 0.004942765668826305,
+      "actual": {
+        "n": 7762,
+        "mean_km": 0.24275945314654804,
+        "median_km": 0.16221692018098147,
+        "n_lt_25_km": 7762,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 7758,
+        "pct_le_5_km": 99.9484668899768
+      },
+      "within_target_radius": 7762
+    },
+    "best_verified/5km/0.80": {
+      "test_denominator": 56674,
+      "accepted": 8489,
+      "coverage": 0.14978649821787768,
+      "threshold": 0.005426410449871869,
+      "actual": {
+        "n": 8489,
+        "mean_km": 0.2324721934620311,
+        "median_km": 0.15372881995075188,
+        "n_lt_25_km": 8489,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 8485,
+        "pct_le_5_km": 99.95288019790317
+      },
+      "within_target_radius": 8485
+    },
+    "best_verified/5km/0.90": {
+      "test_denominator": 56674,
+      "accepted": 8489,
+      "coverage": 0.14978649821787768,
+      "threshold": 0.005426410449871869,
+      "actual": {
+        "n": 8489,
+        "mean_km": 0.2324721934620311,
+        "median_km": 0.15372881995075188,
+        "n_lt_25_km": 8489,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 8485,
+        "pct_le_5_km": 99.95288019790317
+      },
+      "within_target_radius": 8485
+    },
+    "best_verified/25km/0.80": {
+      "test_denominator": 56674,
+      "accepted": 8489,
+      "coverage": 0.14978649821787768,
+      "threshold": 0.005426410449871869,
+      "actual": {
+        "n": 8489,
+        "mean_km": 0.2324721934620311,
+        "median_km": 0.15372881995075188,
+        "n_lt_25_km": 8489,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 8485,
+        "pct_le_5_km": 99.95288019790317
+      },
+      "within_target_radius": 8489
+    },
+    "best_verified/25km/0.90": {
+      "test_denominator": 56674,
+      "accepted": 8489,
+      "coverage": 0.14978649821787768,
+      "threshold": 0.005426410449871869,
+      "actual": {
+        "n": 8489,
+        "mean_km": 0.2324721934620311,
+        "median_km": 0.15372881995075188,
+        "n_lt_25_km": 8489,
+        "pct_lt_25_km": 100.0,
+        "n_le_5_km": 8485,
+        "pct_le_5_km": 99.95288019790317
+      },
+      "within_target_radius": 8489
+    }
+  },
+  "top_positive_geometry": {
+    "v10_only": {
+      "1%": {
+        "requested": 567,
+        "positive_geometry": 7776,
+        "enough_verified": true,
+        "actual": {
+          "n": 567,
+          "mean_km": 0.11499942426957518,
+          "median_km": 0.05306846691342986,
+          "n_lt_25_km": 567,
+          "pct_lt_25_km": 100.0,
+          "n_le_5_km": 566,
+          "pct_le_5_km": 99.82363315696648
+        }
+      },
+      "5%": {
+        "requested": 2834,
+        "positive_geometry": 7776,
+        "enough_verified": true,
+        "actual": {
+          "n": 2834,
+          "mean_km": 0.15631262527556755,
+          "median_km": 0.10314938373484592,
+          "n_lt_25_km": 2834,
+          "pct_lt_25_km": 100.0,
+          "n_le_5_km": 2832,
+          "pct_le_5_km": 99.92942836979535
+        }
+      }
+    },
+    "best_verified": {
+      "1%": {
+        "requested": 567,
+        "positive_geometry": 8506,
+        "enough_verified": true,
+        "actual": {
+          "n": 567,
+          "mean_km": 0.11244999065479039,
+          "median_km": 0.050826026712849935,
+          "n_lt_25_km": 567,
+          "pct_lt_25_km": 100.0,
+          "n_le_5_km": 566,
+          "pct_le_5_km": 99.82363315696648
+        }
+      },
+      "5%": {
+        "requested": 2834,
+        "positive_geometry": 8506,
+        "enough_verified": true,
+        "actual": {
+          "n": 2834,
+          "mean_km": 0.14923536913221372,
+          "median_km": 0.09761520826392563,
+          "n_lt_25_km": 2834,
+          "pct_lt_25_km": 100.0,
+          "n_le_5_km": 2832,
+          "pct_le_5_km": 99.92942836979535
+        }
+      }
+    }
+  }
+}

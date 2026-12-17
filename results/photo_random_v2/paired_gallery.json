@@ -1,0 +1,23 @@
+{
+  "distance": "Euclidean LV95 km",
+  "n": 12807,
+  "ids_sha256": "778506fc9cf653b98f8cb09a941860fa71a2259dd4a5a81709bf630fb95e0d94",
+  "counts_by_blockwise_test_role": {
+    "test_in": 9521,
+    "test_region": 2595,
+    "test_city": 691
+  },
+  "blockwise": {
+    "reference_photos": 176308,
+    "median_nearest_reference_km": 3.31562245774666,
+    "median_tar_error_km": 35.713616534009795,
+    "ticino_nearest_reference_lt_5km": 0
+  },
+  "photo_random_v2": {
+    "reference_photos": 198338,
+    "median_nearest_reference_km": 0.06924107931402641,
+    "median_tar_error_km": 1.1382645616024498,
+    "ticino_nearest_reference_lt_5km": 2595,
+    "ticino_max_nearest_reference_km": 1.6307210501577405
+  }
+}

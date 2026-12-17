@@ -1,0 +1,45 @@
+{
+  "inputs": {
+    "split_sha256": "2a0597090de496e75c6562884dd9d801116ff777dfe8ad185338980eeed4880d",
+    "encoder_sha256": "57e91e3c4f33f991c9fd24aa36f3860a36f0f913ee88174e66c83355965063ea",
+    "metadata_sha256": "ca51dd23bcb61268e9da2cdcbb467df4d22c5b42eb7dc703e25aa5b3117e0ca7",
+    "feature_ids_sha256": "5a777a2508fac8c787042c3145312d0bbac4f2b9e3092a3a97933bc363424549",
+    "features_sha256": "597dbf1e86c6a312dc1cc34ede75b02f3e9ea89cf4644946573659e47ca704b5",
+    "receipt_sha256": "b6e738f4dddc868c82ae001f974697a8d8785f7b1a81cc5ed846cc8cc363e2e4",
+    "grid_sha256": "e851e30246445e062d4f768194a3cf690a01ad1dd20a74f007e9906d5df78489"
+  },
+  "coverage": {
+    "train": {
+      "expected_originals": 198523,
+      "available_originals": 198338,
+      "missing_originals": 185,
+      "ids_sha256": "6a2533be50836df5ccb839b9f205b5e6b372559108d0b4b81cb69f24772b5396"
+    },
+    "val": {
+      "expected_originals": 28371,
+      "available_originals": 28346,
+      "missing_originals": 25,
+      "ids_sha256": "b9202a44cc197c9a368d9778cefd044438774f37ed4d403e9b995402598be42d"
+    },
+    "test_in": {
+      "expected_originals": 56718,
+      "available_originals": 56674,
+      "missing_originals": 44,
+      "ids_sha256": "baa7f697a8d73320696f7786385fdb190e4b7a0a997404da97f3b45df2114c0c"
+    }
+  },
+  "distance": "Euclidean distance in CH1903+ / LV95 (EPSG:2056), km",
+  "test": {
+    "n": 56674,
+    "median_km": 1.0954636098016222,
+    "mean_km": 14.469897451043037
+  },
+  "selection_split": "val",
+  "evaluation_split": "test_in",
+  "artifacts_sha256": {
+    "validation_selection.json": "2e256ee4b9507612ae2ca4aafc9c4c54eb7ff9cdb282049a5bc3963c7aeef512",
+    "t5_gallery.npz": "570a1dd3bcafa59a69e92c46ccbde95c74fdd466e94daa2e11c250f33ba1b3ac",
+    "T5.pt": "5bfbac10d59924d95de63213234c34f4becd5103d7741d0c09ef7e6da03a3c8e",
+    "test_predictions.parquet": "113e2096bc83ad97b815c1f78e30988641c52e8db29cbab78b503a3e5b2180f8"
+  }
+}

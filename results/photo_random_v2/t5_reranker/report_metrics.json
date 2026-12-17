@@ -1,0 +1,12 @@
+{
+  "split": "test_in",
+  "test_ids_sha256": "baa7f697a8d73320696f7786385fdb190e4b7a0a997404da97f3b45df2114c0c",
+  "distance": "Euclidean distance in CH1903+ / LV95 (EPSG:2056), km",
+  "full": {
+    "n": 56674,
+    "mean_km": 14.469897451043037,
+    "median_km": 1.0954636098016222,
+    "n_lt_25_km": 48006,
+    "pct_lt_25_km": 84.70550869887427
+  }
+}

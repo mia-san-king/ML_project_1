@@ -16,7 +16,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from models.geo_prior_fusion.geo_prior_matching import geometry_match, image_features
-from scripts.photo_random.run_geo_prior import (RELEASE, T5_RESULTS, atomic, error_summary, file_hash,
+from scripts.photo_random.run_geo_prior import (RELEASE, release_for_encoder, atomic, error_summary, file_hash,
                                                ids_hash, save_json)
 from pyproj import Transformer
 
@@ -41,7 +41,11 @@ def load_cohorts(geo, split):
         if not np.all(refs > 0) or not manifest.reindex(refs).eq("train").all():
             raise ValueError("V22 candidates must be real training photographs")
         rankings[tag] = frame
-    digest = json.loads((T5_RESULTS / "report_metrics.json").read_text())["test_ids_sha256"]
+    dataset, scores = release_for_encoder(config["inputs"]["encoder_sha256"])
+    digest = json.loads((scores / "report_metrics.json").read_text())["test_ids_sha256"]
+    expected = json.loads((dataset / "summary.json").read_text())["counts"]["roles"]["val"]
+    if "ids_sha256" in expected and ids_hash(rankings["val"].id) != expected["ids_sha256"]:
+        raise ValueError("V22 validation IDs differ from the selected release")
     if ids_hash(rankings["test"].id) != digest:
         raise ValueError("V22 test IDs differ from T5")
     return rankings
@@ -239,7 +243,13 @@ def run(args):
     test = all_rows(rankings["test"], evidence(test_checked, paths, out, "test", args.workers))
     output, summary = test_results(test, selection, positions)
     atomic(out / "test_v22.csv.gz", lambda handle: output.to_csv(handle, compression="gzip", index=False))
-    save_json(out / "test_v22_metrics.json", dict(test_ids_sha256=ids_hash(output.id), **summary))
+    # Score the deployed system on every query, including those where LGV abstains.
+    combined_ids = np.where(output.accepted, output.best_verified_id, output.v10_id)
+    km = errors(positions, output.id, combined_ids)
+    save_json(out / "test_v22_metrics.json", dict(
+        test_ids_sha256=ids_hash(output.id), test_cohort=len(output),
+        geometry_checked_test_queries=len(test_checked), calibration_queries=len(calibration),
+        distance="Euclidean LV95 km", full_gpf_lgv=error_summary(km), **summary))
 
 
 def main():

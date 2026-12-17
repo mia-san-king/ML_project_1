@@ -1,0 +1,21 @@
+{
+  "fixed": {
+    "kind": "constant",
+    "weight": 0.25
+  },
+  "candidate": {
+    "kind": "stump",
+    "signal": "visual_margin",
+    "signal_index": 1,
+    "threshold": 0.026176869869232178,
+    "low_weight": 0.25,
+    "high_weight": 0.0
+  },
+  "deployed": {
+    "kind": "constant",
+    "weight": 0.25
+  },
+  "n_tune": 19825,
+  "n_check": 8521,
+  "check_relative_gain": 0.008132382276631489
+}

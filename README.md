@@ -1,47 +1,48 @@
-# CS-433 Project 2: Geolocating Swiss historical photographs
+# CS-433 Project 2 — Geolocating historical photographs in Switzerland
 
-Given a historical photograph from [SMAPshot](https://smapshot.heig-vd.ch/), predict where it was taken. This branch holds the three approaches selected for submission.
+Given a historical photograph from [SMAPshot](https://smapshot.heig-vd.ch/), where was the camera? We compare three methods on the same **56,674 real test photos**. This is the 16 December 2026 experiment used in the [report](https://github.com/mia-san-king/Project_2_AI4Science/tree/report_AI4Science/report/manuscript).
 
-The [results index](results/) separates the original geographic benchmark from the new photo-random benchmark. The new benchmark compares methods on the same 54,100 held-out real photos. The table identifies the dataset and coverage for each figure.
+## Results on the report split
 
-| Approach | Idea | Result recorded by its author | Code |
-| --- | --- | --- | --- |
-| **T5 (photo-random refit)** | Use the T0 image tower to retrieve 50 training photos, then rerank with the date and the query-time T1 location score | 54,100 real test photos: mean **14.57 km**, median **1.10 km**, **84.60%** strictly below 25 km (45,767 photos) | [T5 release and asset locations](models/t5_reranker/) |
-| **Geographic prior fusion (V10 / V22)** | A probability map over a coordinate grid re-weights visual retrieval (V10); local feature matching with RANSAC then verifies candidates (V22) | Photo-random V10, 54,100 photos: mean 15.04 km, median 0.82 km, 84.38% below 25 km. V22 accepted 8,145/54,100 (15.06% coverage), with 8,141 within 5 km | [models/geo_prior_fusion/](models/geo_prior_fusion/) |
-| **Archive-assisted localization** | Pool scores over photos from the same survey station; interpolate between neighbouring catalogue numbers | Photo-random: catalogue interpolation accepted 24,473 photos; with T5 fallback the full-set mean was 11.05 km and median 0.85 km. Station pooling covered 8,010 photos; with V10 fallback the full-set mean was 14.96 km and median 1.36 km | [models/archive_localization/](models/archive_localization/) |
+The paper calls the model stored as `T5` in the code and checkpoints **Time-Aware Retrieval (TAR)**. We measure Euclidean distance between the recorded and predicted camera positions in Swiss LV95 coordinates. The last column uses a strict cutoff.
 
-The visual pipelines use CLIP ViT-L/14 with the last two vision blocks fine-tuned. The T5 release uses the encoder selected at epoch 4 on the new split. The photo-random V10 and station-pooling runs use the same refit encoder as T5. The original geographic benchmark experiments used the [original v2B encoder](model_support/clip_v2b_encoder/). Catalogue interpolation uses catalogue numbers and the coordinates of training anchors.
+| Method | Mean error | Median error | Error below 25 km |
+| --- | ---: | ---: | ---: |
+| [Time-Aware Retrieval (TAR)](models/t5_reranker/) | 14.47 km | 1.10 km | 48,006 (84.71%) |
+| [Geographic Prior Fusion with Local Geometric Verification (GPF + LGV)](models/geo_prior_fusion/) | 14.60 km | **0.79 km** | 48,109 (84.89%) |
+| [Catalogue-Based Interpolation with TAR fallback (CBI + TAR)](models/archive_localization/) | **10.94 km** | 0.85 km | **50,339 (88.82%)** |
 
-The project report (LaTeX source and compiled PDF) is on the [`report_AI4Science`](https://github.com/mia-san-king/Project_2_AI4Science/tree/report_AI4Science) branch.
+TAR reranks 50 visually similar training photos using dates and locations. GPF uses a geographic prior to rank references. LGV checks matching image details and keeps the GPF position if verification fails. CBI uses neighbouring catalogue numbers when its validation rules allow interpolation, and TAR for the remaining photos.
 
-## Repository layout
+If an archive can review only a few predictions, we rank photos by geometric match score. Among the top 1% (567 photos), the median error is 51 m and 566 are within 5 km. For the top 5% (2,834 photos), the median is 98 m and 2,832 are within 5 km. [Detailed results and comparisons](results/photo_random_v2/)
 
-| Folder | Contents |
-| --- | --- |
-| [datasets](datasets/) | Frozen geographic and grouped random-photo split manifests |
-| [models](models/) | The three submitted approaches: T5, geographic prior fusion and archive-assisted localization |
-| [results](results/) | Evaluation outputs grouped by dataset and model |
-| [model_support](model_support/) | Encoders, GeoCLIP towers and earlier models used by the training pipeline |
-| [lib](lib/), [scripts](scripts/) | Shared code and training entry points |
-| [doc](doc/), [experiments](experiments/) | Method notes and the dated experiment records |
+## Which photos did we use?
 
-## Retraining order
+The [report dataset](datasets/photo_random_v2/) has **198,338 training**, **28,346 validation** and **56,674 test** photos. We kept the original group assignments and added 13,512 previously unavailable photos from the blockwise buffers, including 2,574 test photos. This accounts for the difference from the [earlier random experiment](results/photo_random_v1/) with 54,100 test photos. The [blockwise results](results/geographic_v1/) still cover the regular test blocks, Bern and Ticino separately.
 
-1. **T5 data**: use the published photo-random split and its verified real-photo cohort.
-2. **T5 encoder**: `scripts/photo_random/train_clip.py` fine-tunes the public CLIP encoder and writes fresh features for the three sets.
-3. **T5 training and evaluation**: `scripts/photo_random/train_t5.py` fits T0/T1 and selects reranking weights on validation data. See the [release instructions](models/t5_reranker/README.md) for the exact commands and trained release files.
-4. **V10 / V22**: follow the [photo-random refit commands](models/geo_prior_fusion/README.md) to fit the grid model, rank training photos, and verify candidates.
-5. **Archive**: fit catalogue rules directly from train anchors and validation labels. For station pooling, use the grid probabilities from step 4. See the [archive commands](models/archive_localization/README.md).
+## Run a prediction
 
-## Before retraining
+Install Git LFS and the [TAR dependencies](requirements-lock.txt). From the repository root, replace the example path and year with your own.
 
-- Notebooks and some scripts contain absolute DHLab paths (`/rcp-scratch/students/...`) and load earlier run directories.
-- Several scripts check SHA-256 digests of the original caches and splits. New data or a new encoder will fail those checks until the expected digests are updated.
-- Use Git LFS to download the [trained T5 release](models/t5_reranker/#run-the-trained-model), including the CLIP encoder, reranker and reference index. Training images and full feature caches are stored separately. The original v2B weights are at `/rcp-scratch/students/zhengyan/ml-project2/backups/B_tune2_epoch03_20261122_153732_3b6c23/B_tune2.pt` (SHA-256 `28702f86…`).
-- Retraining the new encoder requires the Swiss canton boundaries (`ne_admin1_ch.gpkg`) and the Swiss coordinate grid (`grid_1km.npy`). Single-photo T5 inference uses the selected encoder, T5 checkpoint and its reference gallery.
+```sh
+git lfs pull --include="models/t5_reranker/release/run/**"
+python models/t5_reranker/release/predict_image.py --image /path/to/photo.jpg --year 1871
+```
 
-## Environment
+This command runs on CPU with the fine-tuned CLIP ViT-L/14 encoder, the T5 checkpoint and its training reference index. [Check the released files](models/t5_reranker/release/SHA256SUMS) and [verify the split](datasets/photo_random_v2/verify.py) from the repository root.
 
-Python dependencies: [requirements-lock.txt](requirements-lock.txt) (Gao T5) and [requirements-geo-archive.txt](requirements-geo-archive.txt) (the other two).
+```sh
+python3 datasets/photo_random_v2/verify.py
+(cd models/t5_reranker/release && shasum -a 256 -c SHA256SUMS)
+```
 
-The previous contents of `main` (Project 1) are in the [`project_1/`](https://github.com/mia-san-king/Project_2_AI4Science/tree/other/project_1) folder of the `other` branch.
+## Reproduce the experiments
+
+1. Use the [manifest and availability mask](datasets/photo_random_v2/) to identify the real photos. The full set of original images, the private metadata table and the full CLIP feature cache are kept separately.
+2. Follow the [TAR instructions](models/t5_reranker/) to refit CLIP, train both retrieval encoders and choose the reranking weights. The published CLIP encoder was selected at epoch 4.
+3. Follow the [GPF + LGV instructions](models/geo_prior_fusion/) for the [V7 checkpoint, Swiss grid, fusion and verification settings](models/geo_prior_fusion/release/). Ranking uses 768-dimensional CLIP features. Local verification needs the original images.
+4. Use the [catalogue instructions](models/archive_localization/) and [fitted CBI rules](models/archive_localization/release/validation_fitted_rules.csv) with training anchors and catalogue metadata. CBI uses the same TAR release when it abstains.
+
+The [geographic and archive dependencies](requirements-geo-archive.txt) complement the TAR environment. [Scripts](scripts/), [shared utilities](lib/) and [model components](model_support/) support training. [Method notes](doc/) and [dated experiments](experiments/) include earlier configurations and may refer to private lab paths. The [results index](results/) separates the three evaluations.
+
+Project 1 is in the [`project_1` folder on the `other` branch](https://github.com/mia-san-king/Project_2_AI4Science/tree/other/project_1).

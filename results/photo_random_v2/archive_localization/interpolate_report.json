@@ -1,0 +1,210 @@
+{
+  "distance": "Euclidean distance in CH1903+ / LV95 (EPSG:2056), km",
+  "counts": {
+    "train": 198338,
+    "test_in": 56674,
+    "val": 28346
+  },
+  "test_ids_sha256": "baa7f697a8d73320696f7786385fdb190e4b7a0a997404da97f3b45df2114c0c",
+  "fallback_file": "test_predictions.parquet",
+  "fallback_full": {
+    "n": 56674,
+    "mean_km": 14.469897451043037,
+    "median_km": 1.0954636098016222,
+    "n_lt_25_km": 48006,
+    "pct_lt_25_km": 84.70550869887427,
+    "n_le_5_km": 39051,
+    "pct_le_5_km": 68.90461234428486
+  },
+  "selection": "V31 thresholds fitted on validation. Only real training photos are anchors.",
+  "results": {
+    "val": {
+      "any_bracket": {
+        "coverage_pct": 84.39638749735413,
+        "total_available": 28346,
+        "abstained": 4423,
+        "among_covered": {
+          "n": 23923,
+          "mean_km": 10.091327168539339,
+          "median_km": 1.412499989488781,
+          "n_lt_25_km": 21164,
+          "pct_lt_25_km": 88.4671654892781,
+          "n_le_5_km": 16647,
+          "pct_le_5_km": 69.58575429502989
+        }
+      },
+      "validation_fitted_strict": {
+        "coverage_pct": 44.83525012347421,
+        "total_available": 28346,
+        "abstained": 15637,
+        "among_covered": {
+          "n": 12709,
+          "mean_km": 1.7053227734624563,
+          "median_km": 0.4995134807450975,
+          "n_lt_25_km": 12612,
+          "pct_lt_25_km": 99.23676135022426,
+          "n_le_5_km": 12172,
+          "pct_le_5_km": 95.77464788732394
+        }
+      }
+    },
+    "test_in": {
+      "any_bracket": {
+        "coverage_pct": 84.34908423615768,
+        "total_available": 56674,
+        "abstained": 8870,
+        "among_covered": {
+          "n": 47804,
+          "mean_km": 9.90951199449875,
+          "median_km": 1.3825737625995629,
+          "n_lt_25_km": 42397,
+          "pct_lt_25_km": 88.68923102669233,
+          "n_le_5_km": 33397,
+          "pct_le_5_km": 69.86235461467659
+        },
+        "fallback_on_same_covered": {
+          "n": 47804,
+          "mean_km": 13.90928377942234,
+          "median_km": 0.9981095634641309,
+          "n_lt_25_km": 40786,
+          "pct_lt_25_km": 85.31922014894151,
+          "n_le_5_km": 33521,
+          "pct_le_5_km": 70.12174713413104
+        },
+        "archive_with_fallback_full": {
+          "n": 56674,
+          "mean_km": 11.096126578923771,
+          "median_km": 1.437382524788473,
+          "n_lt_25_km": 49617,
+          "pct_lt_25_km": 87.54808201291597,
+          "n_le_5_km": 38927,
+          "pct_le_5_km": 68.68581712954794
+        }
+      },
+      "validation_fitted_strict": {
+        "coverage_pct": 45.35413064191693,
+        "total_available": 56674,
+        "abstained": 30970,
+        "among_covered": {
+          "n": 25704,
+          "mean_km": 1.657327113739575,
+          "median_km": 0.5093619781689154,
+          "n_lt_25_km": 25531,
+          "pct_lt_25_km": 99.3269530034236,
+          "n_le_5_km": 24541,
+          "pct_le_5_km": 95.47541238717709
+        },
+        "fallback_on_same_covered": {
+          "n": 25704,
+          "mean_km": 9.446841804184938,
+          "median_km": 0.6199204551567961,
+          "n_lt_25_km": 23198,
+          "pct_lt_25_km": 90.25054466230937,
+          "n_le_5_km": 19975,
+          "pct_le_5_km": 77.71164021164022
+        },
+        "archive_with_fallback_full": {
+          "n": 56674,
+          "mean_km": 10.937030781967135,
+          "median_km": 0.851093186985689,
+          "n_lt_25_km": 50339,
+          "pct_lt_25_km": 88.82203479549705,
+          "n_le_5_km": 43617,
+          "pct_le_5_km": 76.96121678371034
+        },
+        "t5_on_abstained": {
+          "n": 30970,
+          "mean_km": 18.63885522782187,
+          "median_km": 2.0068495238151325,
+          "n_lt_25_km": 24808,
+          "pct_lt_25_km": 80.10332579916047,
+          "n_le_5_km": 19076,
+          "pct_le_5_km": 61.59509202453988
+        },
+        "paired_5km_test_counts": {
+          "both_inside": 38374,
+          "only_archive_with_fallback_inside": 5243,
+          "only_t5_inside": 677,
+          "both_outside": 12380
+        }
+      }
+    }
+  },
+  "provenance": {
+    "inputs": {
+      "split_sha256": "2a0597090de496e75c6562884dd9d801116ff777dfe8ad185338980eeed4880d",
+      "availability_sha256": "63e554e6e1d2b73a4a0ec015bb693d53e4648ef0041d8a5eacab4bee5fa93025",
+      "metadata_sha256": "ca51dd23bcb61268e9da2cdcbb467df4d22c5b42eb7dc703e25aa5b3117e0ca7",
+      "feature_ids_sha256": "5a777a2508fac8c787042c3145312d0bbac4f2b9e3092a3a97933bc363424549",
+      "fallback_sha256": "113e2096bc83ad97b815c1f78e30988641c52e8db29cbab78b503a3e5b2180f8",
+      "receipt_sha256": "b6e738f4dddc868c82ae001f974697a8d8785f7b1a81cc5ed846cc8cc363e2e4",
+      "baseline_availability_sha256": "d678c73199a43bd8c797c5a26f6c7bebcb64d26bb3c9be243e1b9223a632c420"
+    },
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "pyproj": "3.7.2"
+  },
+  "fit": {
+    "policy": "validation_fitted_strict",
+    "n_collection_view_rules": 36,
+    "min_validation_examples": 30,
+    "precision_radius_km": 5,
+    "target_precision": 0.9,
+    "wilson_one_sided_confidence": 0.9
+  },
+  "test_subsets": {
+    "baseline_n": 54100,
+    "baseline_ids_sha256": "e3639e53e8069e724a56905362e1c970de9e537c4d7dfbe5151efd29b835ec67",
+    "common": {
+      "ids_sha256": "e3639e53e8069e724a56905362e1c970de9e537c4d7dfbe5151efd29b835ec67",
+      "tar": {
+        "n": 54100,
+        "mean_km": 14.585777080900119,
+        "median_km": 1.09233174870094,
+        "n_lt_25_km": 45769,
+        "pct_lt_25_km": 84.60073937153419,
+        "n_le_5_km": 37272,
+        "pct_le_5_km": 68.89463955637709
+      },
+      "cbi_tar": {
+        "n": 54100,
+        "mean_km": 11.015555819860744,
+        "median_km": 0.8610792522814121,
+        "n_lt_25_km": 48022,
+        "pct_lt_25_km": 88.76524953789279,
+        "n_le_5_km": 41575,
+        "pct_le_5_km": 76.84842883548983
+      },
+      "n_cbi_accepted": 24479
+    },
+    "new_only": {
+      "ids_sha256": "f01e22f42882f8e04a4dbe63c5942b6e0b480ea796b502f1b8ee61403150d50d",
+      "tar": {
+        "n": 2574,
+        "mean_km": 12.03435433710824,
+        "median_km": 1.1628701795399041,
+        "n_lt_25_km": 2237,
+        "pct_lt_25_km": 86.90753690753691,
+        "n_le_5_km": 1779,
+        "pct_le_5_km": 69.11421911421911
+      },
+      "cbi_tar": {
+        "n": 2574,
+        "mean_km": 9.286601663845786,
+        "median_km": 0.6828920275736443,
+        "n_lt_25_km": 2317,
+        "pct_lt_25_km": 90.01554001554001,
+        "n_le_5_km": 2042,
+        "pct_le_5_km": 79.33177933177933
+      },
+      "n_cbi_accepted": 1225
+    }
+  },
+  "artifacts_sha256": {
+    "test_in_catalogue.parquet": "86a52ed357d0e3b97de511009ce0def34a8d43bbbed69cfbf1b48f2355108c9a",
+    "test_predictions.parquet": "3b33024be819bd512b6169690dece7267614722445b225d2c6b65b378f4eac50",
+    "val_catalogue.parquet": "ab3a219b5449a50981bfdf1e4c5151c2a95424ce60cedcfe49312a0305dc4090",
+    "validation_fitted_rules.csv": "d2d488be39972440b1d021089f0a314cd86e1c68679f8abd92edd00db9bf5b83"
+  }
+}

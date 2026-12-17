@@ -1,0 +1,23 @@
+{
+  "method": "V7_G0_position_V10",
+  "inputs": {
+    "features_sha256": "597dbf1e86c6a312dc1cc34ede75b02f3e9ea89cf4644946573659e47ca704b5",
+    "feature_ids_sha256": "5a777a2508fac8c787042c3145312d0bbac4f2b9e3092a3a97933bc363424549",
+    "metadata_sha256": "ca51dd23bcb61268e9da2cdcbb467df4d22c5b42eb7dc703e25aa5b3117e0ca7",
+    "split_sha256": "2a0597090de496e75c6562884dd9d801116ff777dfe8ad185338980eeed4880d",
+    "encoder_sha256": "57e91e3c4f33f991c9fd24aa36f3860a36f0f913ee88174e66c83355965063ea",
+    "availability_sha256": "63e554e6e1d2b73a4a0ec015bb693d53e4648ef0041d8a5eacab4bee5fa93025",
+    "test_ids_sha256": "baa7f697a8d73320696f7786385fdb190e4b7a0a997404da97f3b45df2114c0c",
+    "validation_ids_sha256": "b9202a44cc197c9a368d9778cefd044438774f37ed4d403e9b995402598be42d",
+    "fit_train_ids_sha256": "6a2533be50836df5ccb839b9f205b5e6b372559108d0b4b81cb69f24772b5396",
+    "matching_sha256": "6bd816e09af8fc58c5d8a4a18591a54728197277a570bc5c81889c9928f76223"
+  },
+  "grid": "cf0b9fce809ba38ea5c8bdc53a8ec8e4ddb935d829f3081fc54480e33efc11de",
+  "epochs": 20,
+  "cohorts": {
+    "train": 198338,
+    "test_in": 56674,
+    "val": 28346
+  },
+  "implementation": "c5294a76d7140d9191a4ced38dd45f1c344b6bfe593f2b091a31029233d546a2"
+}

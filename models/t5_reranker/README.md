@@ -1,30 +1,28 @@
-# T5 照片候选重排
+# Time-Aware Retrieval (TAR)
 
-T5 从 T3 的前 50 张视觉近邻里选一张真实训练照片，输出它的经纬度。对每个原图和它的扩散变体，先取最高视觉相似度，同一原图只占一个候选名额。
+The model identifier in the code, release paths and checkpoint is `T5`.
+
+## Report release, 16 December 2026
+
+The [report cohort](../../datasets/photo_random_v2/) contains 198,338 real training photos, 28,346 validation photos and 56,674 test photos. We fine-tuned the last two visual blocks of OpenAI CLIP ViT-L/14 and kept epoch 4 (validation median 6.71 km). T0 retrieves 50 visually similar training photos. T1 scores the position of each reference at the query date. We selected the date penalty γ = 1 and the location weight λ = 0.25 on validation.
 
 ```text
-T5 得分 = T3 得分 + λ × T1 图片与候选坐标的余弦相似度
-T3 得分 = 视觉相似度 − γ × min(|查询年份 − 参考年份| / 50, 1)
+score = visual similarity − γ × min(|query year − reference year| / 50, 1)
+        + λ × T1 similarity between the query and the reference position
 ```
 
-T3 沿用其验证集选出的 γ，缺失年份时年份扣分为零。T1 的图片端和位置端都使用查询照片的日期区间，缺失时沿用 T1 的日期缺失编码。T5 固定两个编码器，在完整验证集上选取使地理误差中位数最小的非负 λ，平局取更小的权重。λ 为零时，候选及赢家均与 T3 一致。测试集共用同一个 λ。
-
-## Selected T5 release, 11 December 2026
-
-This submission uses 188,794 real training photos, 26,952 validation photos and 54,100 test photos from the [frozen grouped split](../../data/splits/photo_random_v1/). Fine-tuning started from public OpenAI CLIP ViT-L/14. Epoch 4 had the lowest validation median (6.73 km). The new encoder supplied all three sets of 768-dimensional features. T0 retrieves 50 reference photos and T1 scores each candidate at the query date. Validation selected γ = 1.0 and λ = 0.25. The reference gallery contains the 188,794 training originals.
-
-On the frozen test cohort the mean LV95 distance error is **14.57 km**, the median is **1.10 km**, and **45,767 / 54,100 (84.60%)** are strictly below 25 km. See the [test scores](../../experiments/2026-12-11-photo-random-t5/report_metrics.json) and [encoder validation history](../../experiments/2026-12-11-photo-random-t5/clip_history.json).
+We take the midpoint of each date interval and skip the penalty if either date is missing. The highest-scoring reference supplies the predicted location. The [test results](../../results/photo_random_v2/t5_reranker/) give a mean LV95 error of **14.47 km**, a median of **1.10 km** and **48,006 / 56,674 (84.71%)** below 25 km.
 
 ### Run the trained model
 
-From a clone of this repository, install Git LFS and the project's T5 Python dependencies (see [environment](../../README.md#environment)). Then run these commands at the repository root. Replace the example path and year with your own.
+From a clone of this repository, install Git LFS and the project's TAR Python dependencies (see [requirements](../../requirements-lock.txt)). Then run these commands at the repository root. Replace the example path and year with your own.
 
 ```sh
 git lfs pull --include="models/t5_reranker/release/run/**"
 python models/t5_reranker/release/predict_image.py --image /path/to/photo.jpg --year 1871
 ```
 
-The command runs on CPU and outputs the predicted latitude and longitude, the selected training photo ID and its visual rank. The release contains the fine-tuned CLIP vision encoder, the T5 checkpoint and the reference index for 188,794 training photos. The index stores photo IDs, projected image features, years and coordinates. See the [SHA-256 checksums](../../experiments/2026-12-11-photo-random-t5/SHA256SUMS).
+The command runs on CPU and outputs the predicted latitude and longitude, the selected training photo ID and its visual rank. The release contains the fine-tuned CLIP vision encoder, the T5 checkpoint and the reference index for 198,338 training photos. The index stores photo IDs, projected image features, years and coordinates. See the [SHA-256 checksums](release/SHA256SUMS).
 
 For a precomputed raw 768-dimensional CLIP feature from the release encoder, the feature-based entry point also accepts an interval or an unknown date.
 
@@ -35,14 +33,12 @@ python -m models.t5_reranker.predict_photo \
   --feature /path/to/query.npy --date-min 1930 --date-max 1940
 ```
 
-### Refit and score the released T5
+### Refit and score TAR
 
-Set `RUN` to the private training run root (originally `/rcp-scratch/students/zhang7/photo-random-v1-20261211`), `NEW` to a fresh private output directory, `GEO` to the directory containing the canton boundary and coordinate grid, and `BASE` to the public `openai/clip-vit-large-patch14` snapshot `32bd64288804d66eefd0ccbe215aa642df71cc41`. The original run's `inputs/cohort/availability.csv.gz` pins the real images available on 11 December. Its SHA-256 is `d678c73199a43bd8c797c5a26f6c7bebcb64d26bb3c9be243e1b9223a632c420`. The image paths must resolve on the training host. To prepare a manifest on another host, use `python -m scripts.photo_random.prepare_images --help` and confirm the same test ID checksum as the published scores.
+The original refit used the frozen assignment below and a separate availability mask. Follow the [v2 data instructions](../../datasets/photo_random_v2/) to supply the local JPEG paths in `AVAILABILITY`. Set `META` to the SMAPshot parquet file, `NEW` to an empty private output directory, `GEO` to the directory containing the Swiss boundaries and grid, and `BASE` to the public `openai/clip-vit-large-patch14` snapshot `32bd64288804d66eefd0ccbe215aa642df71cc41`. The filtered v2 list is for direct joins and auditing. The refit scripts check the original split file's digest.
 
 ```sh
-SPLIT=data/splits/photo_random_v1/main.csv.gz
-AVAILABILITY="$RUN/inputs/cohort/availability.csv.gz"
-META="$RUN/inputs/smapshot.parquet"
+SPLIT=datasets/photo_random_v1/main.csv.gz
 python -m scripts.photo_random.train_clip --split-csv "$SPLIT" --availability "$AVAILABILITY" \
   --metadata "$META" --cantons "$GEO/ne_admin1_ch.gpkg" --grid-source "$GEO/grid_1km.npy" \
   --base-snapshot "$BASE" --data-root "$NEW/dataset" --run-dir "$NEW/clip" \
@@ -52,6 +48,8 @@ python -m scripts.photo_random.train_t5 --split-csv "$SPLIT" --data-root "$NEW/d
 python -m scripts.photo_random.report_metrics --predictions "$NEW/t5/T5/test_predictions.parquet" \
   --availability "$AVAILABILITY" --metadata "$META" --output "$NEW/t5/report_metrics.json"
 ```
+
+The [11 December scores](../../results/photo_random_v1/t5_reranker/) are retained separately. The corresponding [original model files](https://github.com/mia-san-king/Project_2_AI4Science/tree/953e9f0461a58adba3ab36af4038a16dabdc0ddc/models/t5_reranker/release) remain in Git history.
 
 ## Archived Gao spatial-split release
 

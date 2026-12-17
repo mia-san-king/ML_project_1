@@ -1,0 +1,83 @@
+{
+  "experiment": "photo_random_v2",
+  "refit_date": "2026-12-16",
+  "manifest_sha256": "a56767157d5613390d0649aec07924153c07d601817b631ecd1138474772e12e",
+  "availability_sha256": "084724d1996cae35c707ceb607c63188feac66f9f12468858ef176892722b5bb",
+  "excluded_sha256": "1cfe9573aac2388bf125ea36ce6889aebe891112c554a0129319a6204700c41e",
+  "source_assignment": "photo_random_v1",
+  "source_manifest_sha256": "2a0597090de496e75c6562884dd9d801116ff777dfe8ad185338980eeed4880d",
+  "counts": {
+    "originals": 283358,
+    "source_groups": 283098,
+    "variants": 0,
+    "roles": {
+      "train": {
+        "originals": 198338,
+        "with_cached_features": 198338,
+        "without_cached_features": 0,
+        "source_groups": 198161,
+        "previous_split": {
+          "buffer": 9544,
+          "test_city": 2318,
+          "test_in": 33360,
+          "test_region": 9134,
+          "train": 123406,
+          "val": 20576
+        },
+        "ids_sha256": "6a2533be50836df5ccb839b9f205b5e6b372559108d0b4b81cb69f24772b5396"
+      },
+      "val": {
+        "originals": 28346,
+        "with_cached_features": 28346,
+        "without_cached_features": 0,
+        "source_groups": 28310,
+        "previous_split": {
+          "buffer": 1394,
+          "test_city": 368,
+          "test_in": 4712,
+          "test_region": 1310,
+          "train": 17542,
+          "val": 3020
+        },
+        "ids_sha256": "b9202a44cc197c9a368d9778cefd044438774f37ed4d403e9b995402598be42d"
+      },
+      "test_in": {
+        "originals": 56674,
+        "with_cached_features": 56674,
+        "without_cached_features": 0,
+        "source_groups": 56627,
+        "previous_split": {
+          "buffer": 2574,
+          "test_city": 691,
+          "test_in": 9521,
+          "test_region": 2595,
+          "train": 35360,
+          "val": 5933
+        },
+        "ids_sha256": "baa7f697a8d73320696f7786385fdb190e4b7a0a997404da97f3b45df2114c0c"
+      }
+    }
+  },
+  "by_split": {
+    "train": 198338,
+    "val": 28346,
+    "test_in": 56674
+  },
+  "originals_before_filtering": 283612,
+  "newly_included_by_split": {
+    "test_in": 2574,
+    "train": 9544,
+    "val": 1394
+  },
+  "exclusions_by_reason": {
+    "outside_buffer_unchanged": 251,
+    "unavailable_image": 1,
+    "cross_split_near_duplicate": 2
+  },
+  "exclusions_by_split": {
+    "train": 185,
+    "test_in": 44,
+    "val": 25
+  },
+  "near_duplicate_cosine_threshold": 0.999
+}

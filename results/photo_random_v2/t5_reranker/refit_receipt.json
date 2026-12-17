@@ -1,0 +1,31 @@
+{
+  "split_sha256": "2a0597090de496e75c6562884dd9d801116ff777dfe8ad185338980eeed4880d",
+  "availability_sha256": "63e554e6e1d2b73a4a0ec015bb693d53e4648ef0041d8a5eacab4bee5fa93025",
+  "fit_train_ids_sha256": "6a2533be50836df5ccb839b9f205b5e6b372559108d0b4b81cb69f24772b5396",
+  "validation_ids_sha256": "b9202a44cc197c9a368d9778cefd044438774f37ed4d403e9b995402598be42d",
+  "metadata_sha256": "ca51dd23bcb61268e9da2cdcbb467df4d22c5b42eb7dc703e25aa5b3117e0ca7",
+  "cantons_sha256": "8136569ea1db7ea1aeed54131587c8208095e8a1edde9ff5b855b0d4f7447cf9",
+  "encoder_sha256": "57e91e3c4f33f991c9fd24aa36f3860a36f0f913ee88174e66c83355965063ea",
+  "best_epoch": 4,
+  "validation_median_lv95_km": 6.706687691759368,
+  "base_revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+  "train_precision": "float16",
+  "validation_precision": "float32",
+  "extraction_precision": "float32",
+  "feature_source": "new_grouped_split_CLIP_B_tune2",
+  "features_sha256": "597dbf1e86c6a312dc1cc34ede75b02f3e9ea89cf4644946573659e47ca704b5",
+  "feature_ids_sha256": "5a777a2508fac8c787042c3145312d0bbac4f2b9e3092a3a97933bc363424549",
+  "n_real": 283358,
+  "n_variants": 0,
+  "shape": [
+    283358,
+    768
+  ],
+  "by_split": {
+    "train": 198338,
+    "test_in": 56674,
+    "val": 28346
+  },
+  "dtype": "float16",
+  "normalized": false
+}
