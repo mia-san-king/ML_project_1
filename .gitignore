@@ -1,14 +1,10 @@
-/data/*
-!/data/splits/
-!/data/local_runs/
-/data/local_runs/*
-!/data/local_runs/tools/
-*.npy
-*.npz
-*.pt
-*.joblib
-images/
+.DS_Store
 __pycache__/
 *.py[cod]
-.ipynb_checkpoints/
-.DS_Store
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz

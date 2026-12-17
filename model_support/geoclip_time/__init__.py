@@ -1,1 +1,0 @@
-"""Time-conditioned GeoCLIP experiments."""
